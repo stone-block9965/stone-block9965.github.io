@@ -1,216 +1,2942 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#0b1020">
-<title>色違いを探せ</title>
-<style>
-:root{
-  --bg:#0b1020;
-  --panel:rgba(255,255,255,.09);
-  --line:rgba(255,255,255,.13);
-  --text:#f5f7ff;
-  --muted:#aab1c7;
-  --accent:#8bb7ff;
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;width:100%;height:100%;overflow:hidden}
-body{
-  font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;
-  background:
-    radial-gradient(circle at 15% 10%,rgba(96,165,250,.18),transparent 35%),
-    radial-gradient(circle at 90% 90%,rgba(168,85,247,.18),transparent 38%),
-    var(--bg);
-  color:var(--text);
-  display:grid;
-  place-items:center;
-  overscroll-behavior:none;
-  touch-action:none;
-}
-button{font:inherit;color:inherit}
-.app{width:min(720px,100vw);height:100dvh;display:flex;flex-direction:column;padding:18px max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right));padding-bottom:max(16px,env(safe-area-inset-bottom));gap:14px}
-.header{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.title{font-size:clamp(24px,6vw,34px);font-weight:850;letter-spacing:-.03em}
-.subtitle{font-size:13px;color:var(--muted);margin-top:2px}
-.stats{display:flex;gap:8px}
-.stat{min-width:72px;padding:9px 11px;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:15px;backdrop-filter:blur(18px)}
-.stat b{display:block;font-size:20px;line-height:1.05}.stat span{display:block;margin-top:3px;font-size:11px;color:var(--muted)}
-.card{flex:1;min-height:0;border:1px solid var(--line);border-radius:28px;background:rgba(255,255,255,.075);backdrop-filter:blur(22px) saturate(125%);box-shadow:0 24px 80px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;overflow:hidden}
-.prompt{font-size:clamp(17px,4.5vw,22px);font-weight:750;text-align:center;margin-bottom:18px}
-.prompt small{display:block;margin-top:5px;font-size:12px;color:var(--muted);font-weight:550}
-.grid{width:min(82vw,500px);height:min(82vw,500px);max-height:58dvh;display:grid;gap:8px;padding:8px;border-radius:24px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.10);touch-action:none}
-.tile{appearance:none;border:0;border-radius:12px;min-width:0;min-height:0;padding:0;cursor:pointer;touch-action:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 3px 10px rgba(0,0,0,.12);transition:transform .09s ease,filter .09s ease}
-.tile:active{transform:scale(.94)}
-.tile.good{animation:good .24s ease}
-.tile.bad{animation:bad .22s ease}
-@keyframes good{50%{transform:scale(.88);filter:brightness(1.4)}}
-@keyframes bad{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-3px)}}
-.bottom{display:flex;justify-content:center;align-items:center;gap:10px;min-height:46px}
-.btn{border:1px solid var(--line);background:rgba(255,255,255,.10);padding:12px 18px;border-radius:15px;font-weight:750;cursor:pointer;touch-action:manipulation;box-shadow:0 8px 26px rgba(0,0,0,.16)}
-.btn:active{transform:scale(.97)}
-.btn.primary{background:rgba(139,183,255,.22);border-color:rgba(139,183,255,.38)}
-.message{font-size:13px;color:var(--muted);text-align:center;min-height:20px}
-.overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(5,8,18,.48);backdrop-filter:blur(12px);z-index:20;padding:22px}
-.modal{width:min(460px,100%);padding:28px;border-radius:28px;background:rgba(24,31,55,.86);border:1px solid rgba(255,255,255,.16);box-shadow:0 25px 80px rgba(0,0,0,.42);text-align:center;animation:pop .22s cubic-bezier(.2,.9,.25,1.2)}
-@keyframes pop{0%{transform:scale(.84);opacity:0}100%{transform:scale(1);opacity:1}}
-.modal h2{margin:0 0 10px;font-size:30px}.modal p{margin:0 0 22px;color:var(--muted);line-height:1.7}
-.hidden{display:none!important}
-@media (max-width:540px){
-  .app{padding-top:12px;gap:10px}
-  .header{align-items:flex-start}.stats{gap:5px}.stat{min-width:58px;padding:7px 8px}.stat b{font-size:17px}
-  .card{border-radius:24px;padding:14px}.grid{gap:6px;padding:6px;border-radius:20px;max-height:63dvh}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>色違いを探せ - stone block</title>
+  <meta name="description" content="周りと違う色のタイルをタップ！タイムアタック・サドンデス・エンドレス・色差アナライザー搭載の色彩感覚ゲーム - stone block" />
+
+  <!-- OGP / Social -->
+  <meta property="og:title" content="色違いを探せ - stone block" />
+  <meta property="og:description" content="周りと違う色のタイルをタップ！タイムアタック・サドンデス・エンドレス対応の色覚チャレンジ" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://stone-block9965.github.io/color/" />
+  <meta property="og:site_name" content="stone block" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Fonts: Expressive Google Sans Flex + Noto Sans JP + Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@6..144,100..1000,0..100&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400..600,0..1,0&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400..600,0..1,0&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Official matraic/m3e (@m3e/web) Material 3 Expressive Web Components -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@m3e/web@2.13.7/dist/all.min.js"></script>
+
+  <style>
+    /* Zero-specificity fallback tokens so <m3e-theme>'s dynamic html{} rules always win */
+    :where(html) {
+      --md-sys-color-primary: #3f5baa;
+      --md-sys-color-on-primary: #ffffff;
+      --md-sys-color-primary-container: #dae2ff;
+      --md-sys-color-on-primary-container: #001849;
+      --md-sys-color-secondary: #535e78;
+      --md-sys-color-on-secondary: #ffffff;
+      --md-sys-color-secondary-container: #d8e2ff;
+      --md-sys-color-on-secondary-container: #101b32;
+      --md-sys-color-tertiary: #006b58;
+      --md-sys-color-on-tertiary: #ffffff;
+      --md-sys-color-tertiary-container: #9ff3dc;
+      --md-sys-color-on-tertiary-container: #002019;
+      --md-sys-color-error: #ba1a1a;
+      --md-sys-color-error-container: #ffdad6;
+      --md-sys-color-on-error-container: #410002;
+      --md-sys-color-surface: #faf8ff;
+      --md-sys-color-surface-container-lowest: #ffffff;
+      --md-sys-color-surface-container-low: #f2f3fc;
+      --md-sys-color-surface-container: #eceef8;
+      --md-sys-color-surface-container-high: #e6e8f2;
+      --md-sys-color-surface-container-highest: #e0e2ec;
+      --md-sys-color-on-surface: #191b23;
+      --md-sys-color-on-surface-variant: #444752;
+      --md-sys-color-outline: #747783;
+      --md-sys-color-outline-variant: #c4c6d3;
+      --md-sys-motion-spring-fast-spatial: cubic-bezier(0.38, 1.21, 0.22, 1);
+      --md-sys-motion-spring-fast-spatial-duration: 350ms;
+      --md-sys-motion-spring-default-spatial: cubic-bezier(0.38, 1.21, 0.22, 1);
+      --md-sys-motion-spring-default-spatial-duration: 500ms;
+      --md-ref-typeface-brand: "Google Sans Flex", "Noto Sans JP", system-ui, sans-serif;
+      --md-ref-typeface-plain: "Google Sans Flex", "Noto Sans JP", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      font-family: "Google Sans Flex", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+      font-variation-settings: "ROND" 50;
+      background-color: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+      transition: background-color 280ms ease, color 280ms ease;
+    }
+
+    m3e-theme {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      width: 100%;
+    }
+
+    body:not(.m3e-ready) main,
+    body:not(.m3e-ready) .topbar-shell,
+    body:not(.m3e-ready) footer {
+      opacity: 0;
+    }
+    body.m3e-ready main,
+    body.m3e-ready .topbar-shell,
+    body.m3e-ready footer {
+      opacity: 1;
+      transition: opacity 220ms ease;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* ============================================================
+       SHARED TOP APP BAR (Identical across /, /stats/, /about/, /color/)
+       ============================================================ */
+    .topbar-shell {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: color-mix(in srgb, var(--md-sys-color-surface) 88%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 40%, transparent);
+    }
+
+    .topbar-inner {
+      width: 100%;
+      max-width: 1640px;
+      margin: 0 auto;
+    }
+
+    m3e-app-bar {
+      --m3e-app-bar-container-color: transparent;
+      --m3e-app-bar-padding-left: clamp(14px, 2vw, 28px);
+      --m3e-app-bar-padding-right: clamp(14px, 2vw, 28px);
+      --m3e-app-bar-small-container-height: 60px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--md-sys-color-on-surface);
+      padding: 4px 10px 4px 4px;
+      border-radius: 999px;
+      transition: background-color 180ms ease;
+    }
+
+    .brand-link:hover {
+      background-color: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      flex: none;
+    }
+
+    .brand-mark m3e-shape {
+      --m3e-shape-size: 34px;
+      --m3e-shape-container-color: var(--md-sys-color-primary-container);
+      position: absolute;
+      inset: 0;
+      transition: transform var(--md-sys-motion-spring-fast-spatial-duration) var(--md-sys-motion-spring-fast-spatial);
+    }
+
+    .brand-link:hover .brand-mark m3e-shape {
+      transform: rotate(22deg) scale(1.08);
+    }
+
+    .brand-mark m3e-icon {
+      position: relative;
+      z-index: 1;
+      color: var(--md-sys-color-on-primary-container);
+      font-size: 18px;
+    }
+
+    .brand-text {
+      font-size: 1.04rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      font-variation-settings: "opsz" 24, "wght" 800, "ROND" 100;
+      white-space: nowrap;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-desktop {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-divider {
+      width: 1px;
+      height: 20px;
+      background-color: color-mix(in srgb, var(--md-sys-color-outline-variant) 65%, transparent);
+      margin: 0 4px;
+    }
+
+    .launcher-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 10px 0 12px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 75%, transparent);
+      background-color: var(--md-sys-color-surface-container-low);
+      color: var(--md-sys-color-on-surface-variant);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease,
+        transform var(--md-sys-motion-spring-fast-spatial-duration) var(--md-sys-motion-spring-fast-spatial);
+    }
+
+    .launcher-pill:hover {
+      background-color: var(--md-sys-color-surface-container);
+      border-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .launcher-pill:active {
+      transform: scale(0.97);
+    }
+
+    .launcher-pill m3e-icon {
+      font-size: 17px;
+      color: var(--md-sys-color-primary);
+    }
+
+    .launcher-kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background-color: var(--md-sys-color-surface-container-highest);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .nav-mobile-btn {
+      display: none;
+    }
+
+    /* ============================================================
+       MAIN 16:9 WIDESCREEN 3-COLUMN GAME BENTO
+       ============================================================ */
+    main {
+      width: 100%;
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: clamp(14px, 1.5vw, 22px) clamp(14px, 2vw, 28px) clamp(14px, 1.6vw, 22px);
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .game-bento {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(276px, 320px) minmax(0, 1fr) minmax(290px, 340px);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    /* ── Left Column: Title Hero + Mode & Rules + Controls ────── */
+    .game-hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-primary) 22%, transparent);
+      padding: 20px 22px;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hero-decor {
+      position: absolute;
+      right: -34px;
+      top: -36px;
+      z-index: -1;
+      pointer-events: none;
+      --m3e-shape-size: 136px;
+      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 50%, transparent);
+    }
+
+    .hero-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 75%, transparent);
+      color: var(--md-sys-color-on-surface);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-eyebrow m3e-icon {
+      font-size: 14px;
+      color: var(--md-sys-color-primary);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(1.5rem, 2vw, 1.95rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      font-variation-settings: "opsz" 48, "wght" 900, "ROND" 100;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0.86;
+    }
+
+    .panel-card {
+      border-radius: 26px;
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel-card.grow {
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .section-label-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-label m3e-icon {
+      font-size: 16px;
+      color: var(--md-sys-color-primary);
+    }
+
+    /* Mode Selector Tiles */
+    .mode-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mode-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 18px;
+      border: 1.5px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 45%, transparent);
+      background-color: var(--md-sys-color-surface-container-lowest);
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition:
+        background-color 160ms ease,
+        border-color 160ms ease,
+        transform var(--md-sys-motion-spring-fast-spatial-duration) var(--md-sys-motion-spring-fast-spatial);
+    }
+
+    .mode-option:hover {
+      border-color: var(--md-sys-color-primary);
+      transform: translateY(-1px);
+    }
+
+    .mode-option.is-selected {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      border-color: var(--md-sys-color-primary);
+    }
+
+    .mode-icon-badge {
+      width: 34px;
+      height: 34px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .mode-icon-badge m3e-shape {
+      position: absolute;
+      inset: 0;
+      --m3e-shape-size: 34px;
+      --m3e-shape-container-color: var(--md-sys-color-surface-container-high);
+    }
+
+    .mode-option.is-selected .mode-icon-badge m3e-shape {
+      --m3e-shape-container-color: var(--md-sys-color-primary);
+    }
+
+    .mode-icon-badge m3e-icon {
+      position: relative;
+      z-index: 1;
+      font-size: 18px;
+      color: var(--md-sys-color-primary);
+    }
+
+    .mode-option.is-selected .mode-icon-badge m3e-icon {
+      color: var(--md-sys-color-on-primary);
+    }
+
+    .mode-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .mode-name {
+      font-size: 0.9rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .mode-desc {
+      margin-top: 2px;
+      font-size: 0.72rem;
+      opacity: 0.78;
+      font-weight: 500;
+    }
+
+    /* Color Mode Segmented Pills */
+    .rule-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .rule-pill {
+      padding: 8px 6px;
+      border-radius: 14px;
+      border: 1.5px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 45%, transparent);
+      background-color: var(--md-sys-color-surface-container-lowest);
+      color: var(--md-sys-color-on-surface-variant);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .rule-pill:hover {
+      border-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .rule-pill.is-selected {
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      border-color: var(--md-sys-color-primary);
+    }
+
+    /* Sound & Shortcuts Row */
+    .utility-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 35%, transparent);
+    }
+
+    .utility-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .utility-left m3e-icon {
+      font-size: 19px;
+      color: var(--md-sys-color-primary);
+    }
+
+    .kbd-hints {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: var(--md-sys-color-on-surface-variant);
+      font-weight: 600;
+    }
+
+    .kbd-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background-color: var(--md-sys-color-surface-container);
+    }
+
+    .kbd-chip kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    /* ── Center Column: Main Game Stage Card ──────────────────── */
+    .board-card {
+      position: relative;
+      border-radius: 32px;
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 2px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
+      padding: clamp(14px, 1.8vw, 22px) clamp(16px, 2vw, 26px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+      transition: border-color 260ms ease, box-shadow 260ms ease;
+    }
+
+    .board-card.is-fever {
+      border-color: var(--md-sys-color-tertiary);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--md-sys-color-tertiary) 18%, transparent);
+    }
+
+    /* Top HUD inside Board Card */
+    .board-hud {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .board-hud-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hud-chips {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 45%, transparent);
+      font-size: 0.8rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .hud-pill m3e-icon {
+      font-size: 16px;
+      color: var(--md-sys-color-primary);
+    }
+
+    .hud-pill.is-primary {
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border-color: transparent;
+    }
+
+    .hud-pill.is-fever {
+      background-color: var(--md-sys-color-tertiary-container);
+      color: var(--md-sys-color-on-tertiary-container);
+      border-color: color-mix(in srgb, var(--md-sys-color-tertiary) 35%, transparent);
+    }
+
+    .hud-pill.is-danger {
+      background-color: var(--md-sys-color-error-container);
+      color: var(--md-sys-color-on-error-container);
+      border-color: transparent;
+    }
+
+    .lives-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .lives-bar m3e-icon {
+      font-size: 18px;
+      color: var(--md-sys-color-error);
+      transition: transform 200ms ease, opacity 200ms ease;
+    }
+
+    .lives-bar m3e-icon.is-lost {
+      opacity: 0.22;
+      transform: scale(0.84);
+    }
+
+    /* Smooth 60fps Expressive Time Bar */
+    .time-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background-color: var(--md-sys-color-surface-container-highest);
+      overflow: hidden;
+    }
+
+    .time-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--md-sys-color-primary), var(--md-sys-color-tertiary));
+      transform-origin: left center;
+      transform: scaleX(1);
+      transition: background 240ms ease;
+    }
+
+    .time-track.is-low .time-fill {
+      background: var(--md-sys-color-error);
+    }
+
+    .time-track.is-hidden {
+      opacity: 0.28;
+    }
+
+    /* Neutral, Eye-Friendly Square Tile Grid */
+    .grid-stage-wrap {
+      position: relative;
+      width: min(100%, 548px, 58vh);
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+    }
+
+    .tile-grid {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      gap: var(--grid-gap, 10px);
+      padding: 12px;
+      border-radius: 26px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 50%, transparent);
+      box-shadow: 0 10px 28px color-mix(in srgb, var(--md-sys-color-on-surface) 6%, transparent);
+      touch-action: none;
+      user-select: none;
+    }
+
+    .tile {
+      appearance: none;
+      border: 0;
+      border-radius: var(--tile-radius, 14px);
+      min-width: 0;
+      min-height: 0;
+      padding: 0;
+      cursor: pointer;
+      touch-action: none;
+      position: relative;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 6px rgba(0, 0, 0, 0.08);
+      transition:
+        transform 100ms var(--md-sys-motion-spring-fast-spatial),
+        opacity 220ms ease,
+        filter 140ms ease,
+        box-shadow 140ms ease;
+    }
+
+    .tile:hover {
+      transform: scale(1.028);
+      z-index: 1;
+    }
+
+    .tile:active {
+      transform: scale(0.93);
+    }
+
+    .tile:focus-visible {
+      outline: 3px solid var(--md-sys-color-primary);
+      outline-offset: 2px;
+      z-index: 2;
+    }
+
+    .tile.is-dimmed {
+      opacity: 0.14;
+      transform: scale(0.88);
+      pointer-events: none;
+    }
+
+    .tile.good {
+      animation: tile-good 260ms var(--md-sys-motion-spring-fast-spatial);
+      box-shadow: 0 0 0 3px var(--md-sys-color-on-surface), 0 8px 20px rgba(0, 0, 0, 0.2);
+      z-index: 3;
+    }
+
+    .tile.bad {
+      animation: tile-bad 240ms ease;
+    }
+
+    @keyframes tile-good {
+      45% { transform: scale(0.86); filter: brightness(1.32); }
+      100% { transform: scale(1.02); }
+    }
+
+    @keyframes tile-bad {
+      20% { transform: translateX(-5px); }
+      45% { transform: translateX(5px); }
+      70% { transform: translateX(-4px); }
+      100% { transform: translateX(0); }
+    }
+
+    /* Floating Score Feedback Toast inside Grid */
+    .float-feedback {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px);
+      pointer-events: none;
+      z-index: 10;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--md-sys-color-on-surface);
+      color: var(--md-sys-color-surface);
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 180ms ease, transform 220ms var(--md-sys-motion-spring-fast-spatial);
+    }
+
+    .float-feedback.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .float-feedback.is-good {
+      background-color: var(--md-sys-color-tertiary);
+      color: var(--md-sys-color-on-tertiary);
+    }
+
+    .float-feedback.is-bad {
+      background-color: var(--md-sys-color-error);
+      color: #ffffff;
+    }
+
+    /* Bottom Action Bar inside Board Card */
+    .board-footer {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .status-line {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--md-sys-color-on-surface-variant);
+      min-height: 1.3em;
+    }
+
+    .board-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ── Right Column: Live Stats + Color Analyzer + Reaction Chart */
+    .score-hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      background-color: var(--md-sys-color-tertiary-container);
+      color: var(--md-sys-color-on-tertiary-container);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-tertiary) 24%, transparent);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      isolation: isolate;
+    }
+
+    .score-decor {
+      position: absolute;
+      right: -28px;
+      bottom: -34px;
+      z-index: -1;
+      pointer-events: none;
+      --m3e-shape-size: 124px;
+      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 44%, transparent);
+    }
+
+    .score-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .score-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.82;
+    }
+
+    .best-pill {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 74%, transparent);
+      color: var(--md-sys-color-on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-big {
+      font-size: clamp(2.2rem, 3.2vw, 3rem);
+      font-weight: 900;
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+      font-variant-numeric: tabular-nums;
+      font-variation-settings: "opsz" 72, "wght" 900, "ROND" 100;
+    }
+
+    .mini-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .mini-kpi {
+      padding: 9px 11px;
+      border-radius: 16px;
+      background-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 72%, transparent);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .mini-kpi-k {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--md-sys-color-on-surface-variant);
+      letter-spacing: 0.04em;
+    }
+
+    .mini-kpi-v {
+      margin-top: 2px;
+      font-size: 1.08rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    /* Color Analyzer Card */
+    .swatch-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .swatch-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px;
+      border-radius: 16px;
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
+      background-color: var(--md-sys-color-surface-container-lowest);
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 140ms ease, border-color 140ms ease;
+    }
+
+    .swatch-btn:hover {
+      border-color: var(--md-sys-color-primary);
+      transform: translateY(-1px);
+    }
+
+    .swatch-preview {
+      width: 100%;
+      height: 36px;
+      border-radius: 10px;
+      background-color: var(--md-sys-color-surface-container-high);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .swatch-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .swatch-role {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .swatch-hex {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .delta-summary {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--md-sys-color-on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Reaction Time Sparkline */
+    .spark-card {
+      flex: 1;
+      justify-content: flex-start;
+    }
+
+    #last-ms-label {
+      text-transform: none;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .spark-wrap {
+      width: 100%;
+      flex: 1;
+      min-height: 82px;
+      border-radius: 16px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 35%, transparent);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .spark-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .spark-empty {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    /* Mobile Compact Score Strip (Hidden on Desktop) */
+    .mobile-score-strip {
+      display: none;
+    }
+
+    /* ============================================================
+       RESULT DIALOG (M3E)
+       ============================================================ */
+    #result-dialog {
+      --m3e-dialog-min-width: min(460px, calc(100vw - 32px));
+      --m3e-dialog-max-width: min(480px, calc(100vw - 32px));
+      --m3e-dialog-shape: 30px;
+    }
+
+    .result-hero {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 18px;
+      border-radius: 22px;
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      margin-bottom: 14px;
+    }
+
+    .rank-badge {
+      width: 66px;
+      height: 66px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .rank-badge m3e-shape {
+      position: absolute;
+      inset: 0;
+      --m3e-shape-size: 66px;
+      --m3e-shape-container-color: var(--md-sys-color-primary);
+    }
+
+    .rank-letter {
+      position: relative;
+      z-index: 1;
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--md-sys-color-on-primary);
+      font-variation-settings: "opsz" 48, "wght" 900, "ROND" 100;
+    }
+
+    .result-mode-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+
+    .result-score-big {
+      font-size: 2.1rem;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-new-best {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background-color: var(--md-sys-color-tertiary);
+      color: var(--md-sys-color-on-tertiary);
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .result-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .result-stat-box {
+      padding: 10px 12px;
+      border-radius: 16px;
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 38%, transparent);
+    }
+
+    .result-stat-k {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .result-stat-v {
+      margin-top: 2px;
+      font-size: 1.12rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-comment {
+      margin: 12px 0 0;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    /* ============================================================
+       DARK MODE CONTRAST REFINEMENTS
+       ============================================================ */
+    body.is-dark .game-hero-card {
+      background-color: color-mix(in srgb, var(--md-sys-color-primary-container) 26%, var(--md-sys-color-surface-container));
+      color: var(--md-sys-color-on-surface);
+      border-color: color-mix(in srgb, var(--md-sys-color-primary) 34%, transparent);
+    }
+
+    body.is-dark .hero-decor {
+      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-primary) 20%, transparent);
+    }
+
+    body.is-dark .score-hero-card {
+      background-color: color-mix(in srgb, var(--md-sys-color-tertiary-container) 24%, var(--md-sys-color-surface-container));
+      color: var(--md-sys-color-on-surface);
+      border-color: color-mix(in srgb, var(--md-sys-color-tertiary) 34%, transparent);
+    }
+
+    body.is-dark .score-decor {
+      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-tertiary) 18%, transparent);
+    }
+
+    body.is-dark .result-hero {
+      background-color: color-mix(in srgb, var(--md-sys-color-primary-container) 32%, var(--md-sys-color-surface-container));
+      color: var(--md-sys-color-on-surface);
+    }
+
+    /* ============================================================
+       SHARED QUICK LAUNCHER DIALOG (Ctrl + K)
+       ============================================================ */
+    #launcher-dialog {
+      --m3e-dialog-min-width: min(560px, calc(100vw - 32px));
+      --m3e-dialog-max-width: min(580px, calc(100vw - 32px));
+      --m3e-dialog-max-height: min(620px, calc(100dvh - 48px));
+      --m3e-dialog-shape: 28px;
+    }
+
+    .launcher-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .launcher-header m3e-icon {
+      color: var(--md-sys-color-primary);
+    }
+
+    .launcher-search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 14px;
+      height: 48px;
+      border-radius: 16px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 2px solid color-mix(in srgb, var(--md-sys-color-primary) 55%, transparent);
+      margin-bottom: 14px;
+    }
+
+    .launcher-search-box m3e-icon {
+      font-size: 20px;
+      color: var(--md-sys-color-primary);
+      flex: none;
+    }
+
+    .launcher-search-box input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 500;
+    }
+
+    .launcher-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .launcher-group-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--md-sys-color-primary);
+      padding: 8px 10px 4px;
+    }
+
+    .launcher-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 14px;
+      background: transparent;
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 140ms ease;
+    }
+
+    .launcher-item:hover,
+    .launcher-item.is-active {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    .launcher-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .launcher-item-left m3e-icon {
+      font-size: 20px;
+      flex: none;
+      color: var(--md-sys-color-primary);
+    }
+
+    .launcher-item-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .launcher-item-sub {
+      font-size: 0.76rem;
+      opacity: 0.76;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .launcher-empty {
+      text-align: center;
+      padding: 28px 12px;
+      font-size: 0.9rem;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    /* ============================================================
+       SHARED FOOTER
+       ============================================================ */
+    footer {
+      width: 100%;
+      border-top: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
+    }
+
+    .footer-inner {
+      width: 100%;
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: 14px clamp(14px, 2vw, 28px) 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--md-sys-color-primary);
+    }
+
+    /* ============================================================
+       RESPONSIVE BREAKPOINTS
+       ============================================================ */
+    @media (max-width: 1220px) {
+      main {
+        align-items: flex-start;
+      }
+
+      .game-bento {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+
+      .board-card {
+        grid-column: 1 / -1;
+        order: -1;
+      }
+
+      .mobile-score-strip {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+      }
+
+      .grid-stage-wrap {
+        width: min(100%, 480px);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .nav-desktop,
+      .nav-divider,
+      .launcher-pill .launcher-label,
+      .launcher-pill .launcher-kbd {
+        display: none;
+      }
+
+      .launcher-pill {
+        padding: 0;
+        width: 36px;
+        justify-content: center;
+      }
+
+      .nav-mobile-btn {
+        display: inline-flex;
+      }
+
+      .game-bento {
+        grid-template-columns: 1fr;
+      }
+
+      .kbd-hints {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .board-card {
+        border-radius: 24px;
+        padding: 14px;
+      }
+
+      .tile-grid {
+        padding: 8px;
+        border-radius: 20px;
+      }
+
+      .board-footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .board-actions {
+        justify-content: space-between;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
 <body>
-<main class="app">
-  <header class="header">
-    <div>
-      <div class="title">色違いを探せ</div>
-      <div class="subtitle">周りと違う色のタイルをタップ！</div>
+  <!-- Official <m3e-theme> directly under <body> so tokens inject onto <html> -->
+  <m3e-theme id="app-theme" color="#2563EB" variant="expressive" motion="expressive" scheme="auto" strong-focus>
+
+    <!-- SHARED TOP APP BAR -->
+    <div class="topbar-shell">
+      <div class="topbar-inner">
+        <m3e-app-bar size="small">
+          <a slot="title" class="brand-link" href="/" aria-label="stone block ホーム">
+            <span class="brand-mark" aria-hidden="true">
+              <m3e-shape name="12-sided-cookie"></m3e-shape>
+              <m3e-icon variant="rounded" name="deployed_code" filled></m3e-icon>
+            </span>
+            <span class="brand-text">stone block</span>
+          </a>
+
+          <div slot="trailing-icon" class="topbar-actions">
+            <!-- Quick Launcher Trigger -->
+            <button
+              type="button"
+              class="launcher-pill"
+              id="open-launcher-btn"
+              aria-label="クイックランチャーを開く (Ctrl+K)"
+            >
+              <m3e-icon variant="rounded" name="search"></m3e-icon>
+              <span class="launcher-label">クイック移動</span>
+              <span class="launcher-kbd" id="kbd-shortcut-label">Ctrl K</span>
+            </button>
+
+            <!-- Desktop Navigation -->
+            <nav class="nav-desktop" aria-label="メインナビゲーション">
+              <m3e-button variant="tonal" size="small" href="/#works">作ったもの</m3e-button>
+              <m3e-button variant="text" size="small" href="/#all-links">リンク</m3e-button>
+              <m3e-button variant="text" size="small" href="/stats/">Stats</m3e-button>
+              <m3e-button variant="text" size="small" href="/about/">About</m3e-button>
+            </nav>
+
+            <span class="nav-divider" aria-hidden="true"></span>
+
+            <!-- Theme Color Palette -->
+            <m3e-icon-button id="palette-btn" aria-label="テーマカラーを変更">
+              <m3e-icon variant="rounded" name="palette"></m3e-icon>
+              <m3e-menu-trigger for="palette-menu"></m3e-menu-trigger>
+            </m3e-icon-button>
+            <m3e-tooltip for="palette-btn">テーマカラー</m3e-tooltip>
+
+            <!-- Color Scheme Toggle -->
+            <m3e-icon-button id="scheme-btn" variant="tonal" toggle aria-label="ライト／ダークモード切替">
+              <m3e-icon variant="rounded" name="dark_mode"></m3e-icon>
+              <m3e-icon slot="selected" variant="rounded" name="light_mode" filled></m3e-icon>
+            </m3e-icon-button>
+            <m3e-tooltip for="scheme-btn">外観モード</m3e-tooltip>
+
+            <!-- Mobile Menu -->
+            <m3e-icon-button class="nav-mobile-btn" id="mobile-nav-btn" aria-label="メニューを開く">
+              <m3e-icon variant="rounded" name="menu"></m3e-icon>
+              <m3e-menu-trigger for="mobile-nav-menu"></m3e-menu-trigger>
+            </m3e-icon-button>
+          </div>
+        </m3e-app-bar>
+      </div>
     </div>
-    <div class="stats">
-      <div class="stat"><b id="score">0</b><span>スコア</span></div>
-      <div class="stat"><b id="stage">1</b><span>ステージ</span></div>
-    </div>
-  </header>
 
-  <section class="card">
-    <div class="prompt" id="prompt">違う色を1つ見つけよう！<small id="hint">最初は 2×2 から</small></div>
-    <div class="grid" id="grid" aria-label="色違いタイルのゲーム盤"></div>
-    <div class="bottom">
-      <div class="message" id="message">タップするだけでOK</div>
-    </div>
-  </section>
-</main>
+    <!-- Palette Menu -->
+    <m3e-menu id="palette-menu">
+      <m3e-menu-item data-seed="#2563EB">
+        <m3e-theme-icon slot="icon" color="#2563EB"></m3e-theme-icon>
+        Cobalt（デフォルト）
+      </m3e-menu-item>
+      <m3e-menu-item data-seed="#0F9D58">
+        <m3e-theme-icon slot="icon" color="#0F9D58"></m3e-theme-icon>
+        Emerald
+      </m3e-menu-item>
+      <m3e-menu-item data-seed="#7C3AED">
+        <m3e-theme-icon slot="icon" color="#7C3AED"></m3e-theme-icon>
+        Amethyst
+      </m3e-menu-item>
+      <m3e-menu-item data-seed="#D94E2A">
+        <m3e-theme-icon slot="icon" color="#D94E2A"></m3e-theme-icon>
+        Terracotta
+      </m3e-menu-item>
+    </m3e-menu>
 
-<div class="overlay hidden" id="overlay">
-  <div class="modal">
-    <h2 id="resultTitle">ゲーム終了</h2>
-    <p id="resultText"></p>
-    <button class="btn primary" id="restart">もう一回</button>
-  </div>
-</div>
+    <!-- Mobile Navigation Menu -->
+    <m3e-menu id="mobile-nav-menu">
+      <m3e-menu-item href="/">
+        <m3e-icon slot="icon" variant="rounded" name="home"></m3e-icon>
+        ホーム
+      </m3e-menu-item>
+      <m3e-menu-item href="/#works">
+        <m3e-icon slot="icon" variant="rounded" name="apps"></m3e-icon>
+        作ったもの
+      </m3e-menu-item>
+      <m3e-menu-item href="/stats/">
+        <m3e-icon slot="icon" variant="rounded" name="bar_chart"></m3e-icon>
+        Stats
+      </m3e-menu-item>
+      <m3e-menu-item href="/about/">
+        <m3e-icon slot="icon" variant="rounded" name="person"></m3e-icon>
+        About
+      </m3e-menu-item>
+      <m3e-divider></m3e-divider>
+      <m3e-menu-item href="https://x.com/stone_block9965" target="_blank" rel="noopener noreferrer">
+        <m3e-icon slot="icon" variant="rounded" name="open_in_new"></m3e-icon>
+        X垢 (@stone_block9965)
+      </m3e-menu-item>
+    </m3e-menu>
 
-<script>
-(() => {
-  const grid = document.getElementById('grid');
-  const scoreEl = document.getElementById('score');
-  const stageEl = document.getElementById('stage');
-  const hintEl = document.getElementById('hint');
-  const messageEl = document.getElementById('message');
-  const overlay = document.getElementById('overlay');
-  const resultText = document.getElementById('resultText');
-  const restart = document.getElementById('restart');
+    <!-- MAIN 16:9 WIDESCREEN GAME BENTO -->
+    <main>
+      <div class="game-bento">
 
-  let stage = 1;
-  let score = 0;
-  let locked = false;
-  let currentAnswer = -1;
-  let startedAt = 0;
-  let best = Number(localStorage.getItem('irochigai-best') || 0);
+        <!-- LEFT COLUMN: Title Hero + Mode Selector + Color Rule + Sound -->
+        <aside class="col-stack" aria-label="ゲーム設定">
+          <section class="game-hero-card">
+            <m3e-shape class="hero-decor" name="12-sided-cookie" aria-hidden="true"></m3e-shape>
+            <div class="hero-badge-row">
+              <span class="hero-eyebrow">
+                <m3e-icon variant="rounded" name="grid_view"></m3e-icon>
+                COLOR VISION GAME
+              </span>
+            </div>
+            <div>
+              <h1 class="hero-title">色違いを探せ</h1>
+              <p class="hero-sub">周りと違う色のタイルを素早くタップ！</p>
+            </div>
+          </section>
 
-  const clamp = (n,a,b) => Math.max(a, Math.min(b,n));
-  const rand = n => Math.floor(Math.random()*n);
+          <section class="panel-card grow" aria-label="モードとルール選択">
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="section-label">
+                <span class="section-label-left">
+                  <m3e-icon variant="rounded" name="sports_esports"></m3e-icon>
+                  ゲームモード
+                </span>
+              </div>
 
-  function gridSize(s){
-    if(s <= 3) return 2;
-    if(s <= 7) return 3;
-    if(s <= 12) return 4;
-    if(s <= 18) return 5;
-    if(s <= 25) return 6;
-    if(s <= 33) return 7;
-    if(s <= 42) return 8;
-    return 9;
-  }
+              <div class="mode-list" role="radiogroup" aria-label="ゲームモード">
+                <button type="button" class="mode-option is-selected" data-mode="timed" role="radio" aria-checked="true">
+                  <span class="mode-icon-badge" aria-hidden="true">
+                    <m3e-shape name="8-leaf-clover"></m3e-shape>
+                    <m3e-icon variant="rounded" name="timer"></m3e-icon>
+                  </span>
+                  <span class="mode-info">
+                    <div class="mode-name">タイムアタック (60s)</div>
+                    <div class="mode-desc">5連続コンボで+1.5秒 / ミスで-2秒</div>
+                  </span>
+                </button>
 
-  function makeRound(){
-    locked = false;
-    const size = gridSize(stage);
-    const count = size*size;
-    currentAnswer = rand(count);
-    const hue = rand(360);
-    const sat = 65 + rand(20);
-    const light = 48 + rand(10);
-    // Difficulty rises gradually: the odd tile gets closer to the base color.
-    const diff = clamp(27 - stage*0.55, 7, 27);
-    const oddLight = clamp(light + (Math.random()<.5 ? -diff : diff), 18, 82);
+                <button type="button" class="mode-option" data-mode="survival" role="radio" aria-checked="false">
+                  <span class="mode-icon-badge" aria-hidden="true">
+                    <m3e-shape name="7-sided-cookie"></m3e-shape>
+                    <m3e-icon variant="rounded" name="favorite" filled></m3e-icon>
+                  </span>
+                  <span class="mode-info">
+                    <div class="mode-name">サドンデス (ライフ3)</div>
+                    <div class="mode-desc">限界の色差までどこまで進めるか</div>
+                  </span>
+                </button>
 
-    grid.style.gridTemplateColumns = `repeat(${size},1fr)`;
-    grid.style.gridTemplateRows = `repeat(${size},1fr)`;
-    grid.innerHTML = '';
+                <button type="button" class="mode-option" data-mode="endless" role="radio" aria-checked="false">
+                  <span class="mode-icon-badge" aria-hidden="true">
+                    <m3e-shape name="4-sided-cookie"></m3e-shape>
+                    <m3e-icon variant="rounded" name="all_inclusive"></m3e-icon>
+                  </span>
+                  <span class="mode-info">
+                    <div class="mode-name">エンドレス</div>
+                    <div class="mode-desc">時間無制限でまったり色覚トレ</div>
+                  </span>
+                </button>
+              </div>
+            </div>
 
-    const frag = document.createDocumentFragment();
-    for(let i=0;i<count;i++){
-      const tile = document.createElement('button');
-      tile.className = 'tile';
-      tile.type = 'button';
-      tile.dataset.index = i;
-      tile.setAttribute('aria-label', 'タイル');
-      const l = i === currentAnswer ? oddLight : light;
-      tile.style.background = `hsl(${hue} ${sat}% ${l}%)`;
-      frag.appendChild(tile);
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="section-label">
+                <span class="section-label-left">
+                  <m3e-icon variant="rounded" name="tune"></m3e-icon>
+                  色差タイプ
+                </span>
+              </div>
+              <div class="rule-grid" role="radiogroup" aria-label="色差タイプ">
+                <button type="button" class="rule-pill is-selected" data-rule="balanced" aria-checked="true">バランス</button>
+                <button type="button" class="rule-pill" data-rule="classic" aria-checked="false">明度のみ</button>
+                <button type="button" class="rule-pill" data-rule="hard" aria-checked="false">色相ハード</button>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="utility-row">
+                <span class="utility-left">
+                  <m3e-icon id="sound-icon" variant="rounded" name="volume_up"></m3e-icon>
+                  <span id="sound-label">シンセ効果音 ON</span>
+                </span>
+                <m3e-button variant="tonal" size="small" id="sound-toggle-btn">切替</m3e-button>
+              </div>
+
+              <div class="kbd-hints" aria-label="キーボードショートカット">
+                <span class="kbd-chip"><kbd>H</kbd> ヒント</span>
+                <span class="kbd-chip"><kbd>R</kbd> リセット</span>
+                <span class="kbd-chip"><kbd>M</kbd> 音切替</span>
+              </div>
+            </div>
+          </section>
+        </aside>
+
+        <!-- CENTER COLUMN: Main Game Board -->
+        <section class="board-card" id="board-card" aria-label="ゲーム盤">
+          <!-- Mobile Quick Score Bar (shown on <=1220px) -->
+          <div class="mobile-score-strip">
+            <span class="hud-pill is-primary">
+              <m3e-icon variant="rounded" name="stars" filled></m3e-icon>
+              <span>スコア <b id="mobile-score">0</b></span>
+            </span>
+            <span class="hud-pill">
+              <span>コンボ <b id="mobile-combo">0</b></span>
+            </span>
+          </div>
+
+          <!-- Board Top HUD -->
+          <div class="board-hud">
+            <div class="board-hud-row">
+              <div class="hud-chips">
+                <span class="hud-pill is-primary">
+                  <m3e-icon variant="rounded" name="flag"></m3e-icon>
+                  <span>Stage <b id="stage">1</b></span>
+                </span>
+                <span class="hud-pill" id="grid-size-pill">2×2</span>
+                <span class="hud-pill" id="diff-pill">ΔL 26.5%</span>
+              </div>
+
+              <div class="hud-chips">
+                <span class="hud-pill is-fever" id="fever-pill" style="display:none;">
+                  <m3e-icon variant="rounded" name="local_fire_department" filled></m3e-icon>
+                  FEVER ×1.5
+                </span>
+
+                <!-- Timer or Lives depending on mode -->
+                <span class="hud-pill" id="timer-pill">
+                  <m3e-icon variant="rounded" name="timer"></m3e-icon>
+                  <b id="timer-val">60.0s</b>
+                </span>
+
+                <span class="hud-pill" id="lives-pill" style="display:none;">
+                  <span class="lives-bar" id="lives-bar" aria-label="残りライフ">
+                    <m3e-icon variant="rounded" name="favorite" filled></m3e-icon>
+                    <m3e-icon variant="rounded" name="favorite" filled></m3e-icon>
+                    <m3e-icon variant="rounded" name="favorite" filled></m3e-icon>
+                  </span>
+                </span>
+              </div>
+            </div>
+
+            <div class="time-track" id="time-track" aria-hidden="true">
+              <div class="time-fill" id="time-fill"></div>
+            </div>
+          </div>
+
+          <!-- Square Interactive Tile Grid -->
+          <div class="grid-stage-wrap">
+            <div class="float-feedback" id="float-feedback" aria-live="polite"></div>
+            <div class="tile-grid" id="grid" aria-label="色違いタイルのゲーム盤"></div>
+          </div>
+
+          <!-- Board Bottom Controls -->
+          <div class="board-footer">
+            <div class="status-line" id="message">最初のタイルをタップすると計測スタート！</div>
+            <div class="board-actions">
+              <m3e-button variant="tonal" size="small" id="hint-btn">
+                <m3e-icon slot="icon" variant="rounded" name="lightbulb"></m3e-icon>
+                <span id="hint-btn-label">ヒント (3)</span>
+              </m3e-button>
+              <m3e-button variant="outlined" size="small" id="finish-btn" style="display:none;">
+                <m3e-icon slot="icon" variant="rounded" name="emoji_events"></m3e-icon>
+                結果を見る
+              </m3e-button>
+              <m3e-button variant="outlined" size="small" id="reset-btn">
+                <m3e-icon slot="icon" variant="rounded" name="refresh"></m3e-icon>
+                リスタート
+              </m3e-button>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT COLUMN: Score Telemetry + Color Analyzer + Reaction Sparkline -->
+        <aside class="col-stack" aria-label="スコアとカラー解析">
+          <!-- Score Hero Card -->
+          <section class="score-hero-card">
+            <m3e-shape class="score-decor" name="very-sunny" aria-hidden="true"></m3e-shape>
+            <div class="score-top">
+              <span class="score-label">SCORE</span>
+              <span class="best-pill" id="best-pill">BEST 0</span>
+            </div>
+            <div class="score-big" id="score">0</div>
+            <div class="mini-kpi-grid">
+              <div class="mini-kpi">
+                <div class="mini-kpi-k">コンボ / 最大</div>
+                <div class="mini-kpi-v"><span id="combo-val">0</span> <span style="opacity:.55;font-size:.82rem;">/ <span id="max-combo-val">0</span></span></div>
+              </div>
+              <div class="mini-kpi">
+                <div class="mini-kpi-k">命中率</div>
+                <div class="mini-kpi-v" id="acc-val">100%</div>
+              </div>
+              <div class="mini-kpi">
+                <div class="mini-kpi-k">平均反応</div>
+                <div class="mini-kpi-v" id="avg-ms-val">-- ms</div>
+              </div>
+              <div class="mini-kpi">
+                <div class="mini-kpi-k">最速タップ</div>
+                <div class="mini-kpi-v" id="fast-ms-val">-- ms</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Color Analyzer (Last Round Base vs Odd + One-Click HEX Copy) -->
+          <section class="panel-card" aria-label="カラーアナライザー">
+            <div class="section-label">
+              <span class="section-label-left">
+                <m3e-icon variant="rounded" name="colorize"></m3e-icon>
+                直前カラー解析
+              </span>
+              <span id="copy-color-status" style="font-size:.7rem;color:var(--md-sys-color-primary);">クリックでHEXコピー</span>
+            </div>
+
+            <div class="swatch-pair">
+              <button type="button" class="swatch-btn" id="swatch-base-btn" disabled>
+                <div class="swatch-preview" id="swatch-base-preview"></div>
+                <div class="swatch-meta">
+                  <span class="swatch-role">ベース</span>
+                  <span class="swatch-hex" id="swatch-base-hex">------</span>
+                </div>
+              </button>
+
+              <button type="button" class="swatch-btn" id="swatch-odd-btn" disabled>
+                <div class="swatch-preview" id="swatch-odd-preview"></div>
+                <div class="swatch-meta">
+                  <span class="swatch-role">色違い</span>
+                  <span class="swatch-hex" id="swatch-odd-hex">------</span>
+                </div>
+              </button>
+            </div>
+
+            <div class="delta-summary">
+              <span id="analyzer-delta">1問クリアすると色差を表示</span>
+              <span id="analyzer-reaction">-- ms</span>
+            </div>
+          </section>
+
+          <!-- Reaction Time Sparkline -->
+          <section class="panel-card spark-card" aria-label="反応スピード推移">
+            <div class="section-label">
+              <span class="section-label-left">
+                <m3e-icon variant="rounded" name="show_chart"></m3e-icon>
+                反応スピード推移 (直近12問)
+              </span>
+              <span id="last-ms-label">--</span>
+            </div>
+
+            <div class="spark-wrap" id="spark-wrap">
+              <span class="spark-empty" id="spark-empty">タップするとリアルタイムに描画されます</span>
+              <svg class="spark-svg" id="spark-svg" viewBox="0 0 260 60" style="display:none;" aria-hidden="true">
+                <defs>
+                  <linearGradient id="spark-grad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="var(--md-sys-color-primary)" stop-opacity="0.34" />
+                    <stop offset="100%" stop-color="var(--md-sys-color-primary)" stop-opacity="0.02" />
+                  </linearGradient>
+                </defs>
+                <path id="spark-area" fill="url(#spark-grad)"></path>
+                <path id="spark-line" fill="none" stroke="var(--md-sys-color-primary)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                <circle id="spark-dot" r="4" fill="var(--md-sys-color-tertiary)" stroke="var(--md-sys-color-surface-container-lowest)" stroke-width="2"></circle>
+              </svg>
+            </div>
+          </section>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- SHARED FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <span>&copy; stone block 2026</span>
+        <div class="footer-links">
+          <a href="/">ホーム</a>
+          <a href="/about/">About</a>
+          <a href="/stats/">Stats</a>
+          <a href="/#all-links">リンク一覧</a>
+          <button type="button" id="footer-open-launcher-btn">クイック移動 (Ctrl+K)</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- RESULT DIALOG -->
+    <m3e-dialog id="result-dialog" aria-label="ゲーム結果">
+      <div slot="header" class="launcher-header">
+        <m3e-icon variant="rounded" name="emoji_events" filled></m3e-icon>
+        <span id="result-title">タイムアップ！</span>
+      </div>
+
+      <div>
+        <div class="result-hero">
+          <span class="rank-badge" aria-hidden="true">
+            <m3e-shape id="rank-shape" name="12-sided-cookie"></m3e-shape>
+            <span class="rank-letter" id="rank-letter">S</span>
+          </span>
+          <div>
+            <div class="result-mode-tag" id="result-mode-tag">TIME ATTACK</div>
+            <div class="result-score-big" id="result-score">0</div>
+            <span class="result-new-best" id="result-new-best" style="display:none;">
+              <m3e-icon variant="rounded" name="auto_awesome" style="font-size:13px;"></m3e-icon>
+              NEW BEST!
+            </span>
+          </div>
+        </div>
+
+        <div class="result-stats-grid">
+          <div class="result-stat-box">
+            <div class="result-stat-k">到達ステージ</div>
+            <div class="result-stat-v" id="res-stage">Stage 1</div>
+          </div>
+          <div class="result-stat-box">
+            <div class="result-stat-k">最大コンボ</div>
+            <div class="result-stat-v" id="res-combo">0</div>
+          </div>
+          <div class="result-stat-box">
+            <div class="result-stat-k">平均反応 / 命中率</div>
+            <div class="result-stat-v" id="res-speed">-- ms / 100%</div>
+          </div>
+          <div class="result-stat-box">
+            <div class="result-stat-k">ベストスコア</div>
+            <div class="result-stat-v" id="res-best">0</div>
+          </div>
+        </div>
+
+        <p class="result-comment" id="res-comment"></p>
+      </div>
+
+      <div slot="actions" style="display:flex;gap:8px;flex-wrap:wrap;">
+        <m3e-button variant="tonal" size="small" id="copy-result-btn">
+          <m3e-icon slot="icon" variant="rounded" name="content_copy" id="copy-result-icon"></m3e-icon>
+          <span id="copy-result-label">結果をコピー</span>
+        </m3e-button>
+        <m3e-button variant="filled" size="small" id="modal-restart-btn">
+          <m3e-icon slot="icon" variant="rounded" name="replay"></m3e-icon>
+          もう一回
+        </m3e-button>
+      </div>
+    </m3e-dialog>
+
+    <!-- SHARED QUICK LAUNCHER DIALOG (Ctrl + K) -->
+    <m3e-dialog id="launcher-dialog" aria-label="クイック移動ランチャー">
+      <div slot="header" class="launcher-header">
+        <m3e-icon variant="rounded" name="bolt" filled></m3e-icon>
+        <span>クイック移動</span>
+      </div>
+
+      <div>
+        <div class="launcher-search-box">
+          <m3e-icon variant="rounded" name="search"></m3e-icon>
+          <input
+            id="launcher-input"
+            type="search"
+            placeholder="ページ・作品・SNS・テーマを検索..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+        <div class="launcher-list" id="launcher-list" role="listbox" aria-label="移動先候補"></div>
+      </div>
+
+      <div slot="actions">
+        <m3e-button variant="text" size="small">
+          <m3e-dialog-action>閉じる</m3e-dialog-action>
+        </m3e-button>
+      </div>
+    </m3e-dialog>
+
+  </m3e-theme>
+
+  <script>
+    /* ============================================================
+       SHARED THEME & LAUNCHER
+       ============================================================ */
+    const themeEl = document.getElementById("app-theme");
+    const schemeBtn = document.getElementById("scheme-btn");
+    const paletteMenu = document.getElementById("palette-menu");
+    const launcherDialog = document.getElementById("launcher-dialog");
+    const launcherInput = document.getElementById("launcher-input");
+    const launcherList = document.getElementById("launcher-list");
+
+    const THEME_SEED_KEY = "stoneblock-m3e-seed";
+    const THEME_SCHEME_KEY = "stoneblock-m3e-scheme";
+
+    function syncThemeUI() {
+      if (!themeEl) return;
+      const dark = Boolean(themeEl.isDark);
+      document.body.classList.toggle("is-dark", dark);
+      if (schemeBtn) schemeBtn.selected = dark;
     }
-    grid.appendChild(frag);
-    hintEl.textContent = `${size}×${size} ・ 違う色は1つ`;
-    startedAt = performance.now();
-  }
 
-  function gameOver(){
-    best = Math.max(best, score);
-    localStorage.setItem('irochigai-best', best);
-    resultText.innerHTML = `スコア：<b>${score}</b><br>到達ステージ：<b>${stage}</b><br>ベストスコア：<b>${best}</b>`;
-    overlay.classList.remove('hidden');
-  }
+    function setThemeColor(hex) {
+      if (!themeEl) return;
+      themeEl.setAttribute("color", hex);
+      try { localStorage.setItem(THEME_SEED_KEY, hex); } catch {}
+    }
 
-  function handleTap(tile){
-    if(locked) return;
-    locked = true;
-    const idx = Number(tile.dataset.index);
-    const reaction = Math.round(performance.now() - startedAt);
+    function toggleDarkMode() {
+      if (!themeEl) return;
+      const next = themeEl.isDark ? "light" : "dark";
+      themeEl.setAttribute("scheme", next);
+      try { localStorage.setItem(THEME_SCHEME_KEY, next); } catch {}
+      requestAnimationFrame(syncThemeUI);
+    }
 
-    if(idx === currentAnswer){
-      tile.classList.add('good');
-      const speedBonus = Math.max(0, Math.floor((1200 - reaction)/100));
-      const gained = 100 + stage*10 + speedBonus;
-      score += gained;
-      stage++;
-      scoreEl.textContent = score;
-      stageEl.textContent = stage;
-      messageEl.textContent = `${reaction} ms！ +${gained}点`;
-      setTimeout(makeRound, 170);
-    } else {
-      tile.classList.add('bad');
-      score = Math.max(0, score - 50);
-      scoreEl.textContent = score;
-      messageEl.textContent = 'はずれ！ −50点';
-      // Briefly reveal the answer, then continue at the same stage.
-      const answer = grid.querySelector(`[data-index="${currentAnswer}"]`);
-      if(answer) answer.classList.add('good');
+    try {
+      const savedSeed = localStorage.getItem(THEME_SEED_KEY);
+      if (savedSeed) themeEl.setAttribute("color", savedSeed);
+      const savedScheme = localStorage.getItem(THEME_SCHEME_KEY);
+      if (savedScheme === "light" || savedScheme === "dark") {
+        themeEl.setAttribute("scheme", savedScheme);
+      }
+    } catch {}
+
+    customElements.whenDefined("m3e-theme").then(() => {
+      document.body.classList.add("m3e-ready");
+      syncThemeUI();
+    });
+    setTimeout(() => document.body.classList.add("m3e-ready"), 900);
+
+    themeEl?.addEventListener("change", syncThemeUI);
+    schemeBtn?.addEventListener("click", toggleDarkMode);
+
+    paletteMenu?.addEventListener("click", (e) => {
+      const item = e.target.closest("m3e-menu-item[data-seed]");
+      if (item) setThemeColor(item.getAttribute("data-seed"));
+    });
+
+    /* ============================================================
+       WEB AUDIO SYNTHESIZER (Zero External Assets)
+       ============================================================ */
+    const SOUND_KEY = "irochigai-sound";
+    let soundEnabled = true;
+    try {
+      const savedSound = localStorage.getItem(SOUND_KEY);
+      if (savedSound === "off") soundEnabled = false;
+    } catch {}
+
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!soundEnabled) return null;
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        audioCtx = new Ctx();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    const PENTATONIC = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51];
+
+    function playTone(freq, duration = 0.11, type = "triangle", gainPeak = 0.14, delay = 0) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function playCorrectSound(combo) {
+      const freq = PENTATONIC[Math.min(combo - 1, PENTATONIC.length - 1)] || 523.25;
+      playTone(freq, 0.11, "triangle", 0.13, 0);
+      if (combo > 0 && combo % 5 === 0) {
+        // Fever chime!
+        playTone(freq * 1.25, 0.15, "sine", 0.11, 0.06);
+        playTone(freq * 1.5, 0.19, "sine", 0.11, 0.12);
+      }
+    }
+
+    function playWrongSound() {
+      playTone(195, 0.13, "sawtooth", 0.09, 0);
+      playTone(155, 0.16, "sawtooth", 0.08, 0.07);
+    }
+
+    function playHintSound() {
+      playTone(740, 0.09, "sine", 0.09, 0);
+      playTone(987.77, 0.14, "sine", 0.09, 0.06);
+    }
+
+    function playFinishSound() {
+      playTone(523.25, 0.14, "triangle", 0.12, 0);
+      playTone(659.25, 0.14, "triangle", 0.12, 0.09);
+      playTone(783.99, 0.16, "triangle", 0.12, 0.18);
+      playTone(1046.5, 0.28, "triangle", 0.13, 0.27);
+    }
+
+    const soundIconEl = document.getElementById("sound-icon");
+    const soundLabelEl = document.getElementById("sound-label");
+
+    function updateSoundUI() {
+      if (soundIconEl) soundIconEl.setAttribute("name", soundEnabled ? "volume_up" : "volume_off");
+      if (soundLabelEl) soundLabelEl.textContent = soundEnabled ? "シンセ効果音 ON" : "シンセ効果音 OFF";
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      try { localStorage.setItem(SOUND_KEY, soundEnabled ? "on" : "off"); } catch {}
+      updateSoundUI();
+      if (soundEnabled) playTone(659.25, 0.09, "triangle", 0.1);
+    }
+
+    document.getElementById("sound-toggle-btn")?.addEventListener("click", toggleSound);
+    updateSoundUI();
+
+    /* ============================================================
+       COLOR UTILS (HSL -> HEX)
+       ============================================================ */
+    const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+    const randInt = (n) => Math.floor(Math.random() * n);
+
+    function hslToHex(h, s, l) {
+      const hh = ((h % 360) + 360) % 360;
+      const ss = clamp(s, 0, 100) / 100;
+      const ll = clamp(l, 0, 100) / 100;
+      const a = ss * Math.min(ll, 1 - ll);
+      const f = (n) => {
+        const k = (n + hh / 30) % 12;
+        const c = ll - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
+        return Math.round(255 * c).toString(16).padStart(2, "0");
+      };
+      return `#${f(0)}${f(8)}${f(4)}`.toUpperCase();
+    }
+
+    /* ============================================================
+       CORE GAME ENGINE
+       ============================================================ */
+    const TIMED_LIMIT_MS = 60000;
+    const SURVIVAL_LIVES = 3;
+    const MAX_HINTS = 3;
+
+    const MODE_META = {
+      timed: { label: "タイムアタック (60s)", key: "irochigai-best-timed", endTitle: "タイムアップ！" },
+      survival: { label: "サドンデス (ライフ3)", key: "irochigai-best-survival", endTitle: "ゲームオーバー" },
+      endless: { label: "エンドレス", key: "irochigai-best-endless", endTitle: "プレイリザルト" },
+    };
+
+    const gridEl = document.getElementById("grid");
+    const boardCardEl = document.getElementById("board-card");
+    const scoreEl = document.getElementById("score");
+    const mobileScoreEl = document.getElementById("mobile-score");
+    const mobileComboEl = document.getElementById("mobile-combo");
+    const stageEl = document.getElementById("stage");
+    const gridSizePill = document.getElementById("grid-size-pill");
+    const diffPill = document.getElementById("diff-pill");
+    const feverPill = document.getElementById("fever-pill");
+    const timerPill = document.getElementById("timer-pill");
+    const timerValEl = document.getElementById("timer-val");
+    const timeTrackEl = document.getElementById("time-track");
+    const timeFillEl = document.getElementById("time-fill");
+    const livesPill = document.getElementById("lives-pill");
+    const livesBar = document.getElementById("lives-bar");
+    const messageEl = document.getElementById("message");
+    const floatEl = document.getElementById("float-feedback");
+    const bestPill = document.getElementById("best-pill");
+    const comboValEl = document.getElementById("combo-val");
+    const maxComboValEl = document.getElementById("max-combo-val");
+    const accValEl = document.getElementById("acc-val");
+    const avgMsValEl = document.getElementById("avg-ms-val");
+    const fastMsValEl = document.getElementById("fast-ms-val");
+    const hintBtn = document.getElementById("hint-btn");
+    const hintBtnLabel = document.getElementById("hint-btn-label");
+    const finishBtn = document.getElementById("finish-btn");
+    const resultDialog = document.getElementById("result-dialog");
+
+    const swatchBaseBtn = document.getElementById("swatch-base-btn");
+    const swatchOddBtn = document.getElementById("swatch-odd-btn");
+    const swatchBasePreview = document.getElementById("swatch-base-preview");
+    const swatchOddPreview = document.getElementById("swatch-odd-preview");
+    const swatchBaseHex = document.getElementById("swatch-base-hex");
+    const swatchOddHex = document.getElementById("swatch-odd-hex");
+    const analyzerDelta = document.getElementById("analyzer-delta");
+    const analyzerReaction = document.getElementById("analyzer-reaction");
+    const copyColorStatus = document.getElementById("copy-color-status");
+
+    const sparkEmpty = document.getElementById("spark-empty");
+    const sparkSvg = document.getElementById("spark-svg");
+    const sparkLine = document.getElementById("spark-line");
+    const sparkArea = document.getElementById("spark-area");
+    const sparkDot = document.getElementById("spark-dot");
+    const lastMsLabel = document.getElementById("last-ms-label");
+
+    let mode = "timed"; // timed | survival | endless
+    let colorRule = "balanced"; // balanced | classic | hard
+
+    let stage = 1;
+    let score = 0;
+    let combo = 0;
+    let maxCombo = 0;
+    let hits = 0;
+    let misses = 0;
+    let lives = SURVIVAL_LIVES;
+    let hintsLeft = MAX_HINTS;
+    let hintUsedThisRound = false;
+    let reactions = [];
+    let currentAnswer = -1;
+    let currentRoundInfo = null;
+    let locked = false;
+    let running = false;
+    let finished = false;
+    let roundStartedAt = 0;
+    let remainingMs = TIMED_LIMIT_MS;
+    let lastTickAt = 0;
+    let rafId = 0;
+    let floatTimer = 0;
+    let lastResultSummaryText = "";
+
+    function getBestForMode(m) {
+      try {
+        const key = MODE_META[m].key;
+        const val = Number(localStorage.getItem(key) || 0);
+        if (m === "endless") {
+          const legacy = Number(localStorage.getItem("irochigai-best") || 0);
+          return Math.max(val, legacy);
+        }
+        return val;
+      } catch {
+        return 0;
+      }
+    }
+
+    function saveBestForMode(m, newScore) {
+      const prev = getBestForMode(m);
+      if (newScore > prev) {
+        try {
+          localStorage.setItem(MODE_META[m].key, String(newScore));
+          if (m === "endless") localStorage.setItem("irochigai-best", String(newScore));
+        } catch {}
+        return true;
+      }
+      return false;
+    }
+
+    function gridSize(s) {
+      if (s <= 2) return 2;
+      if (s <= 5) return 3;
+      if (s <= 10) return 4;
+      if (s <= 16) return 5;
+      if (s <= 23) return 6;
+      if (s <= 31) return 7;
+      if (s <= 40) return 8;
+      return 9;
+    }
+
+    function showFloat(text, kind = "good") {
+      if (!floatEl) return;
+      floatEl.textContent = text;
+      floatEl.className = `float-feedback is-visible is-${kind}`;
+      clearTimeout(floatTimer);
+      floatTimer = setTimeout(() => {
+        floatEl.classList.remove("is-visible");
+      }, 650);
+    }
+
+    function updateLivesUI() {
+      const icons = livesBar?.querySelectorAll("m3e-icon") || [];
+      icons.forEach((el, idx) => el.classList.toggle("is-lost", idx >= lives));
+    }
+
+    function updateTelemetryUI() {
+      scoreEl.textContent = score.toLocaleString("ja-JP");
+      if (mobileScoreEl) mobileScoreEl.textContent = score.toLocaleString("ja-JP");
+      if (mobileComboEl) mobileComboEl.textContent = String(combo);
+      stageEl.textContent = String(stage);
+      comboValEl.textContent = String(combo);
+      maxComboValEl.textContent = String(maxCombo);
+
+      const totalAttempts = hits + misses;
+      const acc = totalAttempts > 0 ? Math.round((hits / totalAttempts) * 100) : 100;
+      accValEl.textContent = `${acc}%`;
+
+      if (reactions.length > 0) {
+        const avg = Math.round(reactions.reduce((a, b) => a + b, 0) / reactions.length);
+        const fastest = Math.min(...reactions);
+        avgMsValEl.textContent = `${avg} ms`;
+        fastMsValEl.textContent = `${fastest} ms`;
+      } else {
+        avgMsValEl.textContent = "-- ms";
+        fastMsValEl.textContent = "-- ms";
+      }
+
+      const bestNow = Math.max(getBestForMode(mode), score);
+      bestPill.textContent = `BEST ${bestNow.toLocaleString("ja-JP")}`;
+
+      const isFever = combo >= 5;
+      boardCardEl.classList.toggle("is-fever", isFever);
+      feverPill.style.display = isFever ? "inline-flex" : "none";
+
+      hintBtnLabel.textContent = `ヒント (${hintsLeft})`;
+      hintBtn.disabled = hintsLeft <= 0 || hintUsedThisRound || finished;
+    }
+
+    function updateSparkline() {
+      const recent = reactions.slice(-12);
+      if (recent.length < 2) {
+        sparkEmpty.style.display = "block";
+        sparkSvg.style.display = "none";
+        lastMsLabel.textContent = recent.length === 1 ? `${recent[0]} ms` : "--";
+        return;
+      }
+      sparkEmpty.style.display = "none";
+      sparkSvg.style.display = "block";
+      lastMsLabel.textContent = `最新 ${recent[recent.length - 1]} ms`;
+
+      const W = 260;
+      const H = 56;
+      const padX = 6;
+      const padY = 6;
+      const maxV = Math.max(...recent, 900);
+      const minV = Math.min(...recent, 200);
+      const span = Math.max(maxV - minV, 120);
+
+      const pts = recent.map((val, i) => {
+        const x = padX + (i / (recent.length - 1)) * (W - padX * 2);
+        // Faster reaction (lower ms) is higher on the chart
+        const norm = 1 - (val - minV) / span;
+        const y = padY + (1 - norm) * (H - padY * 2);
+        return [x, y];
+      });
+
+      const lineD = pts.map(([x, y], i) => `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+      const areaD = `${lineD} L${pts[pts.length - 1][0].toFixed(1)},${H} L${pts[0][0].toFixed(1)},${H} Z`;
+      sparkLine.setAttribute("d", lineD);
+      sparkArea.setAttribute("d", areaD);
+      const [lx, ly] = pts[pts.length - 1];
+      sparkDot.setAttribute("cx", lx.toFixed(1));
+      sparkDot.setAttribute("cy", ly.toFixed(1));
+    }
+
+    function updateColorAnalyzer(roundInfo, reactionMs) {
+      if (!roundInfo) return;
+      swatchBaseBtn.disabled = false;
+      swatchOddBtn.disabled = false;
+      swatchBasePreview.style.backgroundColor = roundInfo.baseCss;
+      swatchOddPreview.style.backgroundColor = roundInfo.oddCss;
+      swatchBaseHex.textContent = roundInfo.baseHex;
+      swatchOddHex.textContent = roundInfo.oddHex;
+      swatchBaseBtn.dataset.hex = roundInfo.baseHex;
+      swatchOddBtn.dataset.hex = roundInfo.oddHex;
+      analyzerDelta.textContent = `前問の色差: ${roundInfo.diffLabel}`;
+      analyzerReaction.textContent = `${reactionMs} ms`;
+    }
+
+    async function copyHex(hex) {
+      if (!hex) return;
+      try {
+        await navigator.clipboard.writeText(hex);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = hex;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      copyColorStatus.textContent = `${hex} コピー済！`;
       setTimeout(() => {
-        messageEl.textContent = 'もう一度！';
-        makeRound();
-      }, 420);
+        copyColorStatus.textContent = "クリックでHEXコピー";
+      }, 1500);
     }
-  }
 
-  // Pointer events make tap handling reliable on phones without requiring swipe/scroll gestures.
-  grid.addEventListener('pointerdown', e => {
-    const tile = e.target.closest('.tile');
-    if(!tile) return;
-    e.preventDefault();
-    handleTap(tile);
-  }, {passive:false});
+    swatchBaseBtn.addEventListener("click", () => copyHex(swatchBaseBtn.dataset.hex));
+    swatchOddBtn.addEventListener("click", () => copyHex(swatchOddBtn.dataset.hex));
 
-  // Prevent a second activation caused by the synthetic click some browsers emit after touch.
-  grid.addEventListener('click', e => e.preventDefault(), {passive:false});
+    function syncModeChrome() {
+      timerPill.style.display = mode === "timed" ? "inline-flex" : "none";
+      livesPill.style.display = mode === "survival" ? "inline-flex" : "none";
+      finishBtn.style.display = mode === "endless" ? "inline-flex" : "none";
+      timeTrackEl.classList.toggle("is-hidden", mode !== "timed");
 
-  restart.addEventListener('pointerdown', e => { e.preventDefault(); overlay.classList.add('hidden'); stage=1; score=0; scoreEl.textContent='0'; stageEl.textContent='1'; messageEl.textContent='タップするだけでOK'; makeRound(); }, {passive:false});
+      if (mode === "timed") {
+        timerValEl.textContent = `${(remainingMs / 1000).toFixed(1)}s`;
+        timeFillEl.style.transform = `scaleX(${clamp(remainingMs / TIMED_LIMIT_MS, 0, 1)})`;
+        timeTrackEl.classList.toggle("is-low", remainingMs <= 10000);
+        timerPill.classList.toggle("is-danger", remainingMs <= 10000);
+      } else {
+        timeFillEl.style.transform = "scaleX(1)";
+        timeTrackEl.classList.remove("is-low");
+      }
+      updateLivesUI();
+    }
 
-  makeRound();
-})();
-</script>
+    function stopTimerLoop() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    }
+
+    function startTimerLoop() {
+      stopTimerLoop();
+      lastTickAt = performance.now();
+      const tick = (now) => {
+        if (!running || finished || mode !== "timed") return;
+        const dt = now - lastTickAt;
+        lastTickAt = now;
+        remainingMs = Math.max(0, remainingMs - dt);
+        timerValEl.textContent = `${(remainingMs / 1000).toFixed(1)}s`;
+        timeFillEl.style.transform = `scaleX(${clamp(remainingMs / TIMED_LIMIT_MS, 0, 1)})`;
+        const isLow = remainingMs <= 10000;
+        timeTrackEl.classList.toggle("is-low", isLow);
+        timerPill.classList.toggle("is-danger", isLow);
+
+        if (remainingMs <= 0) {
+          endGame();
+          return;
+        }
+        rafId = requestAnimationFrame(tick);
+      };
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function generateColorsForStage(s) {
+      const baseH = randInt(360);
+      const baseS = 64 + randInt(22);
+      const baseL = 47 + randInt(11);
+
+      let oddH = baseH;
+      let oddS = baseS;
+      let oddL = baseL;
+      let diffLabel = "";
+
+      if (colorRule === "classic") {
+        // Original lightness-only progression, refined floor down to 4.5%
+        const dL = Number(clamp(27 - s * 0.62, 4.5, 27).toFixed(1));
+        oddL = clamp(baseL + (Math.random() < 0.5 ? -dL : dL), 18, 82);
+        diffLabel = `ΔL ${Math.abs(oddL - baseL).toFixed(1)}%`;
+      } else if (colorRule === "hard") {
+        // Subtle Hue + Lightness micro-shift
+        const dH = Math.round(clamp(24 - s * 0.52, 5, 24));
+        const dL = Number(clamp(12 - s * 0.3, 2.5, 12).toFixed(1));
+        oddH = (baseH + (Math.random() < 0.5 ? -dH : dH) + 360) % 360;
+        oddL = clamp(baseL + (Math.random() < 0.5 ? -dL : dL), 20, 80);
+        diffLabel = `ΔH ${dH}° · ΔL ${Math.abs(oddL - baseL).toFixed(1)}%`;
+      } else {
+        // Balanced: Lightness early, gradually mixes Hue & Saturation for fun variety
+        const pick = s >= 4 && s % 3 === 0 ? "hue" : (s >= 7 && s % 5 === 0 ? "sat" : "light");
+        if (pick === "hue") {
+          const dH = Math.round(clamp(30 - s * 0.58, 6, 30));
+          oddH = (baseH + (Math.random() < 0.5 ? -dH : dH) + 360) % 360;
+          diffLabel = `ΔH ${dH}°`;
+        } else if (pick === "sat") {
+          const dS = Math.round(clamp(38 - s * 0.72, 10, 38));
+          oddS = clamp(baseS - dS, 16, 95);
+          oddL = clamp(baseL + (Math.random() < 0.5 ? -3 : 3), 20, 80);
+          diffLabel = `ΔS ${Math.abs(oddS - baseS)}%`;
+        } else {
+          const dL = Number(clamp(26.5 - s * 0.6, 4.5, 26.5).toFixed(1));
+          oddL = clamp(baseL + (Math.random() < 0.5 ? -dL : dL), 18, 82);
+          diffLabel = `ΔL ${Math.abs(oddL - baseL).toFixed(1)}%`;
+        }
+      }
+
+      const baseCss = `hsl(${baseH} ${baseS}% ${baseL}%)`;
+      const oddCss = `hsl(${oddH} ${oddS}% ${oddL}%)`;
+      const baseHex = hslToHex(baseH, baseS, baseL);
+      const oddHex = hslToHex(oddH, oddS, oddL);
+
+      return { baseCss, oddCss, baseHex, oddHex, diffLabel };
+    }
+
+    function makeRound() {
+      locked = false;
+      hintUsedThisRound = false;
+      const size = gridSize(stage);
+      const count = size * size;
+      currentAnswer = randInt(count);
+      currentRoundInfo = generateColorsForStage(stage);
+
+      const gap = size <= 3 ? 11 : size <= 5 ? 9 : size <= 7 ? 7 : 5;
+      const radius = size <= 2 ? 20 : size <= 4 ? 15 : size <= 6 ? 11 : 8;
+      gridEl.style.setProperty("--grid-gap", `${gap}px`);
+      gridEl.style.setProperty("--tile-radius", `${radius}px`);
+      gridEl.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
+      gridEl.style.gridTemplateRows = `repeat(${size}, 1fr)`;
+
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < count; i++) {
+        const tile = document.createElement("button");
+        tile.className = "tile";
+        tile.type = "button";
+        tile.dataset.index = String(i);
+        tile.setAttribute("aria-label", `タイル ${i + 1}`);
+        tile.style.background = i === currentAnswer ? currentRoundInfo.oddCss : currentRoundInfo.baseCss;
+        frag.appendChild(tile);
+      }
+
+      gridEl.innerHTML = "";
+      gridEl.appendChild(frag);
+      gridSizePill.textContent = `${size}×${size}`;
+      diffPill.textContent = currentRoundInfo.diffLabel;
+      roundStartedAt = performance.now();
+      updateTelemetryUI();
+    }
+
+    function useHint() {
+      if (hintsLeft <= 0 || hintUsedThisRound || finished || locked) return;
+      hintsLeft -= 1;
+      hintUsedThisRound = true;
+      playHintSound();
+
+      const tiles = [...gridEl.querySelectorAll(".tile")];
+      const wrongTiles = tiles.filter((t) => Number(t.dataset.index) !== currentAnswer);
+      // Shuffle wrong tiles and dim 60% of them
+      for (let i = wrongTiles.length - 1; i > 0; i--) {
+        const j = randInt(i + 1);
+        [wrongTiles[i], wrongTiles[j]] = [wrongTiles[j], wrongTiles[i]];
+      }
+      const toDim = Math.max(1, Math.floor(wrongTiles.length * 0.65));
+      wrongTiles.slice(0, toDim).forEach((t) => t.classList.add("is-dimmed"));
+
+      messageEl.textContent = `ヒント発動！ 候補を絞り込みました（残り ${hintsLeft} 回）`;
+      updateTelemetryUI();
+    }
+
+    function computeRank(s, reachedStage) {
+      if (s >= 9000 || reachedStage >= 32) return { letter: "S+", shape: "very-sunny", comment: "驚異的な色彩感覚！プロのデザイナー並みの識別力です！" };
+      if (s >= 5500 || reachedStage >= 23) return { letter: "S", shape: "12-sided-cookie", comment: "素晴らしい！ごくわずかな色差も迷わず見抜けています！" };
+      if (s >= 3200 || reachedStage >= 16) return { letter: "A", shape: "8-leaf-clover", comment: "かなり高水準な色覚スピード！さらにコンボを伸ばせば S ランクも目前！" };
+      if (s >= 1600 || reachedStage >= 10) return { letter: "B", shape: "7-sided-cookie", comment: "いいペース！連続正解で FEVER を狙うとスコアが一気に伸びます。" };
+      return { letter: "C", shape: "4-sided-cookie", comment: "ウォーミングアップ完了！もう一回チャレンジしてみよう！" };
+    }
+
+    function endGame() {
+      if (finished) return;
+      finished = true;
+      running = false;
+      locked = true;
+      stopTimerLoop();
+      playFinishSound();
+
+      const isNewBest = saveBestForMode(mode, score);
+      const bestFinal = getBestForMode(mode);
+      const avgMs = reactions.length > 0 ? Math.round(reactions.reduce((a, b) => a + b, 0) / reactions.length) : 0;
+      const totalAttempts = hits + misses;
+      const acc = totalAttempts > 0 ? Math.round((hits / totalAttempts) * 100) : 100;
+      const rank = computeRank(score, stage);
+
+      document.getElementById("result-title").textContent = MODE_META[mode].endTitle;
+      document.getElementById("result-mode-tag").textContent = MODE_META[mode].label;
+      document.getElementById("result-score").textContent = `${score.toLocaleString("ja-JP")} pts`;
+      document.getElementById("rank-letter").textContent = rank.letter;
+      document.getElementById("rank-shape").setAttribute("name", rank.shape);
+      document.getElementById("result-new-best").style.display = isNewBest && score > 0 ? "inline-flex" : "none";
+      document.getElementById("res-stage").textContent = `Stage ${stage}`;
+      document.getElementById("res-combo").textContent = `${maxCombo} Combo`;
+      document.getElementById("res-speed").textContent = `${avgMs ? avgMs + " ms" : "--"} / ${acc}%`;
+      document.getElementById("res-best").textContent = `${bestFinal.toLocaleString("ja-JP")} pts`;
+      document.getElementById("res-comment").textContent = rank.comment;
+
+      lastResultSummaryText = [
+        `色違いを探せ [${MODE_META[mode].label}]`,
+        `ランク ${rank.letter} / スコア ${score.toLocaleString("ja-JP")} pts`,
+        `到達 Stage ${stage} / 最大 ${maxCombo} コンボ / 命中率 ${acc}%${avgMs ? ` / 平均 ${avgMs}ms` : ""}`,
+        `https://stone-block9965.github.io/color/`,
+      ].join("\n");
+
+      updateTelemetryUI();
+      resultDialog?.show();
+    }
+
+    function handleTap(tile) {
+      if (locked || finished) return;
+
+      // Start clock on very first tile tap!
+      if (!running) {
+        running = true;
+        if (mode === "timed") startTimerLoop();
+      }
+
+      locked = true;
+      const idx = Number(tile.dataset.index);
+      const reaction = Math.max(1, Math.round(performance.now() - roundStartedAt));
+
+      if (idx === currentAnswer) {
+        tile.classList.add("good");
+        hits += 1;
+        combo = hintUsedThisRound ? 0 : combo + 1;
+        maxCombo = Math.max(maxCombo, combo);
+        reactions.push(reaction);
+
+        playCorrectSound(combo);
+
+        const speedBonus = Math.max(0, Math.floor((1400 - reaction) / 80)) * 5;
+        const feverMult = combo >= 5 ? 1.5 : 1;
+        const hintMult = hintUsedThisRound ? 0.5 : 1;
+        const rawGain = (100 + stage * 15 + combo * 12 + speedBonus) * feverMult * hintMult;
+        const gained = Math.round(rawGain);
+        score += gained;
+
+        let bonusText = `+${gained}点`;
+        if (mode === "timed" && combo > 0 && combo % 5 === 0) {
+          remainingMs = Math.min(TIMED_LIMIT_MS, remainingMs + 1500);
+          bonusText += " · +1.5s!";
+        } else if (combo >= 5) {
+          bonusText += ` · ${combo} COMBO!`;
+        }
+
+        updateColorAnalyzer(currentRoundInfo, reaction);
+        updateSparkline();
+        showFloat(bonusText, "good");
+        messageEl.textContent = `${reaction} ms で正解！ ${bonusText}`;
+
+        stage += 1;
+        updateTelemetryUI();
+        setTimeout(() => {
+          if (!finished) makeRound();
+        }, 160);
+      } else {
+        tile.classList.add("bad");
+        misses += 1;
+        combo = 0;
+        playWrongSound();
+
+        const answerTile = gridEl.querySelector(`[data-index="${currentAnswer}"]`);
+        if (answerTile) answerTile.classList.add("good");
+
+        if (mode === "survival") {
+          lives = Math.max(0, lives - 1);
+          updateLivesUI();
+          showFloat(`ミス！ 残りライフ ${lives}`, "bad");
+          messageEl.textContent = lives > 0 ? `はずれ！ 残りライフ ${lives}` : "ライフが 0 になりました！";
+          updateTelemetryUI();
+          if (lives <= 0) {
+            setTimeout(() => endGame(), 420);
+            return;
+          }
+        } else if (mode === "timed") {
+          remainingMs = Math.max(0, remainingMs - 2000);
+          score = Math.max(0, score - 50);
+          showFloat("ミス！ -2.0s / -50点", "bad");
+          messageEl.textContent = "はずれ！ -2.0秒 ＆ -50点";
+          updateTelemetryUI();
+          if (remainingMs <= 0) {
+            setTimeout(() => endGame(), 260);
+            return;
+          }
+        } else {
+          score = Math.max(0, score - 50);
+          showFloat("はずれ！ -50点", "bad");
+          messageEl.textContent = "はずれ！ -50点（正解をハイライト中）";
+          updateTelemetryUI();
+        }
+
+        setTimeout(() => {
+          if (!finished) {
+            messageEl.textContent = "もう一度探してみよう！";
+            makeRound();
+          }
+        }, 420);
+      }
+    }
+
+    function resetGame() {
+      stopTimerLoop();
+      stage = 1;
+      score = 0;
+      combo = 0;
+      maxCombo = 0;
+      hits = 0;
+      misses = 0;
+      lives = SURVIVAL_LIVES;
+      hintsLeft = MAX_HINTS;
+      reactions = [];
+      running = false;
+      finished = false;
+      remainingMs = TIMED_LIMIT_MS;
+
+      messageEl.textContent =
+        mode === "timed"
+          ? "最初のタイルをタップすると 60 秒タイマー開始！"
+          : mode === "survival"
+            ? "ライフ 3 で限界まで挑戦しよう！"
+            : "タップするだけでOK・自分のペースで遊べます";
+
+      syncModeChrome();
+      updateSparkline();
+      makeRound();
+    }
+
+    // Pointer events for zero-latency touch + mouse play
+    gridEl.addEventListener("pointerdown", (e) => {
+      const tile = e.target.closest(".tile");
+      if (!tile) return;
+      e.preventDefault();
+      handleTap(tile);
+    }, { passive: false });
+
+    // Allow keyboard activation (Enter/Space on focused tile) without double-firing pointerdown
+    gridEl.addEventListener("click", (e) => {
+      if (e.detail === 0) {
+        const tile = e.target.closest(".tile");
+        if (tile) handleTap(tile);
+      } else {
+        e.preventDefault();
+      }
+    });
+
+    // Mode Selection
+    document.querySelectorAll(".mode-option[data-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        mode = btn.getAttribute("data-mode");
+        document.querySelectorAll(".mode-option[data-mode]").forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-selected", active);
+          b.setAttribute("aria-checked", String(active));
+        });
+        resetGame();
+      });
+    });
+
+    // Color Rule Selection
+    document.querySelectorAll(".rule-pill[data-rule]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        colorRule = btn.getAttribute("data-rule");
+        document.querySelectorAll(".rule-pill[data-rule]").forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-selected", active);
+          b.setAttribute("aria-checked", String(active));
+        });
+        if (!running) {
+          makeRound();
+        } else {
+          resetGame();
+        }
+      });
+    });
+
+    hintBtn.addEventListener("click", useHint);
+    document.getElementById("reset-btn")?.addEventListener("click", resetGame);
+    finishBtn?.addEventListener("click", endGame);
+
+    document.getElementById("modal-restart-btn")?.addEventListener("click", async () => {
+      await resultDialog?.hide();
+      resetGame();
+    });
+
+    document.getElementById("copy-result-btn")?.addEventListener("click", async () => {
+      if (!lastResultSummaryText) return;
+      try {
+        await navigator.clipboard.writeText(lastResultSummaryText);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = lastResultSummaryText;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      const icon = document.getElementById("copy-result-icon");
+      const label = document.getElementById("copy-result-label");
+      icon?.setAttribute("name", "check");
+      if (label) label.textContent = "コピーしました";
+      setTimeout(() => {
+        icon?.setAttribute("name", "content_copy");
+        if (label) label.textContent = "結果をコピー";
+      }, 1800);
+    });
+
+    /* ============================================================
+       SHARED QUICK LAUNCHER (Ctrl + K) + GAME HOTKEYS
+       ============================================================ */
+    const isMac = /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent);
+    const kbdLabel = document.getElementById("kbd-shortcut-label");
+    if (kbdLabel && isMac) kbdLabel.textContent = "⌘ K";
+
+    const COMMANDS = [
+      {
+        group: "ページ・作ったもの",
+        title: "ホーム (stone block)",
+        sub: "/ · トップページへ戻る",
+        icon: "home",
+        keywords: "home top ホーム トップ",
+        run: () => { window.location.href = "/"; },
+      },
+      {
+        group: "ページ・作ったもの",
+        title: "About (stone blockについて)",
+        sub: "/about/ · プロフィール・PC/スマホ環境",
+        icon: "person",
+        keywords: "about プロフィール pc cachyos",
+        run: () => { window.location.href = "/about/"; },
+      },
+      {
+        group: "ページ・作ったもの",
+        title: "ダウンロード統計 (/stats/)",
+        sub: "/stats/ · Modrinth・CurseForge のDL数統計",
+        icon: "bar_chart",
+        keywords: "stats modrinth curseforge 統計",
+        run: () => { window.location.href = "/stats/"; },
+      },
+      {
+        group: "ページ・作ったもの",
+        title: "NoSlop Fast",
+        sub: "/modpack/ · 私が作ったModpack",
+        icon: "bolt",
+        keywords: "modpack noslop fast minecraft",
+        run: () => { window.location.href = "/modpack/"; },
+      },
+      {
+        group: "ページ・作ったもの",
+        title: "CPU/GPU ボトルネックチェッカー",
+        sub: "/bottleneck-checker/",
+        icon: "memory",
+        keywords: "bottleneck cpu gpu",
+        run: () => { window.location.href = "/bottleneck-checker/"; },
+      },
+      {
+        group: "ページ・作ったもの",
+        title: "CPS Test",
+        sub: "/cps/",
+        icon: "touch_app",
+        keywords: "cps click",
+        run: () => { window.location.href = "/cps/"; },
+      },
+      {
+        group: "このゲームの操作",
+        title: "ゲームをリスタート (R)",
+        sub: "現在のモードでステージ 1 からやり直す",
+        icon: "refresh",
+        keywords: "reset restart リスタート やり直し",
+        run: () => { resetGame(); },
+      },
+      {
+        group: "このゲームの操作",
+        title: "ヒントを使う (H)",
+        sub: "ハズレのタイルを絞り込む",
+        icon: "lightbulb",
+        keywords: "hint ヒント",
+        run: () => { useHint(); },
+      },
+      {
+        group: "このゲームの操作",
+        title: "シンセ効果音の ON / OFF (M)",
+        sub: "Web Audio 効果音を切り替える",
+        icon: "volume_up",
+        keywords: "sound mute audio 音 ミュート",
+        run: () => { toggleSound(); },
+      },
+      {
+        group: "操作・カスタマイズ",
+        title: "ライト / ダークモード切替",
+        sub: "画面の配色モードを切り替える",
+        icon: "dark_mode",
+        keywords: "dark light ダーク ライト テーマ",
+        run: () => { toggleDarkMode(); },
+      },
+      {
+        group: "操作・カスタマイズ",
+        title: "テーマカラー: Cobalt",
+        sub: "#2563EB（デフォルト）",
+        icon: "palette",
+        keywords: "color theme cobalt blue 青",
+        run: () => { setThemeColor("#2563EB"); },
+      },
+      {
+        group: "操作・カスタマイズ",
+        title: "テーマカラー: Emerald",
+        sub: "#0F9D58",
+        icon: "palette",
+        keywords: "color theme emerald green 緑",
+        run: () => { setThemeColor("#0F9D58"); },
+      },
+      {
+        group: "操作・カスタマイズ",
+        title: "テーマカラー: Amethyst",
+        sub: "#7C3AED",
+        icon: "palette",
+        keywords: "color theme amethyst purple 紫",
+        run: () => { setThemeColor("#7C3AED"); },
+      },
+      {
+        group: "操作・カスタマイズ",
+        title: "テーマカラー: Terracotta",
+        sub: "#D94E2A",
+        icon: "palette",
+        keywords: "color theme terracotta orange オレンジ",
+        run: () => { setThemeColor("#D94E2A"); },
+      },
+    ];
+
+    let filteredCommands = [...COMMANDS];
+    let activeCmdIndex = 0;
+
+    function esc(str) {
+      return String(str ?? "").replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+      }[ch]));
+    }
+
+    function renderLauncher(query = "") {
+      const q = query.trim().toLowerCase();
+      filteredCommands = q
+        ? COMMANDS.filter((c) => `${c.title} ${c.sub} ${c.keywords}`.toLowerCase().includes(q))
+        : [...COMMANDS];
+      activeCmdIndex = 0;
+
+      if (filteredCommands.length === 0) {
+        launcherList.innerHTML = `<div class="launcher-empty">「${esc(query)}」に一致する項目がありません</div>`;
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      let lastGroup = "";
+      filteredCommands.forEach((cmd, idx) => {
+        if (cmd.group !== lastGroup) {
+          lastGroup = cmd.group;
+          const gl = document.createElement("div");
+          gl.className = "launcher-group-label";
+          gl.textContent = lastGroup;
+          frag.appendChild(gl);
+        }
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `launcher-item${idx === activeCmdIndex ? " is-active" : ""}`;
+        btn.setAttribute("role", "option");
+        btn.innerHTML = `
+          <span class="launcher-item-left">
+            <m3e-icon variant="rounded" name="${cmd.icon}"></m3e-icon>
+            <span>
+              <div class="launcher-item-title"></div>
+              <div class="launcher-item-sub"></div>
+            </span>
+          </span>
+          <m3e-icon variant="rounded" name="arrow_forward" style="font-size:16px;opacity:0.65;"></m3e-icon>
+        `;
+        btn.querySelector(".launcher-item-title").textContent = cmd.title;
+        btn.querySelector(".launcher-item-sub").textContent = cmd.sub;
+        btn.addEventListener("mouseenter", () => setActiveCmd(idx));
+        btn.addEventListener("click", () => runCommand(idx));
+        frag.appendChild(btn);
+      });
+
+      launcherList.innerHTML = "";
+      launcherList.appendChild(frag);
+    }
+
+    function setActiveCmd(idx) {
+      const items = launcherList.querySelectorAll(".launcher-item");
+      if (!items.length) return;
+      activeCmdIndex = (idx + items.length) % items.length;
+      items.forEach((el, i) => el.classList.toggle("is-active", i === activeCmdIndex));
+      items[activeCmdIndex]?.scrollIntoView({ block: "nearest" });
+    }
+
+    async function runCommand(idx) {
+      const cmd = filteredCommands[idx];
+      if (!cmd) return;
+      await launcherDialog.hide();
+      cmd.run();
+    }
+
+    async function openLauncher() {
+      launcherInput.value = "";
+      renderLauncher("");
+      await launcherDialog.show();
+      requestAnimationFrame(() => launcherInput.focus());
+    }
+
+    document.getElementById("open-launcher-btn")?.addEventListener("click", openLauncher);
+    document.getElementById("footer-open-launcher-btn")?.addEventListener("click", openLauncher);
+
+    launcherInput.addEventListener("input", () => renderLauncher(launcherInput.value));
+    launcherInput.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        setActiveCmd(activeCmdIndex + 1);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        setActiveCmd(activeCmdIndex - 1);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        runCommand(activeCmdIndex);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (launcherDialog.open) {
+          launcherDialog.hide();
+        } else {
+          openLauncher();
+        }
+        return;
+      }
+
+      if (launcherDialog.open || resultDialog.open) return;
+      if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+
+      const k = e.key.toLowerCase();
+      if (k === "h") {
+        e.preventDefault();
+        useHint();
+      } else if (k === "r") {
+        e.preventDefault();
+        resetGame();
+      } else if (k === "m") {
+        e.preventDefault();
+        toggleSound();
+      }
+    });
+
+    renderLauncher("");
+    resetGame();
+  </script>
 </body>
 </html>
