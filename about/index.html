@@ -1,321 +1,1909 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About - stone block</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About - stone block</title>
+  <meta name="description" content="stone blockについて・プロフィール・使用環境（CachyOS / KDE Plasma / Galaxy S26）" />
 
-    <style>
-        :root {
-            --text: #111;
-            --subtext: #666;
-            --glass: rgba(255, 255, 255, 0.58);
-            --glass-border: rgba(255, 255, 255, 0.7);
-            --shadow: rgba(0, 0, 0, 0.10);
-        }
+  <!-- OGP / Social -->
+  <meta property="og:title" content="About - stone block" />
+  <meta property="og:description" content="stone blockについて — Minecraftのなにかを作ったり、なんか色々してます(？)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://stone-block9965.github.io/about/" />
+  <meta property="og:image" content="https://stone-block9965.github.io/ogp.png" />
+  <meta property="og:site_name" content="stone block" />
+  <meta name="twitter:card" content="summary_large_image" />
 
-        * {
-            box-sizing: border-box;
-        }
+  <!-- Google Fonts: Expressive Google Sans Flex + Noto Sans JP + Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@6..144,100..1000,0..100&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400..600,0..1,0&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400..600,0..1,0&display=swap"
+    rel="stylesheet"
+  />
 
-        html {
-            scroll-behavior: smooth;
-        }
+  <!-- Official matraic/m3e (@m3e/web) Material 3 Expressive Web Components -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@m3e/web@2.13.7/dist/all.min.js"></script>
 
-        body {
-            margin: 0;
-            min-height: 100vh;
-            font-family:
-                -apple-system,
-                BlinkMacSystemFont,
-                "SF Pro Display",
-                "Helvetica Neue",
-                "Noto Sans JP",
-                sans-serif;
-            color: var(--text);
-            background:
-                radial-gradient(circle at 15% 20%, rgba(140, 170, 255, 0.22), transparent 32%),
-                radial-gradient(circle at 85% 25%, rgba(255, 180, 220, 0.20), transparent 30%),
-                radial-gradient(circle at 50% 85%, rgba(150, 230, 200, 0.18), transparent 35%),
-                linear-gradient(135deg, #f7f7fa, #eef1f7);
-        }
+  <style>
+    /* Zero-specificity fallback tokens so <m3e-theme>'s dynamic html{} rules always win */
+    :where(html) {
+      --md-sys-color-primary: #3f5baa;
+      --md-sys-color-on-primary: #ffffff;
+      --md-sys-color-primary-container: #dae2ff;
+      --md-sys-color-on-primary-container: #001849;
+      --md-sys-color-secondary: #535e78;
+      --md-sys-color-on-secondary: #ffffff;
+      --md-sys-color-secondary-container: #d8e2ff;
+      --md-sys-color-on-secondary-container: #101b32;
+      --md-sys-color-tertiary: #006b58;
+      --md-sys-color-on-tertiary: #ffffff;
+      --md-sys-color-tertiary-container: #9ff3dc;
+      --md-sys-color-on-tertiary-container: #002019;
+      --md-sys-color-surface: #faf8ff;
+      --md-sys-color-surface-container-lowest: #ffffff;
+      --md-sys-color-surface-container-low: #f2f3fc;
+      --md-sys-color-surface-container: #eceef8;
+      --md-sys-color-surface-container-high: #e6e8f2;
+      --md-sys-color-surface-container-highest: #e0e2ec;
+      --md-sys-color-on-surface: #191b23;
+      --md-sys-color-on-surface-variant: #444752;
+      --md-sys-color-outline: #747783;
+      --md-sys-color-outline-variant: #c4c6d3;
+      --md-sys-motion-spring-fast-spatial: cubic-bezier(0.38, 1.21, 0.22, 1);
+      --md-sys-motion-spring-fast-spatial-duration: 350ms;
+      --md-sys-motion-spring-default-spatial: cubic-bezier(0.38, 1.21, 0.22, 1);
+      --md-sys-motion-spring-default-spatial-duration: 500ms;
+      --md-ref-typeface-brand: "Google Sans Flex", "Noto Sans JP", system-ui, sans-serif;
+      --md-ref-typeface-plain: "Google Sans Flex", "Noto Sans JP", system-ui, sans-serif;
+    }
 
-        body::before,
-        body::after {
-            content: "";
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(90px);
-            pointer-events: none;
-            z-index: -1;
-        }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
-        body::before {
-            width: 280px;
-            height: 280px;
-            background: rgba(120, 150, 255, 0.18);
-            top: 5%;
-            left: -70px;
-        }
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
 
-        body::after {
-            width: 320px;
-            height: 320px;
-            background: rgba(255, 160, 210, 0.15);
-            right: -90px;
-            bottom: 5%;
-        }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      font-family: "Google Sans Flex", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+      font-variation-settings: "ROND" 50;
+      background-color: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+      transition: background-color 280ms ease, color 280ms ease;
+    }
 
-        /* ===== 共通ヘッダー ===== */
-        .topbar {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: #fff;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
-        }
+    m3e-theme {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      width: 100%;
+    }
 
-        .nav-inner {
-            width: min(1180px, calc(100% - 40px));
-            min-height: 68px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            gap: 34px;
-            padding-left: 7%;
-        }
+    body:not(.m3e-ready) main,
+    body:not(.m3e-ready) .topbar-shell,
+    body:not(.m3e-ready) footer {
+      opacity: 0;
+    }
+    body.m3e-ready main,
+    body.m3e-ready .topbar-shell,
+    body.m3e-ready footer {
+      opacity: 1;
+      transition: opacity 220ms ease;
+    }
 
-        .brand {
-            color: #000;
-            text-decoration: none;
-            font-size: clamp(26px, 3vw, 36px);
-            font-weight: 800;
-            letter-spacing: -0.055em;
-            white-space: nowrap;
-        }
+    a {
+      color: inherit;
+    }
 
-        .nav-link {
-            color: #333;
-            text-decoration: none;
-            font-size: 15px;
-            font-weight: 500;
-            transition: opacity 0.2s ease;
-        }
+    /* ============================================================
+       SHARED TOP APP BAR (Identical across /, /stats/, /about/)
+       ============================================================ */
+    .topbar-shell {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: color-mix(in srgb, var(--md-sys-color-surface) 88%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 40%, transparent);
+    }
 
-        .nav-link:hover {
-            opacity: 0.55;
-        }
+    .topbar-inner {
+      width: 100%;
+      max-width: 1640px;
+      margin: 0 auto;
+    }
 
-        .container {
-            width: min(760px, calc(100% - 32px));
-            margin: 0 auto;
-            padding: 72px 0 54px;
-        }
+    m3e-app-bar {
+      --m3e-app-bar-container-color: transparent;
+      --m3e-app-bar-padding-left: clamp(14px, 2vw, 28px);
+      --m3e-app-bar-padding-right: clamp(14px, 2vw, 28px);
+      --m3e-app-bar-small-container-height: 60px;
+    }
 
-        .hero {
-            text-align: center;
-            margin-bottom: 46px;
-        }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--md-sys-color-on-surface);
+      padding: 4px 10px 4px 4px;
+      border-radius: 999px;
+      transition: background-color 180ms ease;
+    }
 
-        .hero h1 {
-            margin: 0;
-            font-size: clamp(52px, 9vw, 88px);
-            line-height: 0.95;
-            letter-spacing: -0.055em;
-            font-weight: 800;
-        }
+    .brand-link:hover {
+      background-color: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+    }
 
-        .hero p {
-            margin: 20px auto 0;
-            color: var(--subtext);
-            font-size: 17px;
-            line-height: 1.8;
-        }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      flex: none;
+    }
 
-        /* ===== KeepAndroidOpen ===== */
-        .keep-banner {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin: 30px 0 36px;
-            min-height: 32px;
-        }
+    .brand-mark m3e-shape {
+      --m3e-shape-size: 34px;
+      --m3e-shape-container-color: var(--md-sys-color-primary-container);
+      position: absolute;
+      inset: 0;
+      transition: transform var(--md-sys-motion-spring-fast-spatial-duration) var(--md-sys-motion-spring-fast-spatial);
+    }
 
-        .section {
-            margin-top: 22px;
-            padding: 28px;
-            border-radius: 28px;
-            background: var(--glass);
-            border: 1px solid var(--glass-border);
-            box-shadow: 0 20px 60px var(--shadow);
-            backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
-        }
+    .brand-link:hover .brand-mark m3e-shape {
+      transform: rotate(22deg) scale(1.08);
+    }
 
-        .section h2 {
-            margin: 0 0 18px;
-            font-size: 24px;
-            letter-spacing: -0.02em;
-        }
+    .brand-mark m3e-icon {
+      position: relative;
+      z-index: 1;
+      color: var(--md-sys-color-on-primary-container);
+      font-size: 18px;
+    }
 
-        .section p {
-            margin: 0;
-            color: #333;
-            font-size: 16px;
-            line-height: 1.85;
-        }
+    .brand-text {
+      font-size: 1.04rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      font-variation-settings: "opsz" 24, "wght" 800, "ROND" 100;
+      white-space: nowrap;
+    }
 
-        .info-grid {
-            display: grid;
-            gap: 24px;
-        }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
 
-        .label {
-            display: block;
-            margin-bottom: 8px;
-            color: #777;
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-        }
+    .nav-desktop {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
 
-        .value {
-            color: #111;
-            font-size: 17px;
-            line-height: 1.8;
-        }
+    .nav-divider {
+      width: 1px;
+      height: 20px;
+      background: var(--md-sys-color-outline-variant);
+      margin: 0 4px;
+      opacity: 0.6;
+    }
 
-        .specs {
-            margin-top: 10px;
-            padding: 18px 20px;
-            border-radius: 18px;
-            background: rgba(255, 255, 255, 0.42);
-            border: 1px solid rgba(255, 255, 255, 0.62);
-            font-size: 15px;
-            line-height: 1.95;
-        }
+    .cmd-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 10px 0 13px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 80%, transparent);
+      background-color: var(--md-sys-color-surface-container-low);
+      color: var(--md-sys-color-on-surface-variant);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 180ms ease, border-color 180ms ease, transform 220ms var(--md-sys-motion-spring-fast-spatial);
+    }
 
-        .specs div {
-            padding: 2px 0;
-        }
+    .cmd-pill:hover {
+      background-color: var(--md-sys-color-surface-container-high);
+      border-color: var(--md-sys-color-outline);
+      color: var(--md-sys-color-on-surface);
+    }
 
-        .footer {
-            margin-top: 36px;
-            text-align: center;
-            color: #777;
-            font-size: 13px;
-        }
+    .cmd-pill:active {
+      transform: scale(0.97);
+    }
 
-        @media (max-width: 640px) {
-            .nav-inner {
-                gap: 22px;
-                padding-left: 0;
-            }
+    .cmd-pill m3e-icon {
+      font-size: 17px;
+      color: var(--md-sys-color-primary);
+    }
 
-            .brand {
-                font-size: 23px;
-            }
+    .kbd-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 7px;
+      background-color: var(--md-sys-color-surface-container-highest);
+      color: var(--md-sys-color-on-surface-variant);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      font-family: "Google Sans Flex", ui-monospace, monospace;
+      margin-left: 4px;
+    }
 
-            .nav-link {
-                font-size: 15px;
-            }
+    .nav-mobile-btn {
+      display: none;
+    }
 
-            .container {
-                padding-top: 52px;
-            }
+    /* ============================================================
+       MAIN 16:9 WIDESCREEN ABOUT BENTO CANVAS
+       ============================================================ */
+    main {
+      width: 100%;
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: clamp(16px, 1.8vw, 24px) clamp(14px, 2vw, 28px) 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      flex: 1 0 auto;
+    }
 
-            .section {
-                padding: 22px;
-                border-radius: 22px;
-            }
-        }
+    /* ============================================================
+       ROW 1: HERO IDENTITY (5fr) + PROFILE & INTERESTS (7fr)
+       ============================================================ */
+    .top-about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 16px;
+      align-items: stretch;
+    }
 
-        @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-        }
-    </style>
+    /* Left: Expressive About Hero + Name Card */
+    .about-hero-tile {
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px;
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-primary) 22%, transparent);
+      padding: clamp(26px, 2.6vw, 38px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      isolation: isolate;
+    }
+
+    .hero-decor {
+      position: absolute;
+      pointer-events: none;
+      z-index: -1;
+      transition: transform 600ms var(--md-sys-motion-spring-default-spatial);
+    }
+
+    .hero-decor-tr {
+      top: -48px;
+      right: -34px;
+      --m3e-shape-size: 186px;
+      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 52%, transparent);
+      transform: rotate(-10deg);
+    }
+
+    .hero-decor-bl {
+      bottom: -56px;
+      right: 92px;
+      --m3e-shape-size: 132px;
+      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-tertiary-container) 70%, transparent);
+      transform: rotate(18deg);
+    }
+
+    .about-hero-tile:hover .hero-decor-tr {
+      transform: rotate(0deg) scale(1.05);
+    }
+
+    .about-hero-tile:hover .hero-decor-bl {
+      transform: rotate(28deg) scale(1.06);
+    }
+
+    .hero-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-avatar {
+      width: 52px;
+      height: 52px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .hero-avatar m3e-shape {
+      position: absolute;
+      inset: 0;
+      --m3e-shape-size: 52px;
+      --m3e-shape-container-color: var(--md-sys-color-primary);
+    }
+
+    .hero-avatar m3e-icon {
+      position: relative;
+      z-index: 1;
+      font-size: 25px;
+      color: var(--md-sys-color-on-primary);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 75%, transparent);
+      color: var(--md-sys-color-on-surface);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      margin: 12px 0 0;
+      font-size: clamp(2.8rem, 4.4vw, 4.25rem);
+      line-height: 0.96;
+      letter-spacing: -0.05em;
+      font-weight: 900;
+      font-variation-settings: "opsz" 144, "wght" 900, "ROND" 100;
+    }
+
+    .hero-sub {
+      margin: 10px 0 0;
+      font-size: clamp(0.98rem, 1.2vw, 1.12rem);
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .name-plate {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 20px;
+      background-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 78%, transparent);
+      color: var(--md-sys-color-on-surface);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 45%, transparent);
+    }
+
+    .name-plate-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--md-sys-color-primary);
+    }
+
+    .name-plate-value {
+      font-size: 1.28rem;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      font-variation-settings: "opsz" 36, "wght" 900, "ROND" 100;
+    }
+
+    .hero-quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Right: Bio + Site Info + Interests Bento Stack */
+    .profile-right-stack {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 16px;
+    }
+
+    .bio-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .info-card {
+      border-radius: 28px;
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 40%, transparent);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .info-card.tone-soft {
+      background-color: var(--md-sys-color-surface-container);
+    }
+
+    .card-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--md-sys-color-primary);
+    }
+
+    .card-kicker-icon {
+      width: 34px;
+      height: 34px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .card-kicker-icon m3e-shape {
+      position: absolute;
+      inset: 0;
+      --m3e-shape-size: 34px;
+      --m3e-shape-container-color: var(--md-sys-color-primary-container);
+    }
+
+    .card-kicker-icon m3e-icon {
+      position: relative;
+      z-index: 1;
+      font-size: 17px;
+      color: var(--md-sys-color-on-primary-container);
+    }
+
+    .card-heading {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .card-body-text {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--md-sys-color-on-surface-variant);
+      line-height: 1.75;
+    }
+
+    /* Interests Card */
+    .interests-card {
+      border-radius: 28px;
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 40%, transparent);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .interests-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .interests-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .interest-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 14px 13px;
+      border-radius: 20px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 40%, transparent);
+      transition: transform 280ms var(--md-sys-motion-spring-fast-spatial), border-color 180ms ease;
+    }
+
+    .interest-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--md-sys-color-primary);
+    }
+
+    .interest-tile-icon {
+      width: 36px;
+      height: 36px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .interest-tile-icon m3e-shape {
+      position: absolute;
+      inset: 0;
+      --m3e-shape-size: 36px;
+      --m3e-shape-container-color: var(--md-sys-color-secondary-container);
+      transition: transform 320ms var(--md-sys-motion-spring-fast-spatial);
+    }
+
+    .interest-tile:nth-child(even) .interest-tile-icon m3e-shape {
+      --m3e-shape-container-color: var(--md-sys-color-tertiary-container);
+    }
+
+    .interest-tile:hover .interest-tile-icon m3e-shape {
+      transform: rotate(16deg) scale(1.08);
+    }
+
+    .interest-tile-icon m3e-icon {
+      position: relative;
+      z-index: 1;
+      font-size: 18px;
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    .interest-tile:nth-child(even) .interest-tile-icon m3e-icon {
+      color: var(--md-sys-color-on-tertiary-container);
+    }
+
+    .interest-tile-label {
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    /* ============================================================
+       ROW 2: ENVIRONMENT BENTO — MAIN PC (7.5fr) + PHONE & BANNER (4.5fr)
+       ============================================================ */
+    .env-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 7.6fr) minmax(0, 4.4fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    /* Main PC Card */
+    .pc-card {
+      border-radius: 30px;
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .pc-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pc-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .env-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--md-sys-color-primary);
+    }
+
+    .env-eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--md-sys-color-primary);
+    }
+
+    .pc-os-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .os-pill-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 20px;
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    .os-pill-card.is-de {
+      background-color: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .os-pill-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      flex: none;
+      background-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 75%, transparent);
+      color: var(--md-sys-color-primary);
+    }
+
+    .os-pill-icon m3e-icon {
+      font-size: 20px;
+    }
+
+    .os-pill-key {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      opacity: 0.78;
+    }
+
+    .os-pill-val {
+      font-size: 1.06rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    /* 4-up Hardware Spec Tiles */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .spec-tile {
+      padding: 15px 16px;
+      border-radius: 20px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 260ms var(--md-sys-motion-spring-fast-spatial), border-color 180ms ease;
+    }
+
+    .spec-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--md-sys-color-primary);
+    }
+
+    .spec-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .spec-part-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--md-sys-color-primary);
+    }
+
+    .spec-tile-top m3e-icon {
+      font-size: 18px;
+      color: var(--md-sys-color-on-surface-variant);
+      opacity: 0.8;
+    }
+
+    .spec-part-val {
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--md-sys-color-on-surface);
+      line-height: 1.3;
+    }
+
+    /* Right Stack: Main Smartphone + Keep Android Open Banner */
+    .env-right-stack {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      gap: 16px;
+    }
+
+    .phone-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px;
+      background-color: var(--md-sys-color-tertiary-container);
+      color: var(--md-sys-color-on-tertiary-container);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-tertiary) 24%, transparent);
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      isolation: isolate;
+    }
+
+    .phone-decor {
+      position: absolute;
+      right: -28px;
+      bottom: -36px;
+      z-index: -1;
+      pointer-events: none;
+      --m3e-shape-size: 152px;
+      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 46%, transparent);
+      transform: rotate(12deg);
+    }
+
+    .phone-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .phone-icon-badge {
+      width: 46px;
+      height: 46px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .phone-icon-badge m3e-shape {
+      position: absolute;
+      inset: 0;
+      --m3e-shape-size: 46px;
+      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-tertiary) 24%, transparent);
+    }
+
+    .phone-icon-badge m3e-icon {
+      position: relative;
+      z-index: 1;
+      font-size: 22px;
+      color: var(--md-sys-color-on-tertiary-container);
+    }
+
+    .phone-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 70%, transparent);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .phone-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.82;
+    }
+
+    .phone-model {
+      margin: 4px 0 0;
+      font-size: clamp(1.45rem, 2.1vw, 1.9rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      font-variation-settings: "opsz" 48, "wght" 900, "ROND" 100;
+    }
+
+    .phone-sub {
+      margin: 4px 0 0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0.84;
+    }
+
+    /* Keep Android Open Tile */
+    .campaign-tile {
+      border-radius: 24px;
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 40%, transparent);
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .tile-micro-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .tile-micro-label m3e-icon {
+      font-size: 15px;
+      color: var(--md-sys-color-primary);
+    }
+
+    .keep-banner {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    /* ============================================================
+       DARK MODE CONTRAST REFINEMENTS
+       ============================================================ */
+    body.is-dark .about-hero-tile {
+      background-color: color-mix(in srgb, var(--md-sys-color-primary-container) 26%, var(--md-sys-color-surface-container));
+      color: var(--md-sys-color-on-surface);
+      border-color: color-mix(in srgb, var(--md-sys-color-primary) 34%, transparent);
+    }
+
+    body.is-dark .hero-decor-tr {
+      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-primary) 20%, transparent);
+    }
+
+    body.is-dark .hero-decor-bl {
+      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-tertiary) 22%, transparent);
+    }
+
+    body.is-dark .phone-card {
+      background-color: color-mix(in srgb, var(--md-sys-color-tertiary-container) 24%, var(--md-sys-color-surface-container));
+      color: var(--md-sys-color-on-surface);
+      border-color: color-mix(in srgb, var(--md-sys-color-tertiary) 34%, transparent);
+    }
+
+    body.is-dark .phone-icon-badge m3e-shape {
+      --m3e-shape-container-color: var(--md-sys-color-tertiary-container);
+    }
+
+    body.is-dark .phone-icon-badge m3e-icon {
+      color: var(--md-sys-color-on-tertiary-container);
+    }
+
+    body.is-dark .phone-decor {
+      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-tertiary) 18%, transparent);
+    }
+
+    body.is-dark .os-pill-card {
+      background-color: color-mix(in srgb, var(--md-sys-color-secondary-container) 28%, var(--md-sys-color-surface-container));
+      color: var(--md-sys-color-on-surface);
+    }
+
+    /* ============================================================
+       SHARED QUICK LAUNCHER DIALOG (Ctrl + K)
+       ============================================================ */
+    #launcher-dialog {
+      --m3e-dialog-min-width: min(560px, calc(100vw - 32px));
+      --m3e-dialog-max-width: min(580px, calc(100vw - 32px));
+      --m3e-dialog-max-height: min(620px, calc(100dvh - 48px));
+      --m3e-dialog-shape: 28px;
+    }
+
+    .launcher-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .launcher-header m3e-icon {
+      color: var(--md-sys-color-primary);
+    }
+
+    .launcher-search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 14px;
+      height: 48px;
+      border-radius: 16px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 2px solid color-mix(in srgb, var(--md-sys-color-primary) 55%, transparent);
+      margin-bottom: 14px;
+    }
+
+    .launcher-search-box m3e-icon {
+      font-size: 20px;
+      color: var(--md-sys-color-primary);
+      flex: none;
+    }
+
+    .launcher-search-box input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 500;
+    }
+
+    .launcher-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .launcher-group-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--md-sys-color-primary);
+      padding: 8px 10px 4px;
+    }
+
+    .launcher-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 14px;
+      background: transparent;
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 140ms ease;
+    }
+
+    .launcher-item:hover,
+    .launcher-item.is-active {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    .launcher-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .launcher-item-left m3e-icon {
+      font-size: 19px;
+      flex: none;
+      color: var(--md-sys-color-primary);
+    }
+
+    .launcher-item.is-active .launcher-item-left m3e-icon {
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    .launcher-item-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .launcher-item-sub {
+      font-size: 0.76rem;
+      opacity: 0.78;
+      margin-top: 1px;
+    }
+
+    .launcher-empty {
+      text-align: center;
+      padding: 28px 12px;
+      font-size: 0.9rem;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .launcher-footer-hint {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.74rem;
+      color: var(--md-sys-color-on-surface-variant);
+      padding-top: 10px;
+      margin-top: 8px;
+      border-top: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 45%, transparent);
+    }
+
+    /* ============================================================
+       SHARED FOOTER
+       ============================================================ */
+    footer {
+      width: 100%;
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: 14px clamp(14px, 2vw, 28px) 24px;
+      border-top: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 38%, transparent);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .footer-links {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      text-decoration: none;
+      color: var(--md-sys-color-primary);
+      font-weight: 600;
+      font-family: inherit;
+      font-size: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* ============================================================
+       RESPONSIVE BREAKPOINTS
+       ============================================================ */
+    @media (max-width: 1180px) {
+      .interests-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .specs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 960px) {
+      .top-about-grid,
+      .env-grid {
+        grid-template-columns: 1fr;
+      }
+      .interests-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .specs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-desktop,
+      .nav-divider {
+        display: none;
+      }
+      .nav-mobile-btn {
+        display: inline-flex;
+      }
+      .cmd-pill .cmd-label,
+      .cmd-pill .kbd-badge {
+        display: none;
+      }
+      .cmd-pill {
+        width: 38px;
+        padding: 0;
+        justify-content: center;
+      }
+      .bio-pair,
+      .pc-os-strip,
+      .specs-grid {
+        grid-template-columns: 1fr;
+      }
+      .interests-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .interest-tile:last-child {
+        grid-column: span 2;
+      }
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
 </head>
-
 <body>
+  <m3e-theme id="site-theme" color="#2563EB" variant="expressive" motion="expressive" scheme="auto" strong-focus>
+    <!-- Shared Top App Bar -->
+    <div class="topbar-shell">
+      <div class="topbar-inner">
+        <m3e-app-bar>
+          <a slot="title" class="brand-link" href="/" aria-label="stone block ホーム">
+            <span class="brand-mark" aria-hidden="true">
+              <m3e-shape name="4-sided-cookie"></m3e-shape>
+              <m3e-icon variant="rounded" name="deployed_code" filled></m3e-icon>
+            </span>
+            <span class="brand-text">stone block</span>
+          </a>
 
-    <header class="topbar">
-        <nav class="nav-inner" aria-label="メインナビゲーション">
-            <a class="brand" href="/">stone block</a>
-            <a class="nav-link" href="/about/">About</a>
-            <a class="nav-link" href="/links/">リンク</a>
-        </nav>
-    </header>
+          <div slot="trailing" class="topbar-actions">
+            <!-- Quick Launcher Button -->
+            <button type="button" class="cmd-pill" id="open-launcher-btn" aria-label="クイックランチャーを開く (Ctrl+K)">
+              <m3e-icon variant="rounded" name="search"></m3e-icon>
+              <span class="cmd-label">クイック移動</span>
+              <span class="kbd-badge" id="kbd-shortcut-label">Ctrl K</span>
+            </button>
 
-    <main class="container">
+            <nav class="nav-desktop" aria-label="メインナビゲーション">
+              <m3e-button variant="text" href="/#works">作ったもの</m3e-button>
+              <m3e-button variant="text" href="/#all-links">リンク</m3e-button>
+              <m3e-button variant="text" href="/stats/">Stats</m3e-button>
+              <m3e-button variant="tonal" href="/about/" aria-current="page">About</m3e-button>
+            </nav>
 
-        <section class="hero">
-            <h1>About</h1>
-            <p>stone blockについて</p>
-        </section>
+            <span class="nav-divider" aria-hidden="true"></span>
 
-        <div class="keep-banner">
-            <script src="https://keepandroidopen.org/banner.js?id=keepandroid-banner&amp;size=mini"></script>
-        </div>
+            <!-- Palette Picker -->
+            <m3e-icon-button id="palette-btn" aria-label="テーマカラーを変更">
+              <m3e-icon variant="rounded" name="palette"></m3e-icon>
+              <m3e-menu-trigger for="palette-menu"></m3e-menu-trigger>
+            </m3e-icon-button>
+            <m3e-tooltip for="palette-btn">テーマカラー</m3e-tooltip>
 
-        <section class="section">
-            <h2>名前</h2>
-            <p>stone block</p>
-        </section>
+            <!-- Color Scheme Toggle -->
+            <m3e-icon-button id="scheme-btn" variant="tonal" toggle aria-label="ライト／ダークモード切替">
+              <m3e-icon variant="rounded" name="dark_mode"></m3e-icon>
+              <m3e-icon slot="selected" variant="rounded" name="light_mode" filled></m3e-icon>
+            </m3e-icon-button>
+            <m3e-tooltip for="scheme-btn">外観モード</m3e-tooltip>
 
-        <section class="section">
-            <h2>About me</h2>
-            <p>Minecraftのなにかを作ったり、なんか色々してます(？)</p>
-        </section>
+            <!-- Mobile Menu -->
+            <m3e-icon-button class="nav-mobile-btn" id="mobile-nav-btn" aria-label="メニューを開く">
+              <m3e-icon variant="rounded" name="menu"></m3e-icon>
+              <m3e-menu-trigger for="mobile-nav-menu"></m3e-menu-trigger>
+            </m3e-icon-button>
+          </div>
+        </m3e-app-bar>
+      </div>
+    </div>
 
-        <section class="section">
-            <h2>趣味・興味・好きなもの</h2>
-            <p>Minecraft / Linux / PC / Web制作 / ガジェット</p>
-        </section>
+    <!-- Palette Menu -->
+    <m3e-menu id="palette-menu">
+      <m3e-menu-item data-seed="#2563EB">
+        <m3e-theme-icon slot="icon" color="#2563EB"></m3e-theme-icon>
+        Cobalt（デフォルト）
+      </m3e-menu-item>
+      <m3e-menu-item data-seed="#0F9D58">
+        <m3e-theme-icon slot="icon" color="#0F9D58"></m3e-theme-icon>
+        Emerald
+      </m3e-menu-item>
+      <m3e-menu-item data-seed="#7C3AED">
+        <m3e-theme-icon slot="icon" color="#7C3AED"></m3e-theme-icon>
+        Amethyst
+      </m3e-menu-item>
+      <m3e-menu-item data-seed="#D94E2A">
+        <m3e-theme-icon slot="icon" color="#D94E2A"></m3e-theme-icon>
+        Terracotta
+      </m3e-menu-item>
+    </m3e-menu>
 
-        <section class="section">
-            <h2>このサイトについて</h2>
-            <p>このサイトでは、なんか適当に作ってます(？)</p>
-        </section>
+    <!-- Mobile Navigation Menu -->
+    <m3e-menu id="mobile-nav-menu">
+      <m3e-menu-item href="/">
+        <m3e-icon slot="icon" variant="rounded" name="home"></m3e-icon>
+        ホーム
+      </m3e-menu-item>
+      <m3e-menu-item href="/#works">
+        <m3e-icon slot="icon" variant="rounded" name="apps"></m3e-icon>
+        作ったもの
+      </m3e-menu-item>
+      <m3e-menu-item href="/stats/">
+        <m3e-icon slot="icon" variant="rounded" name="bar_chart"></m3e-icon>
+        Stats
+      </m3e-menu-item>
+      <m3e-menu-item href="/about/">
+        <m3e-icon slot="icon" variant="rounded" name="person"></m3e-icon>
+        About（現在のページ）
+      </m3e-menu-item>
+      <m3e-divider></m3e-divider>
+      <m3e-menu-item href="https://x.com/stone_block9965" target="_blank" rel="noopener noreferrer">
+        <m3e-icon slot="icon" variant="rounded" name="open_in_new"></m3e-icon>
+        X垢 (@stone_block9965)
+      </m3e-menu-item>
+    </m3e-menu>
 
-        <section class="section">
-            <h2>Environment</h2>
+    <!-- Main 16:9 Widescreen About Bento -->
+    <main>
+      <!-- ROW 1: Hero + Name (Left) | About me, This site, Interests (Right) -->
+      <section class="top-about-grid" aria-label="プロフィール概要">
+        <!-- Hero & Name Card -->
+        <article class="about-hero-tile">
+          <m3e-shape class="hero-decor hero-decor-tr" name="12-sided-cookie" aria-hidden="true"></m3e-shape>
+          <m3e-shape class="hero-decor hero-decor-bl" name="8-leaf-clover" aria-hidden="true"></m3e-shape>
 
-            <div class="info-grid">
-
-                <div>
-                    <span class="label">メイン機</span>
-                    <div class="value">
-                        OS: CachyOS<br>
-                        Desktop: KDE Plasma
-
-                        <div class="specs">
-                            <div>i5-12600KF</div>
-                            <div>GTX 1080 FE</div>
-                            <div>8GB×4 DDR4</div>
-                            <div>Fanxiang 500GB NVMe</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div>
-                    <span class="label">メインスマホ</span>
-                    <div class="value">
-                        Galaxy S26(SM8850)
-                    </div>
-                </div>
-
+          <div>
+            <div class="hero-badge-row">
+              <span class="hero-avatar" aria-hidden="true">
+                <m3e-shape name="soft-burst"></m3e-shape>
+                <m3e-icon variant="rounded" name="deployed_code" filled></m3e-icon>
+              </span>
+              <span class="hero-eyebrow">PROFILE</span>
             </div>
-        </section>
 
-        <div class="footer">
-            © stone block 2026
+            <h1 class="hero-title">About</h1>
+            <p class="hero-sub">stone blockについて</p>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="name-plate">
+              <div>
+                <div class="name-plate-label">名前 / Name</div>
+                <div class="name-plate-value">stone block</div>
+              </div>
+              <div class="hero-quick-links">
+                <m3e-button variant="tonal" size="small" href="/stats/">
+                  <m3e-icon slot="icon" variant="rounded" name="bar_chart"></m3e-icon>
+                  Stats
+                </m3e-button>
+                <m3e-button variant="outlined" size="small" href="https://x.com/stone_block9965" target="_blank" rel="noopener noreferrer">
+                  X垢
+                  <m3e-icon slot="trailing-icon" variant="rounded" name="arrow_outward"></m3e-icon>
+                </m3e-button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right: About me + このサイトについて + 趣味・興味・好きなもの -->
+        <div class="profile-right-stack">
+          <div class="bio-pair">
+            <article class="info-card">
+              <div class="card-kicker">
+                <span class="card-kicker-icon" aria-hidden="true">
+                  <m3e-shape name="4-sided-cookie"></m3e-shape>
+                  <m3e-icon variant="rounded" name="person"></m3e-icon>
+                </span>
+                <h2 class="card-heading">About me</h2>
+              </div>
+              <p class="card-body-text">Minecraftのなにかを作ったり、なんか色々してます(？)</p>
+            </article>
+
+            <article class="info-card tone-soft">
+              <div class="card-kicker">
+                <span class="card-kicker-icon" aria-hidden="true">
+                  <m3e-shape name="7-sided-cookie"></m3e-shape>
+                  <m3e-icon variant="rounded" name="info"></m3e-icon>
+                </span>
+                <h2 class="card-heading">このサイトについて</h2>
+              </div>
+              <p class="card-body-text">このサイトでは、なんか適当に作ってます(？)</p>
+            </article>
+          </div>
+
+          <!-- 趣味・興味・好きなもの -->
+          <article class="interests-card" aria-labelledby="interests-heading">
+            <div class="interests-head">
+              <div class="card-kicker">
+                <span class="card-kicker-icon" aria-hidden="true">
+                  <m3e-shape name="8-leaf-clover"></m3e-shape>
+                  <m3e-icon variant="rounded" name="favorite" filled></m3e-icon>
+                </span>
+                <h2 class="card-heading" id="interests-heading">趣味・興味・好きなもの</h2>
+              </div>
+            </div>
+
+            <div class="interests-grid">
+              <div class="interest-tile">
+                <span class="interest-tile-icon" aria-hidden="true">
+                  <m3e-shape name="4-sided-cookie"></m3e-shape>
+                  <m3e-icon variant="rounded" name="sports_esports"></m3e-icon>
+                </span>
+                <span class="interest-tile-label">Minecraft</span>
+              </div>
+
+              <div class="interest-tile">
+                <span class="interest-tile-icon" aria-hidden="true">
+                  <m3e-shape name="8-leaf-clover"></m3e-shape>
+                  <m3e-icon variant="rounded" name="terminal"></m3e-icon>
+                </span>
+                <span class="interest-tile-label">Linux</span>
+              </div>
+
+              <div class="interest-tile">
+                <span class="interest-tile-icon" aria-hidden="true">
+                  <m3e-shape name="7-sided-cookie"></m3e-shape>
+                  <m3e-icon variant="rounded" name="computer"></m3e-icon>
+                </span>
+                <span class="interest-tile-label">PC</span>
+              </div>
+
+              <div class="interest-tile">
+                <span class="interest-tile-icon" aria-hidden="true">
+                  <m3e-shape name="12-sided-cookie"></m3e-shape>
+                  <m3e-icon variant="rounded" name="code"></m3e-icon>
+                </span>
+                <span class="interest-tile-label">Web制作</span>
+              </div>
+
+              <div class="interest-tile">
+                <span class="interest-tile-icon" aria-hidden="true">
+                  <m3e-shape name="4-leaf-clover"></m3e-shape>
+                  <m3e-icon variant="rounded" name="devices_other"></m3e-icon>
+                </span>
+                <span class="interest-tile-label">ガジェット</span>
+              </div>
+            </div>
+          </article>
         </div>
+      </section>
 
+      <!-- ROW 2: Environment (Main PC + Main Smartphone + Keep Android Open) -->
+      <section class="env-grid" aria-label="使用環境">
+        <!-- Main PC Card -->
+        <article class="pc-card" aria-labelledby="env-heading">
+          <div class="pc-head">
+            <div class="pc-title-group">
+              <span class="card-kicker-icon" aria-hidden="true">
+                <m3e-shape name="12-sided-cookie"></m3e-shape>
+                <m3e-icon variant="rounded" name="computer"></m3e-icon>
+              </span>
+              <div>
+                <span class="env-eyebrow">ENVIRONMENT</span>
+                <h2 class="card-heading" id="env-heading">メイン機</h2>
+              </div>
+            </div>
+
+            <m3e-button variant="tonal" size="small" id="copy-specs-btn">
+              <m3e-icon slot="icon" variant="rounded" name="content_copy" id="copy-specs-icon"></m3e-icon>
+              <span id="copy-specs-label">スペックをコピー</span>
+            </m3e-button>
+          </div>
+
+          <!-- OS & Desktop Environment -->
+          <div class="pc-os-strip">
+            <div class="os-pill-card">
+              <span class="os-pill-icon" aria-hidden="true">
+                <m3e-icon variant="rounded" name="terminal"></m3e-icon>
+              </span>
+              <div>
+                <div class="os-pill-key">OS</div>
+                <div class="os-pill-val">CachyOS</div>
+              </div>
+            </div>
+
+            <div class="os-pill-card is-de">
+              <span class="os-pill-icon" aria-hidden="true">
+                <m3e-icon variant="rounded" name="desktop_windows"></m3e-icon>
+              </span>
+              <div>
+                <div class="os-pill-key">Desktop</div>
+                <div class="os-pill-val">KDE Plasma</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Hardware Spec Tiles -->
+          <div class="specs-grid">
+            <div class="spec-tile">
+              <div class="spec-tile-top">
+                <span class="spec-part-label">CPU</span>
+                <m3e-icon variant="rounded" name="memory"></m3e-icon>
+              </div>
+              <div class="spec-part-val">i5-12600KF</div>
+            </div>
+
+            <div class="spec-tile">
+              <div class="spec-tile-top">
+                <span class="spec-part-label">GPU</span>
+                <m3e-icon variant="rounded" name="developer_board"></m3e-icon>
+              </div>
+              <div class="spec-part-val">GTX 1080 FE</div>
+            </div>
+
+            <div class="spec-tile">
+              <div class="spec-tile-top">
+                <span class="spec-part-label">RAM</span>
+                <m3e-icon variant="rounded" name="dns"></m3e-icon>
+              </div>
+              <div class="spec-part-val">8GB×4 DDR4</div>
+            </div>
+
+            <div class="spec-tile">
+              <div class="spec-tile-top">
+                <span class="spec-part-label">Storage</span>
+                <m3e-icon variant="rounded" name="storage"></m3e-icon>
+              </div>
+              <div class="spec-part-val">Fanxiang 500GB NVMe</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right Stack: Main Smartphone + Keep Android Open -->
+        <div class="env-right-stack">
+          <article class="phone-card" aria-label="メインスマホ">
+            <m3e-shape class="phone-decor" name="very-sunny" aria-hidden="true"></m3e-shape>
+
+            <div class="phone-top">
+              <span class="phone-icon-badge" aria-hidden="true">
+                <m3e-shape name="8-leaf-clover"></m3e-shape>
+                <m3e-icon variant="rounded" name="smartphone"></m3e-icon>
+              </span>
+              <span class="phone-tag">Android</span>
+            </div>
+
+            <div>
+              <div class="phone-label">メインスマホ</div>
+              <h3 class="phone-model">Galaxy S26(SM8850)</h3>
+              <p class="phone-sub">Main Smartphone</p>
+            </div>
+          </article>
+
+          <!-- Keep Android Open Mini Banner -->
+          <div class="campaign-tile">
+            <span class="tile-micro-label">
+              <m3e-icon variant="rounded" name="campaign"></m3e-icon>
+              Keep Android Open
+            </span>
+            <div id="keepandroid-banner" class="keep-banner">
+              <script src="https://keepandroidopen.org/banner.js?id=keepandroid-banner&amp;size=mini"></script>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
+    <!-- Shared Footer -->
+    <footer>
+      <span>&copy; stone block 2026</span>
+      <div class="footer-links">
+        <a href="/">ホーム</a>
+        <a href="/stats/">Stats</a>
+        <a href="/#all-links">リンク一覧</a>
+        <button type="button" id="footer-open-launcher-btn">クイック移動 (Ctrl+K)</button>
+      </div>
+    </footer>
+
+    <!-- Shared Quick Launcher Dialog (Ctrl + K) -->
+    <m3e-dialog id="launcher-dialog" dismissible close-label="閉じる">
+      <span slot="header" class="launcher-header">
+        <m3e-icon variant="rounded" name="search"></m3e-icon>
+        クイックランチャー
+      </span>
+
+      <div>
+        <div class="launcher-search-box">
+          <m3e-icon variant="rounded" name="search"></m3e-icon>
+          <input
+            id="launcher-input"
+            type="text"
+            placeholder="ページ・作品・SNS・テーマ切替を検索…"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="launcher-list" id="launcher-list" role="listbox" aria-label="クイックコマンド一覧"></div>
+
+        <div class="launcher-footer-hint">
+          <span>↑↓ で選択 · Enter で実行 · Esc で閉じる</span>
+          <span>stone block</span>
+        </div>
+      </div>
+    </m3e-dialog>
+  </m3e-theme>
+
+  <script type="module">
+    const themeEl = document.getElementById("site-theme");
+    const schemeBtn = document.getElementById("scheme-btn");
+    const paletteMenu = document.getElementById("palette-menu");
+    const launcherDialog = document.getElementById("launcher-dialog");
+    const launcherInput = document.getElementById("launcher-input");
+    const launcherList = document.getElementById("launcher-list");
+
+    const COLOR_KEY = "stoneblock-m3e-seed";
+    const SCHEME_KEY = "stoneblock-m3e-scheme";
+
+    /* ── Reveal once core M3E components register ─────────────── */
+    Promise.race([
+      Promise.all([
+        customElements.whenDefined("m3e-theme"),
+        customElements.whenDefined("m3e-app-bar"),
+        customElements.whenDefined("m3e-dialog"),
+      ]),
+      new Promise((r) => setTimeout(r, 1200)),
+    ]).then(() => {
+      document.body.classList.add("m3e-ready");
+      syncThemeVisuals();
+    });
+
+    /* ── Shared Theme & Dark Mode Sync ────────────────────────── */
+    const savedColor = localStorage.getItem(COLOR_KEY);
+    const savedScheme = localStorage.getItem(SCHEME_KEY);
+    if (savedColor) themeEl.setAttribute("color", savedColor);
+    if (savedScheme === "light" || savedScheme === "dark" || savedScheme === "auto") {
+      themeEl.setAttribute("scheme", savedScheme);
+    }
+
+    function computeIsDark() {
+      if (typeof themeEl.isDark === "boolean") return themeEl.isDark;
+      const s = themeEl.getAttribute("scheme") || "auto";
+      if (s === "dark") return true;
+      if (s === "light") return false;
+      return window.matchMedia("(prefers-color-scheme: dark)").matches;
+    }
+
+    function syncThemeVisuals() {
+      const dark = computeIsDark();
+      document.body.classList.toggle("is-dark", dark);
+      if (schemeBtn) schemeBtn.selected = dark;
+    }
+
+    function setThemeColor(hex) {
+      themeEl.setAttribute("color", hex);
+      localStorage.setItem(COLOR_KEY, hex);
+      requestAnimationFrame(syncThemeVisuals);
+    }
+
+    function toggleDarkMode() {
+      const next = computeIsDark() ? "light" : "dark";
+      themeEl.setAttribute("scheme", next);
+      localStorage.setItem(SCHEME_KEY, next);
+      syncThemeVisuals();
+    }
+
+    themeEl.addEventListener("change", syncThemeVisuals);
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncThemeVisuals);
+
+    schemeBtn.addEventListener("change", () => {
+      const next = schemeBtn.selected ? "dark" : "light";
+      themeEl.setAttribute("scheme", next);
+      localStorage.setItem(SCHEME_KEY, next);
+      syncThemeVisuals();
+    });
+
+    paletteMenu.addEventListener("click", (e) => {
+      const item = e.target.closest("m3e-menu-item[data-seed]");
+      if (!item) return;
+      setThemeColor(item.getAttribute("data-seed"));
+    });
+
+    /* ── Copy Environment Specs Button ────────────────────────── */
+    const SPECS_TEXT = [
+      "stone block — Environment",
+      "メイン機:",
+      "  OS: CachyOS",
+      "  Desktop: KDE Plasma",
+      "  CPU: i5-12600KF",
+      "  GPU: GTX 1080 FE",
+      "  RAM: 8GB×4 DDR4",
+      "  Storage: Fanxiang 500GB NVMe",
+      "メインスマホ:",
+      "  Galaxy S26(SM8850)",
+    ].join("\n");
+
+    const copyBtn = document.getElementById("copy-specs-btn");
+    const copyIcon = document.getElementById("copy-specs-icon");
+    const copyLabel = document.getElementById("copy-specs-label");
+    let copyResetTimer = null;
+
+    async function copySpecs() {
+      try {
+        await navigator.clipboard.writeText(SPECS_TEXT);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = SPECS_TEXT;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      copyIcon.setAttribute("name", "check");
+      copyLabel.textContent = "コピーしました";
+      clearTimeout(copyResetTimer);
+      copyResetTimer = setTimeout(() => {
+        copyIcon.setAttribute("name", "content_copy");
+        copyLabel.textContent = "スペックをコピー";
+      }, 2000);
+    }
+
+    copyBtn?.addEventListener("click", copySpecs);
+
+    /* ── Shared Quick Launcher (Ctrl + K) ─────────────────────── */
+    const isMac = /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent);
+    const kbdLabel = document.getElementById("kbd-shortcut-label");
+    if (kbdLabel && isMac) kbdLabel.textContent = "⌘ K";
+
+    const COMMANDS = [
+      {
+        group: "ページ・作ったもの",
+        title: "ホーム (stone block)",
+        sub: "/ · トップページへ戻る",
+        icon: "home",
+        keywords: "home top ホーム トップ",
+        run: () => { window.location.href = "/"; },
+      },
+      {
+        group: "ページ・作ったもの",
+        title: "ダウンロード統計 (/stats/)",
+        sub: "/stats/ · Modrinth・CurseForge のDL数統計",
+        icon: "bar_chart",
+        keywords: "stats modrinth curseforge 統計 ダウンロード dl",
+        run: () => { window.location.href = "/stats/"; },
+      },
+      {
+        group: "ページ・作ったもの",
+        title: "NoSlop Fast",
+        sub: "/modpack/ · 私が作ったModpack",
+        icon: "bolt",
+        keywords: "modpack noslop fast minecraft fabric",
+        run: () => { window.location.href = "/modpack/"; },
+      },
+      {
+        group: "ページ・作ったもの",
+        title: "CPU/GPU ボトルネックチェッカー",
+        sub: "/bottleneck-checker/",
+        icon: "memory",
+        keywords: "bottleneck cpu gpu pc",
+        run: () => { window.location.href = "/bottleneck-checker/"; },
+      },
+      {
+        group: "ページ・作ったもの",
+        title: "色違い探し",
+        sub: "/color/",
+        icon: "grid_view",
+        keywords: "color 色違い ゲーム",
+        run: () => { window.location.href = "/color/"; },
+      },
+      {
+        group: "ページ・作ったもの",
+        title: "CPS Test",
+        sub: "/cps/",
+        icon: "touch_app",
+        keywords: "cps click クリック テスト",
+        run: () => { window.location.href = "/cps/"; },
+      },
+      {
+        group: "外部アカウント",
+        title: "X垢 (@stone_block9965)",
+        sub: "https://x.com/stone_block9965",
+        icon: "open_in_new",
+        keywords: "x twitter sns",
+        run: () => { window.open("https://x.com/stone_block9965", "_blank", "noopener,noreferrer"); },
+      },
+      {
+        group: "外部アカウント",
+        title: "Modrinth (@stoneblock9965)",
+        sub: "https://modrinth.com/user/stoneblock9965",
+        icon: "extension",
+        keywords: "modrinth minecraft",
+        run: () => { window.open("https://modrinth.com/user/stoneblock9965", "_blank", "noopener,noreferrer"); },
+      },
+      {
+        group: "外部アカウント",
+        title: "CurseForge (@stone_block9965)",
+        sub: "https://www.curseforge.com/members/stone_block9965/projects",
+        icon: "category",
+        keywords: "curseforge minecraft",
+        run: () => { window.open("https://www.curseforge.com/members/stone_block9965/projects", "_blank", "noopener,noreferrer"); },
+      },
+      {
+        group: "外部アカウント",
+        title: "GitHub (stone-block9965)",
+        sub: "https://github.com/stone-block9965",
+        icon: "code",
+        keywords: "github",
+        run: () => { window.open("https://github.com/stone-block9965", "_blank", "noopener,noreferrer"); },
+      },
+      {
+        group: "操作・カスタマイズ",
+        title: "PC・スマホ環境スペックをコピー",
+        sub: "CachyOS / i5-12600KF / GTX 1080 FE / Galaxy S26",
+        icon: "content_copy",
+        keywords: "copy specs 環境 スペック コピー",
+        run: () => { copySpecs(); },
+      },
+      {
+        group: "操作・カスタマイズ",
+        title: "ライト / ダークモード切替",
+        sub: "画面の配色モードを切り替える",
+        icon: "dark_mode",
+        keywords: "dark light ダーク ライト テーマ",
+        run: () => { toggleDarkMode(); },
+      },
+      {
+        group: "操作・カスタマイズ",
+        title: "テーマカラー: Cobalt",
+        sub: "#2563EB（デフォルト）",
+        icon: "palette",
+        keywords: "color theme cobalt blue 青",
+        run: () => { setThemeColor("#2563EB"); },
+      },
+      {
+        group: "操作・カスタマイズ",
+        title: "テーマカラー: Emerald",
+        sub: "#0F9D58",
+        icon: "palette",
+        keywords: "color theme emerald green 緑",
+        run: () => { setThemeColor("#0F9D58"); },
+      },
+      {
+        group: "操作・カスタマイズ",
+        title: "テーマカラー: Amethyst",
+        sub: "#7C3AED",
+        icon: "palette",
+        keywords: "color theme amethyst purple 紫",
+        run: () => { setThemeColor("#7C3AED"); },
+      },
+      {
+        group: "操作・カスタマイズ",
+        title: "テーマカラー: Terracotta",
+        sub: "#D94E2A",
+        icon: "palette",
+        keywords: "color theme terracotta orange 赤 オレンジ",
+        run: () => { setThemeColor("#D94E2A"); },
+      },
+    ];
+
+    let filteredCommands = [...COMMANDS];
+    let activeCmdIndex = 0;
+
+    function esc(str) {
+      return String(str ?? "").replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+      }[ch]));
+    }
+
+    function renderLauncher(query = "") {
+      const q = query.trim().toLowerCase();
+      filteredCommands = q
+        ? COMMANDS.filter((c) => `${c.title} ${c.sub} ${c.keywords}`.toLowerCase().includes(q))
+        : [...COMMANDS];
+      activeCmdIndex = 0;
+
+      if (filteredCommands.length === 0) {
+        launcherList.innerHTML = `<div class="launcher-empty">「${esc(query)}」に一致する項目がありません</div>`;
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      let lastGroup = "";
+      filteredCommands.forEach((cmd, idx) => {
+        if (cmd.group !== lastGroup) {
+          lastGroup = cmd.group;
+          const gl = document.createElement("div");
+          gl.className = "launcher-group-label";
+          gl.textContent = lastGroup;
+          frag.appendChild(gl);
+        }
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `launcher-item${idx === activeCmdIndex ? " is-active" : ""}`;
+        btn.setAttribute("role", "option");
+        btn.innerHTML = `
+          <span class="launcher-item-left">
+            <m3e-icon variant="rounded" name="${cmd.icon}"></m3e-icon>
+            <span>
+              <div class="launcher-item-title"></div>
+              <div class="launcher-item-sub"></div>
+            </span>
+          </span>
+          <m3e-icon variant="rounded" name="arrow_forward" style="font-size:16px;opacity:0.65;"></m3e-icon>
+        `;
+        btn.querySelector(".launcher-item-title").textContent = cmd.title;
+        btn.querySelector(".launcher-item-sub").textContent = cmd.sub;
+        btn.addEventListener("mouseenter", () => setActiveCmd(idx));
+        btn.addEventListener("click", () => runCommand(idx));
+        frag.appendChild(btn);
+      });
+
+      launcherList.innerHTML = "";
+      launcherList.appendChild(frag);
+    }
+
+    function setActiveCmd(idx) {
+      const items = launcherList.querySelectorAll(".launcher-item");
+      if (!items.length) return;
+      activeCmdIndex = (idx + items.length) % items.length;
+      items.forEach((el, i) => el.classList.toggle("is-active", i === activeCmdIndex));
+      items[activeCmdIndex]?.scrollIntoView({ block: "nearest" });
+    }
+
+    async function runCommand(idx) {
+      const cmd = filteredCommands[idx];
+      if (!cmd) return;
+      await launcherDialog.hide();
+      cmd.run();
+    }
+
+    async function openLauncher() {
+      launcherInput.value = "";
+      renderLauncher("");
+      await launcherDialog.show();
+      requestAnimationFrame(() => launcherInput.focus());
+    }
+
+    document.getElementById("open-launcher-btn")?.addEventListener("click", openLauncher);
+    document.getElementById("footer-open-launcher-btn")?.addEventListener("click", openLauncher);
+
+    launcherInput.addEventListener("input", () => renderLauncher(launcherInput.value));
+    launcherInput.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        setActiveCmd(activeCmdIndex + 1);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        setActiveCmd(activeCmdIndex - 1);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        runCommand(activeCmdIndex);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (launcherDialog.open) {
+          launcherDialog.hide();
+        } else {
+          openLauncher();
+        }
+      }
+    });
+
+    renderLauncher("");
+  </script>
 </body>
 </html>
