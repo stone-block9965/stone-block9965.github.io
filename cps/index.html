@@ -1,619 +1,2681 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>CPS Test | stone block</title>
+  <meta name="description" content="制限時間内に何回クリックできる？ 1秒〜30秒・左/右クリック/スペースキー対応・リアルタイムCPS波形グラフ搭載 - stone block" />
+
+  <!-- OGP / Social -->
+  <meta property="og:title" content="CPS Test | stone block" />
+  <meta property="og:description" content="制限時間内に何回クリックできる？ リアルタイム CPS 波形・ピーク計測・ランク判定つき連打テスト" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://stone-block9965.github.io/cps/" />
+  <meta property="og:site_name" content="stone block" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Fonts: Expressive Google Sans Flex + Noto Sans JP + Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@6..144,100..1000,0..100&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400..600,0..1,0&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400..600,0..1,0&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Official matraic/m3e (@m3e/web) Material 3 Expressive Web Components -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@m3e/web@2.13.7/dist/all.min.js"></script>
 
   <style>
-    * {
+    /* Zero-specificity fallback tokens so <m3e-theme>'s dynamic html{} rules always win */
+    :where(html) {
+      --md-sys-color-primary: #3f5baa;
+      --md-sys-color-on-primary: #ffffff;
+      --md-sys-color-primary-container: #dae2ff;
+      --md-sys-color-on-primary-container: #001849;
+      --md-sys-color-secondary: #535e78;
+      --md-sys-color-on-secondary: #ffffff;
+      --md-sys-color-secondary-container: #d8e2ff;
+      --md-sys-color-on-secondary-container: #101b32;
+      --md-sys-color-tertiary: #006b58;
+      --md-sys-color-on-tertiary: #ffffff;
+      --md-sys-color-tertiary-container: #9ff3dc;
+      --md-sys-color-on-tertiary-container: #002019;
+      --md-sys-color-error: #ba1a1a;
+      --md-sys-color-error-container: #ffdad6;
+      --md-sys-color-on-error-container: #410002;
+      --md-sys-color-surface: #faf8ff;
+      --md-sys-color-surface-container-lowest: #ffffff;
+      --md-sys-color-surface-container-low: #f2f3fc;
+      --md-sys-color-surface-container: #eceef8;
+      --md-sys-color-surface-container-high: #e6e8f2;
+      --md-sys-color-surface-container-highest: #e0e2ec;
+      --md-sys-color-on-surface: #191b23;
+      --md-sys-color-on-surface-variant: #444752;
+      --md-sys-color-outline: #747783;
+      --md-sys-color-outline-variant: #c4c6d3;
+      --md-sys-motion-spring-fast-spatial: cubic-bezier(0.38, 1.21, 0.22, 1);
+      --md-sys-motion-spring-fast-spatial-duration: 350ms;
+      --md-sys-motion-spring-default-spatial: cubic-bezier(0.38, 1.21, 0.22, 1);
+      --md-sys-motion-spring-default-spatial-duration: 500ms;
+      --md-ref-typeface-brand: "Google Sans Flex", "Noto Sans JP", system-ui, sans-serif;
+      --md-ref-typeface-plain: "Google Sans Flex", "Noto Sans JP", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after {
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    :root {
-      --text: #111111;
-      --subtext: #5e6a78;
-      --nav-border: rgba(0, 0, 0, 0.08);
-      --glass-border: rgba(255, 255, 255, 0.65);
-      --shadow: rgba(55, 75, 105, 0.18);
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
     }
 
-    html,
     body {
       margin: 0;
-      min-height: 100%;
-    }
-
-    body {
       min-height: 100dvh;
-      font-family:
-        system-ui,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Noto Sans JP",
-        "Yu Gothic",
-        sans-serif;
-      color: var(--text);
-
-      background:
-        radial-gradient(
-          circle at 15% 20%,
-          rgba(110, 160, 255, 0.45),
-          transparent 32%
-        ),
-        radial-gradient(
-          circle at 85% 20%,
-          rgba(190, 150, 255, 0.35),
-          transparent 30%
-        ),
-        radial-gradient(
-          circle at 50% 90%,
-          rgba(70, 210, 220, 0.25),
-          transparent 38%
-        ),
-        linear-gradient(
-          135deg,
-          #edf6ff 0%,
-          #f5efff 50%,
-          #ecfbff 100%
-        );
-
-      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      font-family: "Google Sans Flex", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+      font-variation-settings: "ROND" 50;
+      background-color: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+      transition: background-color 280ms ease, color 280ms ease;
     }
 
-    body::before,
-    body::after {
-      content: "";
-      position: fixed;
-      border-radius: 50%;
-      pointer-events: none;
-      filter: blur(12px);
-      z-index: -1;
+    m3e-theme {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      width: 100%;
     }
 
-    body::before {
-      width: 35vw;
-      height: 35vw;
-      left: -10vw;
-      top: 48vh;
-      background: rgba(90, 150, 255, 0.14);
+    body:not(.m3e-ready) main,
+    body:not(.m3e-ready) .topbar-shell,
+    body:not(.m3e-ready) footer {
+      opacity: 0;
+    }
+    body.m3e-ready main,
+    body.m3e-ready .topbar-shell,
+    body.m3e-ready footer {
+      opacity: 1;
+      transition: opacity 220ms ease;
     }
 
-    body::after {
-      width: 30vw;
-      height: 30vw;
-      right: -10vw;
-      top: 55vh;
-      background: rgba(150, 110, 255, 0.13);
+    a {
+      color: inherit;
     }
 
-    /* Navigation */
-
-    .topbar {
+    /* ============================================================
+       SHARED TOP APP BAR
+       ============================================================ */
+    .topbar-shell {
       position: sticky;
       top: 0;
-      z-index: 1000;
-      width: 100%;
-      background: #ffffff;
-      border-bottom: 1px solid var(--nav-border);
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+      z-index: 40;
+      background-color: color-mix(in srgb, var(--md-sys-color-surface) 88%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 40%, transparent);
     }
 
-    .nav-inner {
-      width: min(1180px, calc(100% - 40px));
-      min-height: 68px;
+    .topbar-inner {
+      width: 100%;
+      max-width: 1640px;
       margin: 0 auto;
+    }
+
+    m3e-app-bar {
+      --m3e-app-bar-container-color: transparent;
+      --m3e-app-bar-padding-left: clamp(14px, 2vw, 28px);
+      --m3e-app-bar-padding-right: clamp(14px, 2vw, 28px);
+      --m3e-app-bar-small-container-height: 60px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--md-sys-color-on-surface);
+      padding: 4px 10px 4px 4px;
+      border-radius: 999px;
+      transition: background-color 180ms ease;
+    }
+
+    .brand-link:hover {
+      background-color: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      flex: none;
+    }
+
+    .brand-mark m3e-shape {
+      --m3e-shape-size: 34px;
+      --m3e-shape-container-color: var(--md-sys-color-primary-container);
+      position: absolute;
+      inset: 0;
+      transition: transform var(--md-sys-motion-spring-fast-spatial-duration) var(--md-sys-motion-spring-fast-spatial);
+    }
+
+    .brand-link:hover .brand-mark m3e-shape {
+      transform: rotate(22deg) scale(1.08);
+    }
+
+    .brand-mark m3e-icon {
+      position: relative;
+      z-index: 1;
+      color: var(--md-sys-color-on-primary-container);
+      font-size: 18px;
+    }
+
+    .brand-text {
+      font-size: 1.04rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      font-variation-settings: "opsz" 24, "wght" 800, "ROND" 100;
+      white-space: nowrap;
+    }
+
+    .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 34px;
-      padding-left: 7%;
+      gap: 6px;
     }
 
-    .brand {
-      color: #000000;
-      text-decoration: none;
-      font-size: clamp(26px, 3vw, 36px);
-      font-weight: 800;
-      letter-spacing: -0.055em;
-      line-height: 1;
-      white-space: nowrap;
-      transition: opacity 160ms ease;
+    .nav-desktop {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
     }
 
-    .brand:hover {
-      opacity: 0.62;
+    .nav-divider {
+      width: 1px;
+      height: 20px;
+      background-color: color-mix(in srgb, var(--md-sys-color-outline-variant) 65%, transparent);
+      margin: 0 4px;
     }
 
-    .nav-link {
-      color: #333333;
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 500;
-      white-space: nowrap;
-      transition: color 160ms ease, opacity 160ms ease;
+    .launcher-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 10px 0 12px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 75%, transparent);
+      background-color: var(--md-sys-color-surface-container-low);
+      color: var(--md-sys-color-on-surface-variant);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease,
+        transform var(--md-sys-motion-spring-fast-spatial-duration) var(--md-sys-motion-spring-fast-spatial);
     }
 
-    .nav-link:hover {
-      color: #000000;
-      opacity: 0.62;
+    .launcher-pill:hover {
+      background-color: var(--md-sys-color-surface-container);
+      border-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-surface);
     }
 
-    .brand:focus-visible,
-    .nav-link:focus-visible {
-      outline: 3px solid rgba(78, 120, 255, 0.35);
-      outline-offset: 5px;
+    .launcher-pill:active {
+      transform: scale(0.97);
     }
 
-    /* Main */
+    .launcher-pill m3e-icon {
+      font-size: 17px;
+      color: var(--md-sys-color-primary);
+    }
 
-    .container {
-      width: min(760px, calc(100% - 40px));
+    .launcher-kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background-color: var(--md-sys-color-surface-container-highest);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .nav-mobile-btn {
+      display: none;
+    }
+
+    /* ============================================================
+       MAIN 16:9 WIDESCREEN 3-COLUMN CPS BENTO
+       ============================================================ */
+    main {
+      width: 100%;
+      max-width: 1640px;
       margin: 0 auto;
-      padding: 76px 0 60px;
+      padding: clamp(14px, 1.5vw, 22px) clamp(14px, 2vw, 28px) clamp(14px, 1.6vw, 22px);
+      flex: 1;
+      display: flex;
+      align-items: center;
     }
 
-    .hero {
-      text-align: center;
+    .cps-bento {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(286px, 336px) minmax(0, 1fr) minmax(296px, 348px);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    /* ── Left Column: Title Hero + Settings + Keep Android Open ── */
+    .cps-hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-primary) 22%, transparent);
+      padding: 20px 22px;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero-decor {
+      position: absolute;
+      right: -32px;
+      top: -34px;
+      z-index: -1;
+      pointer-events: none;
+      --m3e-shape-size: 138px;
+      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 50%, transparent);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 76%, transparent);
+      color: var(--md-sys-color-on-surface);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-eyebrow m3e-icon {
+      font-size: 14px;
+      color: var(--md-sys-color-primary);
     }
 
     .hero-title {
       margin: 0;
-      font-size: clamp(48px, 9vw, 76px);
-      line-height: 1.05;
-      letter-spacing: -0.065em;
-      font-weight: 850;
-      color: #000000;
+      font-size: clamp(1.65rem, 2.2vw, 2.15rem);
+      font-weight: 900;
+      letter-spacing: -0.045em;
+      line-height: 1.06;
+      font-variation-settings: "opsz" 48, "wght" 900, "ROND" 100;
     }
 
-    .hero-description {
-      margin: 18px auto 0;
-      max-width: 600px;
-      color: var(--subtext);
-      font-size: clamp(14px, 2.5vw, 17px);
-      line-height: 1.8;
+    .hero-sub {
+      margin: 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0.86;
     }
 
-    .keep-banner {
-      margin: 28px auto 0;
+    .panel-card {
+      border-radius: 26px;
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
+      padding: 16px 18px;
       display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-    
-    /*CPS Test */
-
-    .test-card {
-      width: min(100%, 480px);
-      margin: 42px auto 0;
-      padding: 28px 24px;
-
-      border: 1px solid var(--glass-border);
-      border-radius: 24px;
-
-      background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.44),
-        rgba(255, 255, 255, 0.20)
-      );
-
-      box-shadow:
-        0 12px 30px var(--shadow),
-        inset 0 1px 0 rgba(255, 255, 255, 0.85),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.18);
-
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .duration-label {
-      display: block;
-      margin-bottom: 10px;
-      color: var(--subtext);
-      font-size: 13px;
-    }
-
-    .duration-options {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 24px;
-    }
-
-    button {
-      font: inherit;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    button:focus-visible {
-      outline: 3px solid rgba(78, 120, 255, 0.35);
-      outline-offset: 3px;
-    }
-
-    .duration-button {
+    .panel-card.grow {
       flex: 1;
-      padding: 11px 8px;
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.45);
-      color: var(--text);
-      font-weight: 650;
+      justify-content: space-between;
+    }
 
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .section-label-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-label m3e-icon {
+      font-size: 16px;
+      color: var(--md-sys-color-primary);
+    }
+
+    /* Duration Grid (1s / 5s / 10s / 15s / 20s / 30s) */
+    .duration-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .duration-btn {
+      padding: 10px 6px;
+      border-radius: 15px;
+      border: 1.5px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 45%, transparent);
+      background-color: var(--md-sys-color-surface-container-lowest);
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
       transition:
-        transform 160ms ease,
-        background 160ms ease;
+        background-color 150ms ease,
+        border-color 150ms ease,
+        color 150ms ease,
+        transform var(--md-sys-motion-spring-fast-spatial-duration) var(--md-sys-motion-spring-fast-spatial);
     }
 
-    .duration-button[aria-pressed="true"] {
-      color: #ffffff;
-      background: linear-gradient(135deg, #7c83ff, #9d78eb);
-      border-color: transparent;
-    }
-
-    .duration-button:hover:not(:disabled) {
+    .duration-btn:hover:not(:disabled) {
+      border-color: var(--md-sys-color-primary);
       transform: translateY(-1px);
     }
 
-    .duration-button:disabled {
-      opacity: 0.65;
-      cursor: default;
+    .duration-btn[aria-pressed="true"] {
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      border-color: var(--md-sys-color-primary);
     }
 
-    .stats {
+    .duration-btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+
+    /* Input Mode Pills */
+    .input-mode-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .input-mode-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 9px 4px;
+      border-radius: 15px;
+      border: 1.5px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 45%, transparent);
+      background-color: var(--md-sys-color-surface-container-lowest);
+      color: var(--md-sys-color-on-surface-variant);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .input-mode-btn m3e-icon {
+      font-size: 18px;
+    }
+
+    .input-mode-btn:hover:not(:disabled) {
+      border-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .input-mode-btn[aria-pressed="true"] {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      border-color: var(--md-sys-color-primary);
+    }
+
+    .input-mode-btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+
+    .utility-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 16px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 35%, transparent);
+    }
+
+    .utility-left {
+      display: flex;
+      align-items: center;
       gap: 8px;
-      margin-bottom: 20px;
+      font-size: 0.82rem;
+      font-weight: 700;
     }
 
-    .stat {
-      min-width: 0;
-      padding: 12px 4px;
-      border: 1px solid rgba(255, 255, 255, 0.65);
+    .utility-left m3e-icon {
+      font-size: 18px;
+      color: var(--md-sys-color-primary);
+    }
+
+    /* Keep Android Open Mini Tile */
+    .campaign-tile {
+      border-radius: 22px;
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 40%, transparent);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .keep-banner {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.3);
+      overflow: hidden;
     }
 
-    .value {
-      font-size: clamp(24px, 6vw, 30px);
-      font-weight: 750;
+    /* ── Center Column: Main Interactive Click Arena ──────────── */
+    .arena-card {
+      position: relative;
+      border-radius: 32px;
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 2px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
+      padding: clamp(16px, 2vw, 24px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-width: 0;
+      transition: border-color 240ms ease, box-shadow 240ms ease;
+    }
+
+    .arena-card.is-running {
+      border-color: var(--md-sys-color-primary);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--md-sys-color-primary) 14%, transparent);
+    }
+
+    .arena-card.is-hot {
+      border-color: var(--md-sys-color-tertiary);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--md-sys-color-tertiary) 20%, transparent);
+    }
+
+    /* Top 3 Primary Stats (Clicks / Remaining / Live CPS) */
+    .arena-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .arena-stat-tile {
+      padding: 12px 14px;
+      border-radius: 20px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 40%, transparent);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .arena-stat-tile.is-accent {
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border-color: transparent;
+    }
+
+    .arena-stat-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .arena-stat-tile.is-accent .arena-stat-label {
+      color: inherit;
+      opacity: 0.82;
+    }
+
+    .arena-stat-label m3e-icon {
+      font-size: 15px;
+      color: var(--md-sys-color-primary);
+    }
+
+    .arena-stat-tile.is-accent .arena-stat-label m3e-icon {
+      color: inherit;
+    }
+
+    .arena-stat-val {
+      font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
       font-variant-numeric: tabular-nums;
+      font-variation-settings: "opsz" 48, "wght" 900, "ROND" 100;
     }
 
-    .stat-label {
-      color: var(--subtext);
-      font-size: 12px;
-    }
-
-    #target {
+    /* Smooth 60fps Time Bar */
+    .time-track {
       width: 100%;
-      min-height: 170px;
-      padding: 20px;
-      border: 1px solid rgba(255, 255, 255, 0.55);
-      border-radius: 18px;
+      height: 10px;
+      border-radius: 999px;
+      background-color: var(--md-sys-color-surface-container-highest);
+      overflow: hidden;
+    }
 
-      background: linear-gradient(135deg, #7c83ff, #9d78eb);
-      color: #ffffff;
-      font-size: 20px;
-      font-weight: 750;
+    .time-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--md-sys-color-primary), var(--md-sys-color-tertiary));
+      transform-origin: left center;
+      transform: scaleX(1);
+    }
 
+    .time-track.is-low .time-fill {
+      background: var(--md-sys-color-error);
+    }
+
+    /* Giant Expressive Click Target Pad */
+    #target {
+      position: relative;
+      flex: 1;
+      min-height: clamp(260px, 38vh, 380px);
+      width: 100%;
+      border: 2px solid color-mix(in srgb, var(--md-sys-color-primary) 26%, transparent);
+      border-radius: 28px;
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      font-family: inherit;
       cursor: pointer;
       user-select: none;
       touch-action: manipulation;
-
-      box-shadow: 0 8px 22px rgba(124, 131, 255, 0.2);
-
+      overflow: hidden;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 24px;
+      box-shadow: 0 12px 30px color-mix(in srgb, var(--md-sys-color-primary) 28%, transparent);
       transition:
-        transform 80ms ease,
-        filter 150ms ease,
-        box-shadow 150ms ease;
+        transform 70ms var(--md-sys-motion-spring-fast-spatial),
+        background-color 200ms ease,
+        box-shadow 180ms ease;
     }
 
-    #target:active:not(:disabled) {
+    #target:hover:not(:disabled) {
+      box-shadow: 0 16px 36px color-mix(in srgb, var(--md-sys-color-primary) 36%, transparent);
+    }
+
+    #target.is-pressed {
       transform: scale(0.985);
-      filter: brightness(0.94);
     }
 
-    #target:disabled {
-      cursor: default;
-      background: #9296aa;
+    #target.is-finished {
+      background-color: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
+      border-color: color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent);
       box-shadow: none;
+      cursor: default;
+    }
+
+    .pad-bg-shape {
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+      --m3e-shape-size: clamp(210px, 26vw, 310px);
+      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-on-primary) 13%, transparent);
+      transition: transform 120ms var(--md-sys-motion-spring-fast-spatial);
+    }
+
+    #target.is-finished .pad-bg-shape {
+      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-primary) 10%, transparent);
+    }
+
+    .pad-icon-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      background-color: color-mix(in srgb, var(--md-sys-color-on-primary) 18%, transparent);
+      display: grid;
+      place-items: center;
+      transition: transform 90ms ease;
+    }
+
+    #target.is-finished .pad-icon-circle {
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+    }
+
+    .pad-icon-circle m3e-icon {
+      font-size: 28px;
+    }
+
+    .pad-main-text {
+      font-size: clamp(1.45rem, 2.5vw, 2.1rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      font-variation-settings: "opsz" 48, "wght" 900, "ROND" 100;
+      text-align: center;
+    }
+
+    .pad-sub-text {
+      font-size: 0.88rem;
+      font-weight: 700;
+      opacity: 0.86;
+      text-align: center;
+    }
+
+    /* Fast Lightweight Click Ripple */
+    .click-ripple {
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      margin-left: -55px;
+      margin-top: -55px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+      transform: scale(0.15);
+      opacity: 0.9;
+      animation: pad-ripple 380ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    @keyframes pad-ripple {
+      to {
+        transform: scale(2.1);
+        opacity: 0;
+      }
+    }
+
+    /* Bottom Bar inside Arena Card */
+    .arena-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     #message {
-      min-height: 24px;
-      margin: 16px 0;
-      color: var(--subtext);
-      font-size: 14px;
-      line-height: 1.6;
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--md-sys-color-on-surface-variant);
+      min-height: 1.4em;
     }
 
-    #reset {
-      padding: 10px 20px;
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      border-radius: 12px;
-      color: #44475b;
-      background: rgba(255, 255, 255, 0.55);
-      transition: background 160ms ease;
+    .arena-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    #reset:hover {
-      background: rgba(255, 255, 255, 0.85);
+    /* ── Right Column: Telemetry Hero + Realtime Waveform + History */
+    .telemetry-hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      background-color: var(--md-sys-color-tertiary-container);
+      color: var(--md-sys-color-on-tertiary-container);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-tertiary) 24%, transparent);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      isolation: isolate;
     }
 
-    footer {
-      margin-top: 46px;
+    .telemetry-decor {
+      position: absolute;
+      right: -28px;
+      bottom: -34px;
+      z-index: -1;
+      pointer-events: none;
+      --m3e-shape-size: 124px;
+      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 44%, transparent);
+    }
+
+    .telemetry-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .telemetry-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.84;
+    }
+
+    .best-pill {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 74%, transparent);
+      color: var(--md-sys-color-on-surface);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .big-cps-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .big-cps-val {
+      font-size: clamp(2.4rem, 3.4vw, 3.2rem);
+      font-weight: 900;
+      line-height: 0.96;
+      letter-spacing: -0.05em;
+      font-variant-numeric: tabular-nums;
+      font-variation-settings: "opsz" 72, "wght" 900, "ROND" 100;
+    }
+
+    .big-cps-unit {
+      font-size: 0.92rem;
+      font-weight: 800;
+      opacity: 0.78;
+    }
+
+    .mini-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .mini-kpi {
+      padding: 9px 11px;
+      border-radius: 16px;
+      background-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 72%, transparent);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .mini-kpi-k {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--md-sys-color-on-surface-variant);
+      letter-spacing: 0.04em;
+    }
+
+    .mini-kpi-v {
+      margin-top: 2px;
+      font-size: 1.04rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    /* Realtime CPS Waveform Graph */
+    .wave-wrap {
+      width: 100%;
+      height: 98px;
+      border-radius: 16px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 35%, transparent);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wave-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .wave-empty {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    #wave-peak-label {
+      text-transform: none;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* History Card */
+    .history-card {
+      flex: 1;
+      justify-content: flex-start;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .history-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 14px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 32%, transparent);
+      font-size: 0.8rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .history-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .history-rank-pill {
+      font-size: 0.68rem;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      flex: none;
+    }
+
+    .history-meta {
+      font-weight: 700;
+      color: var(--md-sys-color-on-surface-variant);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .history-cps {
+      font-weight: 900;
+      color: var(--md-sys-color-on-surface);
+      white-space: nowrap;
+    }
+
+    .history-empty {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 16px 8px;
+      border-radius: 14px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px dashed color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
       text-align: center;
-      font-size: 12px;
-      color: rgba(65, 77, 93, 0.65);
     }
 
-    /* Mobile */
+    .clear-history-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--md-sys-color-primary);
+      cursor: pointer;
+      text-transform: none;
+    }
 
-    @media (max-width: 700px) {
-      .nav-inner {
-        width: min(calc(100% - 28px), 1180px);
-        min-height: 62px;
-        gap: 22px;
-        padding-left: 2%;
+    .clear-history-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* ============================================================
+       RESULT DIALOG (M3E)
+       ============================================================ */
+    #result-dialog {
+      --m3e-dialog-min-width: min(470px, calc(100vw - 32px));
+      --m3e-dialog-max-width: min(490px, calc(100vw - 32px));
+      --m3e-dialog-shape: 30px;
+    }
+
+    .result-hero {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 18px;
+      border-radius: 22px;
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      margin-bottom: 14px;
+    }
+
+    .rank-badge {
+      width: 66px;
+      height: 66px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .rank-badge m3e-shape {
+      position: absolute;
+      inset: 0;
+      --m3e-shape-size: 66px;
+      --m3e-shape-container-color: var(--md-sys-color-primary);
+    }
+
+    .rank-letter {
+      position: relative;
+      z-index: 1;
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--md-sys-color-on-primary);
+      font-variation-settings: "opsz" 48, "wght" 900, "ROND" 100;
+    }
+
+    .result-mode-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      opacity: 0.82;
+    }
+
+    .result-score-big {
+      font-size: 2.15rem;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-new-best {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background-color: var(--md-sys-color-tertiary);
+      color: var(--md-sys-color-on-tertiary);
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .result-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .result-stat-box {
+      padding: 10px 12px;
+      border-radius: 16px;
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 38%, transparent);
+    }
+
+    .result-stat-k {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .result-stat-v {
+      margin-top: 2px;
+      font-size: 1.1rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-comment {
+      margin: 12px 0 0;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    /* ============================================================
+       DARK MODE CONTRAST REFINEMENTS
+       ============================================================ */
+    body.is-dark .cps-hero-card {
+      background-color: color-mix(in srgb, var(--md-sys-color-primary-container) 26%, var(--md-sys-color-surface-container));
+      color: var(--md-sys-color-on-surface);
+      border-color: color-mix(in srgb, var(--md-sys-color-primary) 34%, transparent);
+    }
+
+    body.is-dark .hero-decor {
+      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-primary) 20%, transparent);
+    }
+
+    body.is-dark .telemetry-hero-card {
+      background-color: color-mix(in srgb, var(--md-sys-color-tertiary-container) 24%, var(--md-sys-color-surface-container));
+      color: var(--md-sys-color-on-surface);
+      border-color: color-mix(in srgb, var(--md-sys-color-tertiary) 34%, transparent);
+    }
+
+    body.is-dark .telemetry-decor {
+      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-tertiary) 18%, transparent);
+    }
+
+    body.is-dark .arena-stat-tile.is-accent {
+      background-color: color-mix(in srgb, var(--md-sys-color-primary-container) 34%, var(--md-sys-color-surface-container));
+      color: var(--md-sys-color-on-surface);
+    }
+
+    body.is-dark #target:not(.is-finished) {
+      background-color: color-mix(in srgb, var(--md-sys-color-primary-container) 34%, var(--md-sys-color-surface-container));
+      color: var(--md-sys-color-on-surface);
+      border-color: color-mix(in srgb, var(--md-sys-color-primary) 52%, transparent);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+    }
+
+    body.is-dark #target:not(.is-finished) .pad-bg-shape {
+      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-primary) 22%, transparent);
+    }
+
+    body.is-dark #target:not(.is-finished) .pad-icon-circle {
+      background-color: color-mix(in srgb, var(--md-sys-color-primary) 26%, transparent);
+      color: var(--md-sys-color-primary);
+    }
+
+    body.is-dark .result-hero {
+      background-color: color-mix(in srgb, var(--md-sys-color-primary-container) 32%, var(--md-sys-color-surface-container));
+      color: var(--md-sys-color-on-surface);
+    }
+
+    /* ============================================================
+       SHARED QUICK LAUNCHER DIALOG (Ctrl + K)
+       ============================================================ */
+    #launcher-dialog {
+      --m3e-dialog-min-width: min(560px, calc(100vw - 32px));
+      --m3e-dialog-max-width: min(580px, calc(100vw - 32px));
+      --m3e-dialog-max-height: min(620px, calc(100dvh - 48px));
+      --m3e-dialog-shape: 28px;
+    }
+
+    .launcher-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .launcher-header m3e-icon {
+      color: var(--md-sys-color-primary);
+    }
+
+    .launcher-search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 14px;
+      height: 48px;
+      border-radius: 16px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 2px solid color-mix(in srgb, var(--md-sys-color-primary) 55%, transparent);
+      margin-bottom: 14px;
+    }
+
+    .launcher-search-box m3e-icon {
+      font-size: 20px;
+      color: var(--md-sys-color-primary);
+      flex: none;
+    }
+
+    .launcher-search-box input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 500;
+    }
+
+    .launcher-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .launcher-group-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--md-sys-color-primary);
+      padding: 8px 10px 4px;
+    }
+
+    .launcher-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 14px;
+      background: transparent;
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 140ms ease;
+    }
+
+    .launcher-item:hover,
+    .launcher-item.is-active {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    .launcher-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .launcher-item-left m3e-icon {
+      font-size: 20px;
+      flex: none;
+      color: var(--md-sys-color-primary);
+    }
+
+    .launcher-item-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .launcher-item-sub {
+      font-size: 0.76rem;
+      opacity: 0.76;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .launcher-empty {
+      text-align: center;
+      padding: 28px 12px;
+      font-size: 0.9rem;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    /* ============================================================
+       SHARED FOOTER
+       ============================================================ */
+    footer {
+      width: 100%;
+      border-top: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
+    }
+
+    .footer-inner {
+      width: 100%;
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: 14px clamp(14px, 2vw, 28px) 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--md-sys-color-primary);
+    }
+
+    /* ============================================================
+       RESPONSIVE BREAKPOINTS
+       ============================================================ */
+    @media (max-width: 1220px) {
+      main {
+        align-items: flex-start;
       }
 
-      .brand {
-        font-size: 25px;
+      .cps-bento {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       }
 
-      .nav-link {
-        font-size: 13px;
-      }
-
-      .container {
-        width: min(calc(100% - 28px), 760px);
-        padding-top: 64px;
-      }
-
-      .hero-title {
-        font-size: clamp(44px, 12vw, 68px);
-      }
-
-      .test-card {
-        margin-top: 32px;
+      .arena-card {
+        grid-column: 1 / -1;
+        order: -1;
       }
     }
 
-    @media (max-width: 500px) {
-      .nav-inner {
-        gap: 17px;
-        padding-left: 0;
+    @media (max-width: 820px) {
+      .nav-desktop,
+      .nav-divider,
+      .launcher-pill .launcher-label,
+      .launcher-pill .launcher-kbd {
+        display: none;
       }
 
-      .brand {
-        font-size: 22px;
+      .launcher-pill {
+        padding: 0;
+        width: 36px;
+        justify-content: center;
       }
 
-      .nav-link {
-        font-size: 12px;
+      .nav-mobile-btn {
+        display: inline-flex;
       }
 
-      .test-card {
-        padding: 22px 16px;
-        border-radius: 20px;
+      .cps-bento {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .arena-card {
+        border-radius: 24px;
+        padding: 14px;
+      }
+
+      .arena-stats-grid {
+        gap: 6px;
+      }
+
+      .arena-stat-tile {
+        padding: 10px 8px;
+        border-radius: 16px;
       }
 
       #target {
-        min-height: 150px;
+        min-height: 220px;
+        border-radius: 22px;
+      }
+
+      .arena-footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .arena-actions {
+        justify-content: space-between;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .brand,
-      .nav-link,
-      .duration-button,
-      #target,
-      #reset {
-        transition: none;
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
 </head>
-
 <body>
-  <header class="topbar">
-    <nav class="nav-inner" aria-label="メインナビゲーション">
-      <a class="brand" href="/">stone block</a>
-      <a class="nav-link" href="/about/">About</a>
-      <a class="nav-link" href="/links/">リンク</a>
-    </nav>
-  </header>
+  <!-- Official <m3e-theme> directly under <body> so tokens inject onto <html> -->
+  <m3e-theme id="app-theme" color="#2563EB" variant="expressive" motion="expressive" scheme="auto" strong-focus>
 
-  <main class="container">
-    <section class="hero">
-      <h1 class="hero-title">CPS Test</h1>
-      <p class="hero-description">
-        制限時間内に何回クリックできる？
-      </p>
-    </section>
-    
-    <div class="keep-banner">
-      <script src="https://keepandroidopen.org/banner.js?id=keepandroid-banner&amp;size=mini"></script>
+    <!-- SHARED TOP APP BAR -->
+    <div class="topbar-shell">
+      <div class="topbar-inner">
+        <m3e-app-bar size="small">
+          <a slot="title" class="brand-link" href="/" aria-label="stone block ホーム">
+            <span class="brand-mark" aria-hidden="true">
+              <m3e-shape name="12-sided-cookie"></m3e-shape>
+              <m3e-icon variant="rounded" name="deployed_code" filled></m3e-icon>
+            </span>
+            <span class="brand-text">stone block</span>
+          </a>
+
+          <div slot="trailing-icon" class="topbar-actions">
+            <!-- Quick Launcher Trigger -->
+            <button
+              type="button"
+              class="launcher-pill"
+              id="open-launcher-btn"
+              aria-label="クイックランチャーを開く (Ctrl+K)"
+            >
+              <m3e-icon variant="rounded" name="search"></m3e-icon>
+              <span class="launcher-label">クイック移動</span>
+              <span class="launcher-kbd" id="kbd-shortcut-label">Ctrl K</span>
+            </button>
+
+            <!-- Desktop Navigation -->
+            <nav class="nav-desktop" aria-label="メインナビゲーション">
+              <m3e-button variant="tonal" size="small" href="/#works">作ったもの</m3e-button>
+              <m3e-button variant="text" size="small" href="/#all-links">リンク</m3e-button>
+              <m3e-button variant="text" size="small" href="/stats/">Stats</m3e-button>
+              <m3e-button variant="text" size="small" href="/about/">About</m3e-button>
+            </nav>
+
+            <span class="nav-divider" aria-hidden="true"></span>
+
+            <!-- Theme Color Palette -->
+            <m3e-icon-button id="palette-btn" aria-label="テーマカラーを変更">
+              <m3e-icon variant="rounded" name="palette"></m3e-icon>
+              <m3e-menu-trigger for="palette-menu"></m3e-menu-trigger>
+            </m3e-icon-button>
+            <m3e-tooltip for="palette-btn">テーマカラー</m3e-tooltip>
+
+            <!-- Color Scheme Toggle -->
+            <m3e-icon-button id="scheme-btn" variant="tonal" toggle aria-label="ライト／ダークモード切替">
+              <m3e-icon variant="rounded" name="dark_mode"></m3e-icon>
+              <m3e-icon slot="selected" variant="rounded" name="light_mode" filled></m3e-icon>
+            </m3e-icon-button>
+            <m3e-tooltip for="scheme-btn">外観モード</m3e-tooltip>
+
+            <!-- Mobile Menu -->
+            <m3e-icon-button class="nav-mobile-btn" id="mobile-nav-btn" aria-label="メニューを開く">
+              <m3e-icon variant="rounded" name="menu"></m3e-icon>
+              <m3e-menu-trigger for="mobile-nav-menu"></m3e-menu-trigger>
+            </m3e-icon-button>
+          </div>
+        </m3e-app-bar>
+      </div>
     </div>
-    
-    <section class="test-card" aria-label="CPSテスト">
-      <span class="duration-label">制限時間を選択</span>
 
-      <div class="duration-options" aria-label="制限時間">
-        <button
-          class="duration-button"
-          data-seconds="10"
-          aria-pressed="true"
-          type="button"
-        >10秒</button>
+    <!-- Palette Menu -->
+    <m3e-menu id="palette-menu">
+      <m3e-menu-item data-seed="#2563EB">
+        <m3e-theme-icon slot="icon" color="#2563EB"></m3e-theme-icon>
+        Cobalt（デフォルト）
+      </m3e-menu-item>
+      <m3e-menu-item data-seed="#0F9D58">
+        <m3e-theme-icon slot="icon" color="#0F9D58"></m3e-theme-icon>
+        Emerald
+      </m3e-menu-item>
+      <m3e-menu-item data-seed="#7C3AED">
+        <m3e-theme-icon slot="icon" color="#7C3AED"></m3e-theme-icon>
+        Amethyst
+      </m3e-menu-item>
+      <m3e-menu-item data-seed="#D94E2A">
+        <m3e-theme-icon slot="icon" color="#D94E2A"></m3e-theme-icon>
+        Terracotta
+      </m3e-menu-item>
+    </m3e-menu>
 
-        <button
-          class="duration-button"
-          data-seconds="15"
-          aria-pressed="false"
-          type="button"
-        >15秒</button>
+    <!-- Mobile Navigation Menu -->
+    <m3e-menu id="mobile-nav-menu">
+      <m3e-menu-item href="/">
+        <m3e-icon slot="icon" variant="rounded" name="home"></m3e-icon>
+        ホーム
+      </m3e-menu-item>
+      <m3e-menu-item href="/#works">
+        <m3e-icon slot="icon" variant="rounded" name="apps"></m3e-icon>
+        作ったもの
+      </m3e-menu-item>
+      <m3e-menu-item href="/stats/">
+        <m3e-icon slot="icon" variant="rounded" name="bar_chart"></m3e-icon>
+        Stats
+      </m3e-menu-item>
+      <m3e-menu-item href="/about/">
+        <m3e-icon slot="icon" variant="rounded" name="person"></m3e-icon>
+        About
+      </m3e-menu-item>
+      <m3e-divider></m3e-divider>
+      <m3e-menu-item href="https://x.com/stone_block9965" target="_blank" rel="noopener noreferrer">
+        <m3e-icon slot="icon" variant="rounded" name="open_in_new"></m3e-icon>
+        X垢 (@stone_block9965)
+      </m3e-menu-item>
+    </m3e-menu>
 
-        <button
-          class="duration-button"
-          data-seconds="20"
-          aria-pressed="false"
-          type="button"
-        >20秒</button>
+    <!-- MAIN 16:9 WIDESCREEN CPS BENTO -->
+    <main>
+      <div class="cps-bento">
+
+        <!-- LEFT COLUMN: Title Hero + Duration/Input Settings + Keep Android Open -->
+        <aside class="col-stack" aria-label="テスト設定">
+          <section class="cps-hero-card">
+            <m3e-shape class="hero-decor" name="soft-burst" aria-hidden="true"></m3e-shape>
+            <span class="hero-eyebrow">
+              <m3e-icon variant="rounded" name="touch_app"></m3e-icon>
+              CLICKS PER SECOND
+            </span>
+            <div>
+              <h1 class="hero-title">CPS Test</h1>
+              <p class="hero-sub">制限時間内に何回クリックできる？</p>
+            </div>
+          </section>
+
+          <section class="panel-card grow" aria-label="制限時間と入力モード">
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="section-label">
+                <span class="section-label-left">
+                  <m3e-icon variant="rounded" name="timer"></m3e-icon>
+                  制限時間を選択
+                </span>
+              </div>
+
+              <div class="duration-grid" role="group" aria-label="制限時間">
+                <button class="duration-btn" data-seconds="1" aria-pressed="false" type="button">1秒</button>
+                <button class="duration-btn" data-seconds="5" aria-pressed="false" type="button">5秒</button>
+                <button class="duration-btn" data-seconds="10" aria-pressed="true" type="button">10秒</button>
+                <button class="duration-btn" data-seconds="15" aria-pressed="false" type="button">15秒</button>
+                <button class="duration-btn" data-seconds="20" aria-pressed="false" type="button">20秒</button>
+                <button class="duration-btn" data-seconds="30" aria-pressed="false" type="button">30秒</button>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="section-label">
+                <span class="section-label-left">
+                  <m3e-icon variant="rounded" name="mouse"></m3e-icon>
+                  入力モード
+                </span>
+              </div>
+
+              <div class="input-mode-grid" role="group" aria-label="入力モード">
+                <button class="input-mode-btn" data-input="left" aria-pressed="true" type="button">
+                  <m3e-icon variant="rounded" name="ads_click"></m3e-icon>
+                  左 / タップ
+                </button>
+                <button class="input-mode-btn" data-input="right" aria-pressed="false" type="button">
+                  <m3e-icon variant="rounded" name="mouse"></m3e-icon>
+                  右クリック
+                </button>
+                <button class="input-mode-btn" data-input="space" aria-pressed="false" type="button">
+                  <m3e-icon variant="rounded" name="space_bar"></m3e-icon>
+                  Spaceキー
+                </button>
+              </div>
+            </div>
+
+            <div class="utility-row">
+              <span class="utility-left">
+                <m3e-icon id="sound-icon" variant="rounded" name="volume_off"></m3e-icon>
+                <span id="sound-label">クリック音 OFF</span>
+              </span>
+              <m3e-button variant="tonal" size="small" id="sound-toggle-btn">切替</m3e-button>
+            </div>
+          </section>
+
+          <!-- Keep Android Open Mini Banner -->
+          <div class="campaign-tile">
+            <div class="section-label">
+              <span class="section-label-left">
+                <m3e-icon variant="rounded" name="campaign"></m3e-icon>
+                Keep Android Open
+              </span>
+            </div>
+            <div id="keepandroid-banner" class="keep-banner">
+              <script src="https://keepandroidopen.org/banner.js?id=keepandroid-banner&amp;size=mini"></script>
+            </div>
+          </div>
+        </aside>
+
+        <!-- CENTER COLUMN: Main Interactive Click Arena -->
+        <section class="arena-card" id="arena-card" aria-label="CPSテストエリア">
+          <!-- Primary 3 Stat Tiles -->
+          <div class="arena-stats-grid">
+            <div class="arena-stat-tile">
+              <span class="arena-stat-label">
+                <m3e-icon variant="rounded" name="touch_app"></m3e-icon>
+                クリック数
+              </span>
+              <span class="arena-stat-val" id="count">0</span>
+            </div>
+
+            <div class="arena-stat-tile">
+              <span class="arena-stat-label">
+                <m3e-icon variant="rounded" name="timer"></m3e-icon>
+                残り時間
+              </span>
+              <span class="arena-stat-val" id="time">10.0s</span>
+            </div>
+
+            <div class="arena-stat-tile is-accent">
+              <span class="arena-stat-label">
+                <m3e-icon variant="rounded" name="speed"></m3e-icon>
+                平均 CPS
+              </span>
+              <span class="arena-stat-val" id="cps">0.0</span>
+            </div>
+          </div>
+
+          <!-- Smooth 60fps Remaining Time Bar -->
+          <div class="time-track" id="time-track" aria-hidden="true">
+            <div class="time-fill" id="time-fill"></div>
+          </div>
+
+          <!-- Giant Expressive Target Pad -->
+          <button id="target" type="button" aria-label="クリック計測ターゲット">
+            <m3e-shape class="pad-bg-shape" id="pad-shape" name="12-sided-cookie" aria-hidden="true"></m3e-shape>
+            <span class="pad-icon-circle" aria-hidden="true">
+              <m3e-icon id="pad-icon" variant="rounded" name="ads_click"></m3e-icon>
+            </span>
+            <span class="pad-main-text" id="pad-main-text">クリックしてスタート！</span>
+            <span class="pad-sub-text" id="pad-sub-text">10秒モード · 最初のクリックから計測開始</span>
+          </button>
+
+          <!-- Arena Bottom Row -->
+          <div class="arena-footer">
+            <p id="message" aria-live="polite">最初のクリックから計測開始</p>
+            <div class="arena-actions">
+              <m3e-button variant="tonal" size="small" id="open-result-btn" style="display:none;">
+                <m3e-icon slot="icon" variant="rounded" name="emoji_events"></m3e-icon>
+                結果詳細
+              </m3e-button>
+              <m3e-button variant="outlined" size="small" id="reset">
+                <m3e-icon slot="icon" variant="rounded" name="refresh"></m3e-icon>
+                もう一度
+              </m3e-button>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT COLUMN: Telemetry + Realtime CPS Waveform + Recent History -->
+        <aside class="col-stack" aria-label="CPSテレメトリと記録履歴">
+          <!-- Live Telemetry Hero -->
+          <section class="telemetry-hero-card">
+            <m3e-shape class="telemetry-decor" name="8-leaf-clover" aria-hidden="true"></m3e-shape>
+            <div class="telemetry-top">
+              <span class="telemetry-label">LIVE INSTANT CPS</span>
+              <span class="best-pill" id="best-pill">10秒 BEST 0.0</span>
+            </div>
+            <div class="big-cps-row">
+              <span class="big-cps-val" id="instant-cps">0.0</span>
+              <span class="big-cps-unit">clicks/sec</span>
+            </div>
+            <div class="mini-kpi-grid">
+              <div class="mini-kpi">
+                <div class="mini-kpi-k">ピーク CPS</div>
+                <div class="mini-kpi-v" id="peak-cps">0.0</div>
+              </div>
+              <div class="mini-kpi">
+                <div class="mini-kpi-k">現在ランク</div>
+                <div class="mini-kpi-v" id="live-rank">--</div>
+              </div>
+              <div class="mini-kpi">
+                <div class="mini-kpi-k">平均間隔</div>
+                <div class="mini-kpi-v" id="avg-gap">-- ms</div>
+              </div>
+              <div class="mini-kpi">
+                <div class="mini-kpi-k">安定度</div>
+                <div class="mini-kpi-v" id="consistency">--%</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Realtime CPS Waveform Graph -->
+          <section class="panel-card" aria-label="リアルタイムCPS波形">
+            <div class="section-label">
+              <span class="section-label-left">
+                <m3e-icon variant="rounded" name="show_chart"></m3e-icon>
+                CPS リアルタイム波形
+              </span>
+              <span id="wave-peak-label">Peak 0.0</span>
+            </div>
+
+            <div class="wave-wrap">
+              <span class="wave-empty" id="wave-empty">連打すると CPS の波がリアルタイムに描かれます</span>
+              <svg class="wave-svg" id="wave-svg" viewBox="0 0 280 72" style="display:none;" aria-hidden="true">
+                <defs>
+                  <linearGradient id="cps-wave-grad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="var(--md-sys-color-primary)" stop-opacity="0.38" />
+                    <stop offset="100%" stop-color="var(--md-sys-color-primary)" stop-opacity="0.02" />
+                  </linearGradient>
+                </defs>
+                <line id="wave-avg-line" x1="0" x2="280" y1="36" y2="36" stroke="var(--md-sys-color-tertiary)" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.65"></line>
+                <path id="wave-area" fill="url(#cps-wave-grad)"></path>
+                <path id="wave-line" fill="none" stroke="var(--md-sys-color-primary)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                <circle id="wave-dot" r="4" fill="var(--md-sys-color-tertiary)" stroke="var(--md-sys-color-surface-container-lowest)" stroke-width="2"></circle>
+              </svg>
+            </div>
+          </section>
+
+          <!-- Recent History Card -->
+          <section class="panel-card history-card" aria-label="直近の記録履歴">
+            <div class="section-label">
+              <span class="section-label-left">
+                <m3e-icon variant="rounded" name="history"></m3e-icon>
+                最近の記録
+              </span>
+              <button type="button" class="clear-history-btn" id="clear-history-btn" style="display:none;">クリア</button>
+            </div>
+
+            <div class="history-list" id="history-list">
+              <div class="history-empty">計測を終えるとここに記録が残ります</div>
+            </div>
+          </section>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- SHARED FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <span>&copy; stone block 2026</span>
+        <div class="footer-links">
+          <a href="/">ホーム</a>
+          <a href="/about/">About</a>
+          <a href="/stats/">Stats</a>
+          <a href="/#all-links">リンク一覧</a>
+          <button type="button" id="footer-open-launcher-btn">クイック移動 (Ctrl+K)</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- RESULT DIALOG -->
+    <m3e-dialog id="result-dialog" aria-label="CPSテスト結果">
+      <div slot="header" class="launcher-header">
+        <m3e-icon variant="rounded" name="emoji_events" filled></m3e-icon>
+        <span>計測終了！</span>
       </div>
 
-      <div class="stats">
-        <div class="stat">
-          <div class="value" id="count">0</div>
-          <div class="stat-label">クリック数</div>
+      <div>
+        <div class="result-hero">
+          <span class="rank-badge" aria-hidden="true">
+            <m3e-shape id="rank-shape" name="12-sided-cookie"></m3e-shape>
+            <span class="rank-letter" id="rank-letter">A</span>
+          </span>
+          <div>
+            <div class="result-mode-tag" id="result-mode-tag">10秒 · 左 / タップ</div>
+            <div class="result-score-big" id="result-cps">0.0 CPS</div>
+            <span class="result-new-best" id="result-new-best" style="display:none;">
+              <m3e-icon variant="rounded" name="auto_awesome" style="font-size:13px;"></m3e-icon>
+              NEW BEST!
+            </span>
+          </div>
         </div>
 
-        <div class="stat">
-          <div class="value" id="time">10.0</div>
-          <div class="stat-label">残り時間</div>
+        <div class="result-stats-grid">
+          <div class="result-stat-box">
+            <div class="result-stat-k">合計クリック数</div>
+            <div class="result-stat-v" id="res-clicks">0 回</div>
+          </div>
+          <div class="result-stat-box">
+            <div class="result-stat-k">ピーク CPS (瞬間)</div>
+            <div class="result-stat-v" id="res-peak">0.0 CPS</div>
+          </div>
+          <div class="result-stat-box">
+            <div class="result-stat-k">平均間隔 / 安定度</div>
+            <div class="result-stat-v" id="res-gap">-- ms / --%</div>
+          </div>
+          <div class="result-stat-box">
+            <div class="result-stat-k">このモードのベスト</div>
+            <div class="result-stat-v" id="res-best">0.0 CPS</div>
+          </div>
         </div>
 
-        <div class="stat">
-          <div class="value" id="cps">0.0</div>
-          <div class="stat-label">CPS</div>
-        </div>
+        <p class="result-comment" id="res-comment"></p>
       </div>
 
-      <button id="target" type="button">
-        クリックしてスタート！
-      </button>
+      <div slot="actions" style="display:flex;gap:8px;flex-wrap:wrap;">
+        <m3e-button variant="tonal" size="small" id="copy-result-btn">
+          <m3e-icon slot="icon" variant="rounded" name="content_copy" id="copy-result-icon"></m3e-icon>
+          <span id="copy-result-label">結果をコピー</span>
+        </m3e-button>
+        <m3e-button variant="filled" size="small" id="modal-retry-btn">
+          <m3e-icon slot="icon" variant="rounded" name="replay"></m3e-icon>
+          もう一度
+        </m3e-button>
+      </div>
+    </m3e-dialog>
 
-      <p id="message" aria-live="polite">
-        最初のクリックから計測開始
-      </p>
+    <!-- SHARED QUICK LAUNCHER DIALOG (Ctrl + K) -->
+    <m3e-dialog id="launcher-dialog" aria-label="クイック移動ランチャー">
+      <div slot="header" class="launcher-header">
+        <m3e-icon variant="rounded" name="bolt" filled></m3e-icon>
+        <span>クイック移動</span>
+      </div>
 
-      <button id="reset" type="button">もう一度</button>
-    </section>
+      <div>
+        <div class="launcher-search-box">
+          <m3e-icon variant="rounded" name="search"></m3e-icon>
+          <input
+            id="launcher-input"
+            type="search"
+            placeholder="ページ・作品・SNS・テーマを検索..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+        <div class="launcher-list" id="launcher-list" role="listbox" aria-label="移動先候補"></div>
+      </div>
 
-    <footer>© stone block 2026</footer>
-  </main>
+      <div slot="actions">
+        <m3e-button variant="text" size="small">
+          <m3e-dialog-action>閉じる</m3e-dialog-action>
+        </m3e-button>
+      </div>
+    </m3e-dialog>
+
+  </m3e-theme>
 
   <script>
-    const target = document.querySelector("#target");
-    const countText = document.querySelector("#count");
-    const timeText = document.querySelector("#time");
-    const cpsText = document.querySelector("#cps");
-    const message = document.querySelector("#message");
-    const reset = document.querySelector("#reset");
-    const durationButtons = document.querySelectorAll(".duration-button");
+    /* ============================================================
+       SHARED THEME & LAUNCHER
+       ============================================================ */
+    const themeEl = document.getElementById("app-theme");
+    const schemeBtn = document.getElementById("scheme-btn");
+    const paletteMenu = document.getElementById("palette-menu");
+    const launcherDialog = document.getElementById("launcher-dialog");
+    const launcherInput = document.getElementById("launcher-input");
+    const launcherList = document.getElementById("launcher-list");
+
+    const THEME_SEED_KEY = "stoneblock-m3e-seed";
+    const THEME_SCHEME_KEY = "stoneblock-m3e-scheme";
+
+    function syncThemeUI() {
+      if (!themeEl) return;
+      const dark = Boolean(themeEl.isDark);
+      document.body.classList.toggle("is-dark", dark);
+      if (schemeBtn) schemeBtn.selected = dark;
+    }
+
+    function setThemeColor(hex) {
+      if (!themeEl) return;
+      themeEl.setAttribute("color", hex);
+      try { localStorage.setItem(THEME_SEED_KEY, hex); } catch {}
+    }
+
+    function toggleDarkMode() {
+      if (!themeEl) return;
+      const next = themeEl.isDark ? "light" : "dark";
+      themeEl.setAttribute("scheme", next);
+      try { localStorage.setItem(THEME_SCHEME_KEY, next); } catch {}
+      requestAnimationFrame(syncThemeUI);
+    }
+
+    try {
+      const savedSeed = localStorage.getItem(THEME_SEED_KEY);
+      if (savedSeed) themeEl.setAttribute("color", savedSeed);
+      const savedScheme = localStorage.getItem(THEME_SCHEME_KEY);
+      if (savedScheme === "light" || savedScheme === "dark") {
+        themeEl.setAttribute("scheme", savedScheme);
+      }
+    } catch {}
+
+    customElements.whenDefined("m3e-theme").then(() => {
+      document.body.classList.add("m3e-ready");
+      syncThemeUI();
+    });
+    setTimeout(() => document.body.classList.add("m3e-ready"), 900);
+
+    themeEl?.addEventListener("change", syncThemeUI);
+    schemeBtn?.addEventListener("click", toggleDarkMode);
+
+    paletteMenu?.addEventListener("click", (e) => {
+      const item = e.target.closest("m3e-menu-item[data-seed]");
+      if (item) setThemeColor(item.getAttribute("data-seed"));
+    });
+
+    /* ============================================================
+       OPTIONAL MECHANICAL CLICK SYNTH (Default OFF)
+       ============================================================ */
+    const SOUND_KEY = "stoneblock-cps-sound";
+    let soundEnabled = false;
+    try {
+      soundEnabled = localStorage.getItem(SOUND_KEY) === "on";
+    } catch {}
+
+    let audioCtx = null;
+    function playClickTick(currentCps) {
+      if (!soundEnabled) return;
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        audioCtx = new Ctx();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      const freq = Math.min(1150, 420 + currentCps * 34);
+      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.exponentialRampToValueAtTime(160, now + 0.032);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.035);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.04);
+    }
+
+    const soundIconEl = document.getElementById("sound-icon");
+    const soundLabelEl = document.getElementById("sound-label");
+
+    function updateSoundUI() {
+      if (soundIconEl) soundIconEl.setAttribute("name", soundEnabled ? "volume_up" : "volume_off");
+      if (soundLabelEl) soundLabelEl.textContent = soundEnabled ? "クリック音 ON" : "クリック音 OFF";
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      try { localStorage.setItem(SOUND_KEY, soundEnabled ? "on" : "off"); } catch {}
+      updateSoundUI();
+      if (soundEnabled) playClickTick(6);
+    }
+
+    document.getElementById("sound-toggle-btn")?.addEventListener("click", toggleSound);
+    updateSoundUI();
+
+    /* ============================================================
+       CORE CPS TEST ENGINE
+       ============================================================ */
+    const HISTORY_KEY = "stoneblock-cps-history-v1";
+    const BEST_PREFIX = "stoneblock-cps-best-";
+
+    const INPUT_META = {
+      left:  { label: "左 / タップ", icon: "ads_click", prompt: "クリックしてスタート！", go: "連打！！", hint: "ひたすら左クリック / タップ！" },
+      right: { label: "右クリック",  icon: "mouse",     prompt: "右クリックしてスタート！", go: "右連打！！", hint: "ひたすら右クリック！" },
+      space: { label: "Spaceキー",   icon: "space_bar", prompt: "Spaceキーを押してスタート！", go: "Space連打！！", hint: "ひたすら Space キーを連打！" },
+    };
+
+    const arenaCard = document.getElementById("arena-card");
+    const target = document.getElementById("target");
+    const padShape = document.getElementById("pad-shape");
+    const padIcon = document.getElementById("pad-icon");
+    const padMainText = document.getElementById("pad-main-text");
+    const padSubText = document.getElementById("pad-sub-text");
+    const countText = document.getElementById("count");
+    const timeText = document.getElementById("time");
+    const cpsText = document.getElementById("cps");
+    const timeTrack = document.getElementById("time-track");
+    const timeFill = document.getElementById("time-fill");
+    const messageEl = document.getElementById("message");
+    const resetBtn = document.getElementById("reset");
+    const openResultBtn = document.getElementById("open-result-btn");
+    const resultDialog = document.getElementById("result-dialog");
+
+    const instantCpsEl = document.getElementById("instant-cps");
+    const bestPillEl = document.getElementById("best-pill");
+    const peakCpsEl = document.getElementById("peak-cps");
+    const liveRankEl = document.getElementById("live-rank");
+    const avgGapEl = document.getElementById("avg-gap");
+    const consistencyEl = document.getElementById("consistency");
+
+    const waveEmpty = document.getElementById("wave-empty");
+    const waveSvg = document.getElementById("wave-svg");
+    const waveLine = document.getElementById("wave-line");
+    const waveArea = document.getElementById("wave-area");
+    const waveDot = document.getElementById("wave-dot");
+    const waveAvgLine = document.getElementById("wave-avg-line");
+    const wavePeakLabel = document.getElementById("wave-peak-label");
+
+    const historyListEl = document.getElementById("history-list");
+    const clearHistoryBtn = document.getElementById("clear-history-btn");
+    const durationButtons = document.querySelectorAll(".duration-btn");
+    const inputModeButtons = document.querySelectorAll(".input-mode-btn");
 
     let duration = 10;
+    let inputMode = "left"; // left | right | space
     let clicks = 0;
+    let clickTimes = [];
+    let waveSamples = [];
+    let peakCps = 0;
     let started = false;
     let finished = false;
     let startTime = 0;
-    let timerId = null;
+    let lastSampleTime = 0;
+    let rafId = 0;
+    let activeRipples = 0;
+    let lastResultCopyText = "";
+
+    function getBestKey(sec, mode) {
+      return `${BEST_PREFIX}${sec}s-${mode}`;
+    }
+
+    function getBestCps(sec, mode) {
+      try {
+        return Number(localStorage.getItem(getBestKey(sec, mode)) || 0);
+      } catch {
+        return 0;
+      }
+    }
+
+    function saveBestCps(sec, mode, val) {
+      const prev = getBestCps(sec, mode);
+      if (val > prev) {
+        try { localStorage.setItem(getBestKey(sec, mode), val.toFixed(2)); } catch {}
+        return true;
+      }
+      return false;
+    }
+
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(HISTORY_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function pushHistory(entry) {
+      const items = loadHistory();
+      items.unshift(entry);
+      const trimmed = items.slice(0, 5);
+      try { localStorage.setItem(HISTORY_KEY, JSON.stringify(trimmed)); } catch {}
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const items = loadHistory();
+      clearHistoryBtn.style.display = items.length ? "inline" : "none";
+      if (!items.length) {
+        historyListEl.innerHTML = `<div class="history-empty">計測を終えるとここに記録が残ります</div>`;
+        return;
+      }
+      historyListEl.innerHTML = "";
+      const frag = document.createDocumentFragment();
+      items.forEach((it) => {
+        const row = document.createElement("div");
+        row.className = "history-row";
+        row.innerHTML = `
+          <span class="history-left">
+            <span class="history-rank-pill"></span>
+            <span class="history-meta"></span>
+          </span>
+          <span class="history-cps"></span>
+        `;
+        row.querySelector(".history-rank-pill").textContent = it.rank;
+        row.querySelector(".history-meta").textContent = `${it.duration}秒 · ${it.inputLabel} (${it.clicks}回)`;
+        row.querySelector(".history-cps").textContent = `${Number(it.cps).toFixed(1)} CPS`;
+        frag.appendChild(row);
+      });
+      historyListEl.appendChild(frag);
+    }
+
+    clearHistoryBtn?.addEventListener("click", () => {
+      try { localStorage.removeItem(HISTORY_KEY); } catch {}
+      renderHistory();
+    });
+
+    function getRankInfo(cpsVal) {
+      if (cpsVal >= 16.0) return { letter: "S+", shape: "very-sunny", title: "バタフライ / ドラッグ神", comment: "驚異の 16 CPS 超え！ Minecraft PvP なら最強クラスです！" };
+      if (cpsVal >= 12.0) return { letter: "S",  shape: "12-sided-cookie", title: "PvP マスター級", comment: "めちゃくちゃ速い！ジッタークリック並みの超高速連打です！" };
+      if (cpsVal >= 9.0)  return { letter: "A",  shape: "8-leaf-clover", title: "高速連打", comment: "かなりハイペースな連打力！あと少しで S ランクです！" };
+      if (cpsVal >= 6.5)  return { letter: "B",  shape: "7-sided-cookie", title: "快適クリック", comment: "平均以上のいいスピード！リズムを保つとさらに伸びます。" };
+      if (cpsVal >= 4.0)  return { letter: "C",  shape: "4-sided-cookie", title: "まったりクリック", comment: "安定したペース！次は 5 秒モードで瞬間最高速も試してみよう！" };
+      return { letter: "D", shape: "4-leaf-clover", title: "ウォーミングアップ(？)", comment: "まずは肩慣らし！もう一回チャレンジしてみよう！" };
+    }
+
+    function calcIntervalStats() {
+      if (clickTimes.length < 2) return { avgGap: 0, consistency: 0 };
+      const gaps = [];
+      for (let i = 1; i < clickTimes.length; i++) {
+        gaps.push(clickTimes[i] - clickTimes[i - 1]);
+      }
+      const avg = gaps.reduce((a, b) => a + b, 0) / gaps.length;
+      const variance = gaps.reduce((sum, g) => sum + (g - avg) ** 2, 0) / gaps.length;
+      const sd = Math.sqrt(variance);
+      // Higher consistency when relative std dev is small
+      const cv = avg > 0 ? sd / avg : 1;
+      const cons = Math.max(0, Math.min(100, Math.round((1 - Math.min(cv, 1)) * 100)));
+      return { avgGap: Math.round(avg), consistency: cons };
+    }
+
+    function calcInstantCps(now) {
+      const windowMs = 1000;
+      const elapsed = Math.max(now - startTime, 120);
+      const effectiveWindow = Math.min(windowMs, elapsed);
+      const cutoff = now - effectiveWindow;
+      let countInWin = 0;
+      for (let i = clickTimes.length - 1; i >= 0; i--) {
+        if (clickTimes[i] >= cutoff) countInWin++;
+        else break;
+      }
+      return countInWin / (effectiveWindow / 1000);
+    }
+
+    function renderWaveform(avgCps) {
+      if (waveSamples.length < 2) {
+        waveEmpty.style.display = "block";
+        waveSvg.style.display = "none";
+        wavePeakLabel.textContent = `Peak ${peakCps.toFixed(1)}`;
+        return;
+      }
+      waveEmpty.style.display = "none";
+      waveSvg.style.display = "block";
+      wavePeakLabel.textContent = `Peak ${peakCps.toFixed(1)} CPS`;
+
+      const W = 280;
+      const H = 68;
+      const padX = 4;
+      const padY = 6;
+      const maxVal = Math.max(...waveSamples, avgCps, 8);
+
+      const pts = waveSamples.map((v, i) => {
+        const x = padX + (i / (waveSamples.length - 1)) * (W - padX * 2);
+        const y = padY + (1 - v / maxVal) * (H - padY * 2);
+        return [x, y];
+      });
+
+      const lineD = pts.map(([x, y], i) => `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+      const areaD = `${lineD} L${pts[pts.length - 1][0].toFixed(1)},${H} L${pts[0][0].toFixed(1)},${H} Z`;
+      waveLine.setAttribute("d", lineD);
+      waveArea.setAttribute("d", areaD);
+
+      const [lx, ly] = pts[pts.length - 1];
+      waveDot.setAttribute("cx", lx.toFixed(1));
+      waveDot.setAttribute("cy", ly.toFixed(1));
+
+      const avgY = padY + (1 - avgCps / maxVal) * (H - padY * 2);
+      waveAvgLine.setAttribute("y1", avgY.toFixed(1));
+      waveAvgLine.setAttribute("y2", avgY.toFixed(1));
+    }
+
+    function spawnRipple(clientX, clientY) {
+      if (activeRipples >= 10) return;
+      const rect = target.getBoundingClientRect();
+      const x = clientX != null ? clientX - rect.left : rect.width / 2;
+      const y = clientY != null ? clientY - rect.top : rect.height / 2;
+      const el = document.createElement("span");
+      el.className = "click-ripple";
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+      activeRipples++;
+      target.appendChild(el);
+      setTimeout(() => {
+        el.remove();
+        activeRipples = Math.max(0, activeRipples - 1);
+      }, 390);
+    }
+
+    function updateBestBadge() {
+      const b = getBestCps(duration, inputMode);
+      bestPillEl.textContent = `${duration}秒 BEST ${b.toFixed(1)}`;
+    }
+
+    function updateIdleCopy() {
+      const meta = INPUT_META[inputMode];
+      padIcon.setAttribute("name", meta.icon);
+      padMainText.textContent = meta.prompt;
+      padSubText.textContent = `${duration}秒 · ${meta.label} · 最初の入力から計測開始`;
+      messageEl.textContent = "最初のクリックから計測開始";
+    }
+
+    function stopLoop() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    }
 
     function resetTest() {
-      clearInterval(timerId);
-      timerId = null;
-
+      stopLoop();
       clicks = 0;
+      clickTimes = [];
+      waveSamples = [];
+      peakCps = 0;
       started = false;
       finished = false;
       startTime = 0;
+      lastSampleTime = 0;
 
       countText.textContent = "0";
-      timeText.textContent = duration.toFixed(1);
+      timeText.textContent = `${duration.toFixed(1)}s`;
       cpsText.textContent = "0.0";
+      instantCpsEl.textContent = "0.0";
+      peakCpsEl.textContent = "0.0";
+      liveRankEl.textContent = "--";
+      avgGapEl.textContent = "-- ms";
+      consistencyEl.textContent = "--%";
+
+      timeFill.style.transform = "scaleX(1)";
+      timeTrack.classList.remove("is-low");
+      arenaCard.classList.remove("is-running", "is-hot");
 
       target.disabled = false;
-      target.textContent = "クリックしてスタート！";
-      message.textContent = "最初のクリックから計測開始";
+      target.classList.remove("is-finished", "is-pressed");
+      padShape.style.transform = "rotate(0deg) scale(1)";
+      openResultBtn.style.display = "none";
 
-      durationButtons.forEach(button => {
-        button.disabled = false;
-      });
+      durationButtons.forEach((b) => { b.disabled = false; });
+      inputModeButtons.forEach((b) => { b.disabled = false; });
+
+      updateIdleCopy();
+      updateBestBadge();
+      renderWaveform(0);
     }
 
-    function finish() {
+    function finishTest() {
       if (finished) return;
-
       finished = true;
-      clearInterval(timerId);
-      timerId = null;
+      stopLoop();
 
-      timeText.textContent = "0.0";
-      cpsText.textContent = (clicks / duration).toFixed(1);
+      const finalCps = clicks / duration;
+      const finalPeak = Math.max(peakCps, finalCps);
+      const { avgGap, consistency } = calcIntervalStats();
+      const rank = getRankInfo(finalCps);
+      const isNewBest = saveBestCps(duration, inputMode, finalCps);
+      const bestFinal = getBestCps(duration, inputMode);
 
+      timeText.textContent = "0.0s";
+      timeFill.style.transform = "scaleX(0)";
+      cpsText.textContent = finalCps.toFixed(1);
+      instantCpsEl.textContent = finalCps.toFixed(1);
+      peakCpsEl.textContent = finalPeak.toFixed(1);
+      liveRankEl.textContent = rank.letter;
+      avgGapEl.textContent = avgGap ? `${avgGap} ms` : "-- ms";
+      consistencyEl.textContent = clickTimes.length >= 2 ? `${consistency}%` : "--%";
+
+      waveSamples.push(finalCps);
+      renderWaveform(finalCps);
+
+      arenaCard.classList.remove("is-running", "is-hot");
       target.disabled = true;
-      target.textContent = "計測終了！";
-      message.textContent =
-        `${clicks}回クリック！ CPS: ${(clicks / duration).toFixed(1)}`;
+      target.classList.add("is-finished");
+      padIcon.setAttribute("name", "flag");
+      padMainText.textContent = "計測終了！";
+      padSubText.textContent = `${clicks} 回クリック · ${finalCps.toFixed(1)} CPS（ランク ${rank.letter}）`;
+      messageEl.textContent = `${clicks}回クリック！ CPS: ${finalCps.toFixed(1)}（ピーク ${finalPeak.toFixed(1)}）`;
+      openResultBtn.style.display = "inline-flex";
 
-      durationButtons.forEach(button => {
-        button.disabled = false;
+      durationButtons.forEach((b) => { b.disabled = false; });
+      inputModeButtons.forEach((b) => { b.disabled = false; });
+
+      updateBestBadge();
+
+      pushHistory({
+        rank: rank.letter,
+        duration,
+        inputLabel: INPUT_META[inputMode].label,
+        clicks,
+        cps: finalCps,
+        at: Date.now(),
       });
+
+      // Populate Result Dialog
+      document.getElementById("rank-letter").textContent = rank.letter;
+      document.getElementById("rank-shape").setAttribute("name", rank.shape);
+      document.getElementById("result-mode-tag").textContent = `${duration}秒 · ${INPUT_META[inputMode].label}`;
+      document.getElementById("result-cps").textContent = `${finalCps.toFixed(1)} CPS`;
+      document.getElementById("result-new-best").style.display = isNewBest && clicks > 0 ? "inline-flex" : "none";
+      document.getElementById("res-clicks").textContent = `${clicks} 回`;
+      document.getElementById("res-peak").textContent = `${finalPeak.toFixed(1)} CPS`;
+      document.getElementById("res-gap").textContent = `${avgGap ? avgGap + " ms" : "--"} / ${clickTimes.length >= 2 ? consistency + "%" : "--"}`;
+      document.getElementById("res-best").textContent = `${bestFinal.toFixed(1)} CPS`;
+      document.getElementById("res-comment").textContent = `${rank.title} — ${rank.comment}`;
+
+      lastResultCopyText = [
+        `CPS Test [${duration}秒 / ${INPUT_META[inputMode].label}]`,
+        `ランク ${rank.letter} (${rank.title}) / ${finalCps.toFixed(1)} CPS`,
+        `合計 ${clicks} 回 / ピーク ${finalPeak.toFixed(1)} CPS / 安定度 ${clickTimes.length >= 2 ? consistency + "%" : "--"}`,
+        `https://stone-block9965.github.io/cps/`,
+      ].join("\n");
+
+      // Slight delay so rapid clickers don't accidentally dismiss the dialog on finish
+      setTimeout(() => {
+        if (finished && !launcherDialog.open) {
+          resultDialog?.show();
+        }
+      }, 280);
     }
 
-    function updateTimer() {
+    function updateLoop() {
       if (!started || finished) return;
+      const now = performance.now();
+      const elapsedMs = now - startTime;
+      const totalMs = duration * 1000;
+      const remainingMs = Math.max(0, totalMs - elapsedMs);
 
-      const elapsed = performance.now() - startTime;
-      const remaining = Math.max(0, duration * 1000 - elapsed);
+      timeText.textContent = `${(remainingMs / 1000).toFixed(1)}s`;
+      const ratio = remainingMs / totalMs;
+      timeFill.style.transform = `scaleX(${Math.max(0, Math.min(1, ratio))})`;
+      timeTrack.classList.toggle("is-low", ratio <= 0.2);
 
-      timeText.textContent = (remaining / 1000).toFixed(1);
-
-      if (remaining <= 0) {
-        finish();
+      if (remainingMs <= 0) {
+        finishTest();
         return;
       }
 
-      cpsText.textContent =
-        (clicks / Math.max(elapsed / 1000, 0.001)).toFixed(1);
+      const avgCps = clicks / Math.max(elapsedMs / 1000, 0.05);
+      const instCps = calcInstantCps(now);
+      if (instCps > peakCps && elapsedMs >= 250) peakCps = instCps;
+
+      cpsText.textContent = avgCps.toFixed(1);
+      instantCpsEl.textContent = instCps.toFixed(1);
+      peakCpsEl.textContent = peakCps.toFixed(1);
+      liveRankEl.textContent = getRankInfo(avgCps).letter;
+      arenaCard.classList.toggle("is-hot", instCps >= 10);
+
+      if (now - lastSampleTime >= 160) {
+        lastSampleTime = now;
+        waveSamples.push(Number(instCps.toFixed(2)));
+        if (waveSamples.length > 64) waveSamples.shift();
+        renderWaveform(avgCps);
+
+        const { avgGap, consistency } = calcIntervalStats();
+        if (avgGap) avgGapEl.textContent = `${avgGap} ms`;
+        if (clickTimes.length >= 2) consistencyEl.textContent = `${consistency}%`;
+      }
+
+      rafId = requestAnimationFrame(updateLoop);
     }
 
-    durationButtons.forEach(button => {
-      button.addEventListener("click", () => {
+    function registerHit(clientX = null, clientY = null) {
+      if (finished) return;
+      const now = performance.now();
+
+      if (!started) {
+        started = true;
+        startTime = now;
+        lastSampleTime = now;
+        waveSamples = [0];
+
+        const meta = INPUT_META[inputMode];
+        padMainText.textContent = meta.go;
+        padSubText.textContent = meta.hint;
+        messageEl.textContent = meta.hint;
+        arenaCard.classList.add("is-running");
+
+        durationButtons.forEach((b) => { b.disabled = true; });
+        inputModeButtons.forEach((b) => { b.disabled = true; });
+
+        rafId = requestAnimationFrame(updateLoop);
+      }
+
+      if (now - startTime >= duration * 1000) {
+        finishTest();
+        return;
+      }
+
+      clicks += 1;
+      clickTimes.push(now);
+      countText.textContent = String(clicks);
+
+      const instCps = calcInstantCps(now);
+      if (instCps > peakCps && now - startTime >= 200) peakCps = instCps;
+      playClickTick(instCps);
+
+      // Tactile visual pulse + ripple
+      spawnRipple(clientX, clientY);
+      const rot = (clicks * 14) % 360;
+      const scale = 1 + Math.min(0.14, instCps * 0.008);
+      padShape.style.transform = `rotate(${rot}deg) scale(${scale.toFixed(3)})`;
+      target.classList.add("is-pressed");
+      setTimeout(() => target.classList.remove("is-pressed"), 65);
+    }
+
+    // Pointer Events on Target Pad (Zero-Latency)
+    target.addEventListener("pointerdown", (e) => {
+      if (finished) return;
+      if (inputMode === "space") return;
+      if (inputMode === "left" && e.pointerType === "mouse" && e.button !== 0) return;
+      if (inputMode === "right" && e.button !== 2) return;
+      e.preventDefault();
+      registerHit(e.clientX, e.clientY);
+    }, { passive: false });
+
+    // Prevent context menu on right-click mode inside the target pad
+    target.addEventListener("contextmenu", (e) => {
+      if (inputMode === "right") e.preventDefault();
+    });
+
+    // Prevent double-count from synthetic click while keeping Enter accessibility for left mode
+    target.addEventListener("click", (e) => {
+      if (e.detail === 0 && inputMode === "left") {
+        registerHit();
+      } else {
+        e.preventDefault();
+      }
+    });
+
+    // Duration Buttons
+    durationButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
         if (started && !finished) return;
-
-        duration = Number(button.dataset.seconds);
-
-        durationButtons.forEach(other => {
-          other.setAttribute(
-            "aria-pressed",
-            String(other === button)
-          );
-        });
-
+        duration = Number(btn.dataset.seconds);
+        durationButtons.forEach((o) => o.setAttribute("aria-pressed", String(o === btn)));
         resetTest();
       });
     });
 
-    target.addEventListener("click", () => {
-      if (finished) return;
+    // Input Mode Buttons
+    inputModeButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (started && !finished) return;
+        inputMode = btn.dataset.input;
+        inputModeButtons.forEach((o) => o.setAttribute("aria-pressed", String(o === btn)));
+        resetTest();
+      });
+    });
 
-      if (!started) {
-        started = true;
-        startTime = performance.now();
+    resetBtn?.addEventListener("click", resetTest);
+    openResultBtn?.addEventListener("click", () => resultDialog?.show());
+    document.getElementById("modal-retry-btn")?.addEventListener("click", async () => {
+      await resultDialog?.hide();
+      resetTest();
+    });
 
-        target.textContent = "連打！！";
-        message.textContent = "ひたすらクリック！";
-
-        durationButtons.forEach(button => {
-          button.disabled = true;
-        });
-
-        timerId = setInterval(updateTimer, 25);
+    document.getElementById("copy-result-btn")?.addEventListener("click", async () => {
+      if (!lastResultCopyText) return;
+      try {
+        await navigator.clipboard.writeText(lastResultCopyText);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = lastResultCopyText;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
       }
+      const icon = document.getElementById("copy-result-icon");
+      const label = document.getElementById("copy-result-label");
+      icon?.setAttribute("name", "check");
+      if (label) label.textContent = "コピーしました";
+      setTimeout(() => {
+        icon?.setAttribute("name", "content_copy");
+        if (label) label.textContent = "結果をコピー";
+      }, 1800);
+    });
 
-      if (performance.now() - startTime >= duration * 1000) {
-        finish();
+    /* ============================================================
+       SHARED QUICK LAUNCHER (Ctrl + K) + SPACEBAR / RESET HOTKEYS
+       ============================================================ */
+    const isMac = /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent);
+    const kbdLabel = document.getElementById("kbd-shortcut-label");
+    if (kbdLabel && isMac) kbdLabel.textContent = "⌘ K";
+
+    const COMMANDS = [
+      {
+        group: "ページ・作ったもの",
+        title: "ホーム (stone block)",
+        sub: "/ · トップページへ戻る",
+        icon: "home",
+        keywords: "home top ホーム トップ",
+        run: () => { window.location.href = "/"; },
+      },
+      {
+        group: "ページ・作ったもの",
+        title: "About (stone blockについて)",
+        sub: "/about/ · プロフィール・PC/スマホ環境",
+        icon: "person",
+        keywords: "about プロフィール pc cachyos",
+        run: () => { window.location.href = "/about/"; },
+      },
+      {
+        group: "ページ・作ったもの",
+        title: "ダウンロード統計 (/stats/)",
+        sub: "/stats/ · Modrinth・CurseForge のDL数統計",
+        icon: "bar_chart",
+        keywords: "stats modrinth curseforge 統計",
+        run: () => { window.location.href = "/stats/"; },
+      },
+      {
+        group: "ページ・作ったもの",
+        title: "NoSlop Fast",
+        sub: "/modpack/ · 私が作ったModpack",
+        icon: "bolt",
+        keywords: "modpack noslop fast minecraft",
+        run: () => { window.location.href = "/modpack/"; },
+      },
+      {
+        group: "ページ・作ったもの",
+        title: "色違いを探せ",
+        sub: "/color/ · 色覚チャレンジゲーム",
+        icon: "grid_view",
+        keywords: "color 色違い ゲーム",
+        run: () => { window.location.href = "/color/"; },
+      },
+      {
+        group: "ページ・作ったもの",
+        title: "CPU/GPU ボトルネックチェッカー",
+        sub: "/bottleneck-checker/",
+        icon: "memory",
+        keywords: "bottleneck cpu gpu",
+        run: () => { window.location.href = "/bottleneck-checker/"; },
+      },
+      {
+        group: "このテストの操作",
+        title: "もう一度やり直す (R)",
+        sub: "現在のモードをリセット",
+        icon: "refresh",
+        keywords: "reset retry リセット もう一度",
+        run: () => { resetTest(); },
+      },
+      {
+        group: "このテストの操作",
+        title: "クリック音 ON / OFF",
+        sub: "メカニカルクリック効果音を切替",
+        icon: "volume_up",
+        keywords: "sound audio 音 クリック音",
+        run: () => { toggleSound(); },
+      },
+      {
+        group: "操作・カスタマイズ",
+        title: "ライト / ダークモード切替",
+        sub: "画面の配色モードを切り替える",
+        icon: "dark_mode",
+        keywords: "dark light ダーク ライト テーマ",
+        run: () => { toggleDarkMode(); },
+      },
+      {
+        group: "操作・カスタマイズ",
+        title: "テーマカラー: Cobalt",
+        sub: "#2563EB（デフォルト）",
+        icon: "palette",
+        keywords: "color theme cobalt blue 青",
+        run: () => { setThemeColor("#2563EB"); },
+      },
+      {
+        group: "操作・カスタマイズ",
+        title: "テーマカラー: Emerald",
+        sub: "#0F9D58",
+        icon: "palette",
+        keywords: "color theme emerald green 緑",
+        run: () => { setThemeColor("#0F9D58"); },
+      },
+      {
+        group: "操作・カスタマイズ",
+        title: "テーマカラー: Amethyst",
+        sub: "#7C3AED",
+        icon: "palette",
+        keywords: "color theme amethyst purple 紫",
+        run: () => { setThemeColor("#7C3AED"); },
+      },
+      {
+        group: "操作・カスタマイズ",
+        title: "テーマカラー: Terracotta",
+        sub: "#D94E2A",
+        icon: "palette",
+        keywords: "color theme terracotta orange オレンジ",
+        run: () => { setThemeColor("#D94E2A"); },
+      },
+    ];
+
+    let filteredCommands = [...COMMANDS];
+    let activeCmdIndex = 0;
+
+    function esc(str) {
+      return String(str ?? "").replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+      }[ch]));
+    }
+
+    function renderLauncher(query = "") {
+      const q = query.trim().toLowerCase();
+      filteredCommands = q
+        ? COMMANDS.filter((c) => `${c.title} ${c.sub} ${c.keywords}`.toLowerCase().includes(q))
+        : [...COMMANDS];
+      activeCmdIndex = 0;
+
+      if (filteredCommands.length === 0) {
+        launcherList.innerHTML = `<div class="launcher-empty">「${esc(query)}」に一致する項目がありません</div>`;
         return;
       }
 
-      clicks++;
-      countText.textContent = clicks;
-      updateTimer();
+      const frag = document.createDocumentFragment();
+      let lastGroup = "";
+      filteredCommands.forEach((cmd, idx) => {
+        if (cmd.group !== lastGroup) {
+          lastGroup = cmd.group;
+          const gl = document.createElement("div");
+          gl.className = "launcher-group-label";
+          gl.textContent = lastGroup;
+          frag.appendChild(gl);
+        }
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `launcher-item${idx === activeCmdIndex ? " is-active" : ""}`;
+        btn.setAttribute("role", "option");
+        btn.innerHTML = `
+          <span class="launcher-item-left">
+            <m3e-icon variant="rounded" name="${cmd.icon}"></m3e-icon>
+            <span>
+              <div class="launcher-item-title"></div>
+              <div class="launcher-item-sub"></div>
+            </span>
+          </span>
+          <m3e-icon variant="rounded" name="arrow_forward" style="font-size:16px;opacity:0.65;"></m3e-icon>
+        `;
+        btn.querySelector(".launcher-item-title").textContent = cmd.title;
+        btn.querySelector(".launcher-item-sub").textContent = cmd.sub;
+        btn.addEventListener("mouseenter", () => setActiveCmd(idx));
+        btn.addEventListener("click", () => runCommand(idx));
+        frag.appendChild(btn);
+      });
+
+      launcherList.innerHTML = "";
+      launcherList.appendChild(frag);
+    }
+
+    function setActiveCmd(idx) {
+      const items = launcherList.querySelectorAll(".launcher-item");
+      if (!items.length) return;
+      activeCmdIndex = (idx + items.length) % items.length;
+      items.forEach((el, i) => el.classList.toggle("is-active", i === activeCmdIndex));
+      items[activeCmdIndex]?.scrollIntoView({ block: "nearest" });
+    }
+
+    async function runCommand(idx) {
+      const cmd = filteredCommands[idx];
+      if (!cmd) return;
+      await launcherDialog.hide();
+      cmd.run();
+    }
+
+    async function openLauncher() {
+      launcherInput.value = "";
+      renderLauncher("");
+      await launcherDialog.show();
+      requestAnimationFrame(() => launcherInput.focus());
+    }
+
+    document.getElementById("open-launcher-btn")?.addEventListener("click", openLauncher);
+    document.getElementById("footer-open-launcher-btn")?.addEventListener("click", openLauncher);
+
+    launcherInput.addEventListener("input", () => renderLauncher(launcherInput.value));
+    launcherInput.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        setActiveCmd(activeCmdIndex + 1);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        setActiveCmd(activeCmdIndex - 1);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        runCommand(activeCmdIndex);
+      }
     });
 
-    reset.addEventListener("click", resetTest);
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (launcherDialog.open) {
+          launcherDialog.hide();
+        } else {
+          openLauncher();
+        }
+        return;
+      }
+
+      if (launcherDialog.open || resultDialog.open) return;
+      if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+
+      if (inputMode === "space" && e.code === "Space") {
+        e.preventDefault();
+        if (!e.repeat) registerHit();
+        return;
+      }
+
+      if (e.key.toLowerCase() === "r") {
+        e.preventDefault();
+        resetTest();
+      }
+    });
+
+    renderLauncher("");
+    renderHistory();
+    resetTest();
   </script>
 </body>
 </html>
