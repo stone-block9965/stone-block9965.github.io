@@ -1,493 +1,1662 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>NoSlop Fast — Zero Slop, Faster</title>
-    <meta name="description" content="NoSlop Fast is a lightweight Minecraft modpack focused on performance and a familiar vanilla experience.">
-    <meta property="og:title" content="NoSlop Fast — Zero Slop, Faster">
-    <meta property="og:description" content="A lightweight Minecraft experience, built with performance in mind.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://stone-block9965.pages.dev/modpack/">
-    <meta property="og:site_name" content="NoSlop Fast">
-    <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#edf6ff">
+  <title>NoSlop Fast — Zero Slop, Faster</title>
+  <meta name="description" content="NoSlop Fast is a lightweight Minecraft modpack focused on performance and a familiar vanilla experience." />
+  <meta property="og:title" content="NoSlop Fast — Zero Slop, Faster" />
+  <meta property="og:description" content="A lightweight Minecraft experience, built with performance in mind." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://stone-block9965.pages.dev/modpack/" />
+  <meta property="og:site_name" content="NoSlop Fast" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#f5fbf5" />
 
-    <style>
-        * { box-sizing: border-box; }
+  <!-- Material 3 Expressive Fonts & Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@6..144,100..1000,0..100&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&display=swap"
+    rel="stylesheet"
+  />
 
-        :root {
-            --text: #111111;
-            --subtext: #5e6a78;
-            --nav-border: rgba(0, 0, 0, 0.08);
-            --glass-border: rgba(255, 255, 255, 0.65);
-            --shadow: rgba(55, 75, 105, 0.18);
-            --bar: rgba(41, 49, 65, 0.78);
-        }
+  <!-- M3E (Material 3 Expressive Web Components) by matraic/m3e -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@m3e/web@2.13.7/dist/all.min.js"></script>
 
-        html { scroll-behavior: smooth; }
-        html, body { margin: 0; min-height: 100%; }
+  <style>
+    /* Zero-specificity fallback tokens so m3e-theme's dynamic html {} tokens ALWAYS win */
+    :where(html) {
+      --md-sys-color-surface: #f5fbf5;
+      --md-sys-color-surface-container-lowest: #ffffff;
+      --md-sys-color-surface-container-low: #eff5ef;
+      --md-sys-color-surface-container: #e9efe9;
+      --md-sys-color-surface-container-high: #e3eae3;
+      --md-sys-color-surface-container-highest: #dde4de;
+      --md-sys-color-on-surface: #171d18;
+      --md-sys-color-on-surface-variant: #404942;
+      --md-sys-color-primary: #006d40;
+      --md-sys-color-on-primary: #ffffff;
+      --md-sys-color-primary-container: #a6f2c7;
+      --md-sys-color-on-primary-container: #002110;
+      --md-sys-color-secondary: #4c6356;
+      --md-sys-color-secondary-container: #cee9d7;
+      --md-sys-color-on-secondary-container: #092015;
+      --md-sys-color-tertiary: #3b6472;
+      --md-sys-color-tertiary-container: #bfe9fa;
+      --md-sys-color-on-tertiary-container: #001f28;
+      --md-sys-color-outline-variant: #c0c9c0;
+      --md-sys-color-background: var(--md-sys-color-surface);
+      --md-sys-color-on-background: var(--md-sys-color-on-surface);
+    }
 
-        body {
-            min-height: 100dvh;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Noto Sans JP", "Yu Gothic", sans-serif;
-            color: var(--text);
-            background:
-                radial-gradient(circle at 15% 20%, rgba(110, 160, 255, 0.45), transparent 32%),
-                radial-gradient(circle at 85% 20%, rgba(190, 150, 255, 0.35), transparent 30%),
-                radial-gradient(circle at 50% 90%, rgba(70, 210, 220, 0.25), transparent 38%),
-                linear-gradient(135deg, #edf6ff 0%, #f5efff 50%, #ecfbff 100%);
-            overflow-x: hidden;
-        }
+    :root {
+      --m3e-scrollbar-width: thin;
+      --page-max: 1160px;
+      --page-gutter: clamp(16px, 4vw, 32px);
+    }
 
-        body::before, body::after {
-            content: "";
-            position: fixed;
-            border-radius: 50%;
-            pointer-events: none;
-            filter: blur(12px);
-            z-index: -1;
-        }
-        body::before {
-            width: 35vw; height: 35vw; left: -10vw; top: 48vh;
-            background: rgba(90, 150, 255, 0.14);
-        }
-        body::after {
-            width: 30vw; height: 30vw; right: -10vw; top: 55vh;
-            background: rgba(150, 110, 255, 0.13);
-        }
+    @media (prefers-color-scheme: dark) {
+      :where(html) {
+        --md-sys-color-surface: #0f1511;
+        --md-sys-color-surface-container-lowest: #0a0f0c;
+        --md-sys-color-surface-container-low: #171d18;
+        --md-sys-color-surface-container: #1b211c;
+        --md-sys-color-surface-container-high: #252c26;
+        --md-sys-color-surface-container-highest: #303731;
+        --md-sys-color-on-surface: #dee4dd;
+        --md-sys-color-on-surface-variant: #c0c9c0;
+        --md-sys-color-primary: #70daa0;
+        --md-sys-color-on-primary: #00391f;
+        --md-sys-color-primary-container: #00522f;
+        --md-sys-color-on-primary-container: #8cf7ba;
+        --md-sys-color-secondary-container: #354b3f;
+        --md-sys-color-on-secondary-container: #cee9d7;
+        --md-sys-color-tertiary-container: #224c59;
+        --md-sys-color-on-tertiary-container: #bfe9fa;
+        --md-sys-color-outline-variant: #404942;
+      }
+    }
 
-        /* Top navigation — intentionally mirrors the stone block homepage. */
-        .topbar {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            width: 100%;
-            background: #ffffff;
-            border-bottom: 1px solid var(--nav-border);
-            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
-        }
-        .nav-inner {
-            width: min(1180px, calc(100% - 40px));
-            min-height: 68px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: clamp(18px, 3vw, 40px);
-        }
-        .brand {
-            color: #000;
-            text-decoration: none;
-            font-size: clamp(23px, 2.8vw, 34px);
-            font-weight: 800;
-            letter-spacing: -0.055em;
-            line-height: 1;
-            white-space: nowrap;
-            transition: opacity 160ms ease;
-        }
-        .brand:hover { opacity: 0.62; }
-        .nav-links {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: clamp(14px, 2.6vw, 34px);
-            margin-left: 0;
-        }
-        .nav-link {
-            color: #333;
-            text-decoration: none;
-            font-size: 15px;
-            font-weight: 500;
-            white-space: nowrap;
-            transition: color 160ms ease, opacity 160ms ease;
-        }
-        .nav-link:hover { color: #000; opacity: 0.62; }
-        .brand:focus-visible, .nav-link:focus-visible, .home-link:focus-visible, .download-button:focus-visible {
-            outline: 3px solid rgba(78, 120, 255, 0.35);
-            outline-offset: 5px;
-        }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
-        .container {
-            width: min(1040px, calc(100% - 40px));
-            margin: 0 auto;
-            padding: clamp(54px, 8vw, 90px) 0 44px;
-        }
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
 
-        /* Main layout: title on the left, comparison chart on the right. */
-        .showcase {
-            display: grid;
-            grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-            align-items: center;
-            gap: clamp(24px, 4vw, 48px);
-        }
-        .showcase-intro {
-            min-width: 0;
-            text-align: left;
-        }
-        .showcase-title {
-            margin: 0;
-            color: #000;
-            font-size: clamp(38px, 4.7vw, 58px);
-            line-height: 1.08;
-            letter-spacing: -0.06em;
-            font-weight: 850;
-            text-wrap: balance;
-        }
-        .showcase-description {
-            max-width: 430px;
-            margin: 18px 0 0;
-            color: var(--subtext);
-            font-size: clamp(14px, 1.5vw, 16px);
-            line-height: 1.8;
-        }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: "Google Sans Flex", "Noto Sans JP", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variation-settings: "ROND" 35;
+      background-color: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+      overflow-x: clip;
+      opacity: 0;
+      transition: opacity 220ms ease;
+    }
 
-        /* The four-column graph is text-first so it remains readable without scripts. */
-        .comparison {
-            padding: clamp(18px, 3vw, 30px);
-            border: 1px solid var(--glass-border);
-            border-radius: 26px;
-            background: linear-gradient(135deg, rgba(255,255,255,0.48), rgba(255,255,255,0.22));
-            box-shadow: 0 12px 30px var(--shadow), inset 0 1px 0 rgba(255,255,255,0.85), inset 0 -1px 0 rgba(255,255,255,0.18);
-            backdrop-filter: blur(20px) saturate(160%);
-            -webkit-backdrop-filter: blur(20px) saturate(160%);
-        }
-        .chart-grid {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            align-items: end;
-            gap: clamp(10px, 2.5vw, 26px);
-        }
-        .chart-item { min-width: 0; text-align: center; }
-        .chart-label {
-            display: flex;
-            min-height: 2.7em;
-            justify-content: center;
-            align-items: center;
-            margin: 0 0 7px;
-            color: #465264;
-            font-size: clamp(10px, 1.5vw, 13px);
-            font-weight: 600;
-            line-height: 1.35;
-            overflow-wrap: anywhere;
-        }
-        .chart-value {
-            display: block;
-            margin-bottom: 11px;
-            color: #161a22;
-            font-size: clamp(21px, 3vw, 30px);
-            font-weight: 780;
-            letter-spacing: -0.045em;
-            font-variant-numeric: tabular-nums;
-        }
-        .bar-track {
-            display: flex;
-            align-items: end;
-            height: 112px;
-            overflow: hidden;
-            border-radius: 12px 12px 7px 7px;
-            background: rgba(255,255,255,0.42);
-            border: 1px solid rgba(255,255,255,0.58);
-        }
-        .bar {
-            display: block;
-            width: 100%;
-            min-height: 8px;
-            border-radius: 10px 10px 0 0;
-            background: linear-gradient(180deg, rgba(47, 55, 72, 0.92), rgba(47, 55, 72, 0.66));
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.25);
-        }
+    body.m3e-ready {
+      opacity: 1;
+    }
 
-        .info-grid {
-            display: grid;
-            grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-            gap: 18px;
-            align-items: stretch;
-            margin-top: clamp(28px, 4vw, 40px);
-        }
-        .info-card {
-            min-width: 0;
-            padding: clamp(22px, 3.5vw, 32px);
-            border: 1px solid var(--glass-border);
-            border-radius: 24px;
-            background: linear-gradient(135deg, rgba(255,255,255,0.48), rgba(255,255,255,0.22));
-            box-shadow: 0 12px 30px var(--shadow), inset 0 1px 0 rgba(255,255,255,0.85), inset 0 -1px 0 rgba(255,255,255,0.18);
-            backdrop-filter: blur(20px) saturate(160%);
-            -webkit-backdrop-filter: blur(20px) saturate(160%);
-        }
-        .section-title {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin: 0;
-            color: #080a0e;
-            font-size: clamp(25px, 3.3vw, 34px);
-            font-weight: 800;
-            letter-spacing: -0.045em;
-            line-height: 1.15;
-        }
-        .section-icon {
-            flex: 0 0 auto;
-            width: 25px;
-            height: 25px;
-            color: #17191e;
-        }
-        .info-card p {
-            margin: 18px 0 0;
-            color: var(--subtext);
-            font-size: 15px;
-            line-height: 1.85;
-        }
-        .feature-list {
-            display: grid;
-            gap: 10px;
-            margin: 20px 0 0;
-            padding: 0;
-            list-style: none;
-        }
-        .feature-list li {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            color: #344052;
-            font-size: 14px;
-            line-height: 1.65;
-        }
-        .feature-list li::before {
-            content: "✓";
-            display: inline-grid;
-            place-items: center;
-            flex: 0 0 20px;
-            width: 20px;
-            height: 20px;
-            margin-top: 1px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.68);
-            border: 1px solid rgba(255,255,255,0.85);
-            color: #202938;
-            font-size: 12px;
-            font-weight: 800;
-        }
-        .fabric-mark {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            margin-top: 20px;
-            padding: 9px 13px;
-            border: 1px solid rgba(255,255,255,0.82);
-            border-radius: 999px;
-            background: rgba(255,255,255,0.42);
-            color: #252c38;
-            font-size: 13px;
-            font-weight: 650;
-            text-decoration: none;
-            transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
-        }
-        .fabric-mark:hover {
-            background: rgba(255,255,255,0.68);
-            transform: translateY(-1px);
-            box-shadow: 0 6px 16px rgba(55,75,105,0.12);
-        }
-        .fabric-mark:focus-visible {
-            outline: 3px solid rgba(78,120,255,0.4);
-            outline-offset: 3px;
-        }
-        .fabric-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 3px;
-            background: #242b37;
-            transform: rotate(45deg);
-        }
+    a {
+      color: inherit;
+    }
 
-        .download-section {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 24px;
-            margin-top: clamp(58px, 8vw, 92px);
-            text-align: center;
-        }
-        .download-title {
-            margin: 0;
-            color: #000;
-            font-size: clamp(56px, 11vw, 100px);
-            line-height: 1;
-            letter-spacing: -0.065em;
-            font-weight: 850;
-            text-wrap: balance;
-        }
-        .download-button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 14px;
-            min-height: 64px;
-            padding: 16px 27px;
-            border: 1px solid var(--glass-border);
-            border-radius: 22px;
-            background: linear-gradient(135deg, rgba(255,255,255,0.58), rgba(255,255,255,0.28));
-            color: var(--text);
-            text-decoration: none;
-            font-size: 18px;
-            font-weight: 750;
-            box-shadow: 0 12px 30px var(--shadow), inset 0 1px 0 rgba(255,255,255,0.85), inset 0 -1px 0 rgba(255,255,255,0.18);
-            backdrop-filter: blur(20px) saturate(160%);
-            -webkit-backdrop-filter: blur(20px) saturate(160%);
-            transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
-        }
-        .download-button:hover {
-            transform: translateY(-2px);
-            background: linear-gradient(135deg, rgba(255,255,255,0.72), rgba(255,255,255,0.38));
-            box-shadow: 0 18px 36px rgba(55,75,105,0.22), inset 0 1px 0 rgba(255,255,255,0.9);
-        }
-        .download-button:active { transform: scale(0.99); }
-        .download-button:focus-visible {
-            outline: 3px solid rgba(78,120,255,0.35);
-            outline-offset: 4px;
-        }
-        .download-arrow { font-size: 22px; line-height: 1; }
+    /* ── Top App Bar ───────────────────────────────────────────── */
+    .topbar-shell {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--md-sys-color-surface);
+      transition:
+        background-color var(--md-sys-motion-spring-default-effects, 200ms ease),
+        box-shadow var(--md-sys-motion-spring-default-effects, 200ms ease);
+    }
 
-        footer {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-items: center;
-            gap: 8px 16px;
-            margin-top: 44px;
-            text-align: center;
-            color: rgba(65, 77, 93, 0.72);
-            font-size: 12px;
-        }
-        .home-link {
-            color: rgba(55, 67, 83, 0.86);
-            text-decoration: underline;
-            text-decoration-color: rgba(55, 67, 83, 0.28);
-            text-underline-offset: 3px;
-            transition: opacity 160ms ease;
-        }
-        .home-link:hover { opacity: 0.65; }
+    .topbar-shell.scrolled {
+      background-color: var(--md-sys-color-surface-container);
+    }
 
-        @media (max-width: 700px) {
-            .nav-inner { width: calc(100% - 28px); min-height: 62px; gap: 14px; }
-            .brand { font-size: 23px; }
-            .nav-links { gap: 14px; }
-            .nav-link { font-size: 13px; }
-            .container { width: calc(100% - 28px); padding-top: 48px; }
-            .showcase { grid-template-columns: 1fr; gap: 28px; }
-            .showcase-title { font-size: clamp(38px, 7vw, 52px); }
-            .comparison { border-radius: 22px; padding: 18px 14px 16px; }
-            .bar-track { height: 92px; }
-            .info-grid { gap: 14px; margin-top: 28px; }
-        }
-        @media (max-width: 520px) {
-            .nav-inner { min-height: 60px; gap: 10px; }
-            .brand { font-size: clamp(17px, 4.5vw, 22px); letter-spacing: -0.06em; }
-            .nav-links { gap: clamp(9px, 2.6vw, 14px); }
-            .nav-link { font-size: clamp(10px, 2.8vw, 12px); }
-            .container { padding-top: 34px; }
-            .chart-grid { gap: 7px; }
-            .chart-label { min-height: 3.6em; font-size: clamp(9px, 2.4vw, 11px); }
-            .chart-value { font-size: clamp(18px, 5vw, 24px); margin-bottom: 8px; }
-            .bar-track { height: 76px; border-radius: 8px 8px 5px 5px; }
-            .showcase { gap: 23px; }
-            .showcase-intro { text-align: left; }
-            .showcase-title { font-size: clamp(34px, 9vw, 44px); }
-            .showcase-description { margin-top: 13px; }
-            .download-title { font-size: clamp(48px, 13vw, 68px); }
-            .download-button { min-height: 60px; padding: 15px 22px; font-size: 17px; border-radius: 20px; }
-            .info-grid { grid-template-columns: 1fr; }
-            .info-card { padding: 22px; border-radius: 21px; }
-            .section-title { font-size: 28px; }
-            footer { margin-top: 34px; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            .brand, .nav-link, .home-link, .download-button { transition: none; }
-        }
-    </style>
+    .site-app-bar {
+      max-width: calc(var(--page-max) + var(--page-gutter) * 2);
+      margin-inline: auto;
+      --m3e-app-bar-container-color: transparent;
+      --m3e-app-bar-padding-left: var(--page-gutter);
+      --m3e-app-bar-padding-right: var(--page-gutter);
+      --m3e-app-bar-small-container-height: 72px;
+      --m3e-app-bar-small-heading-padding-left: 10px;
+    }
+
+    .brand-mark-link {
+      display: inline-grid;
+      place-items: center;
+      text-decoration: none;
+      border-radius: 50%;
+      outline-offset: 4px;
+    }
+
+    .brand-shape {
+      --m3e-shape-size: 40px;
+      --m3e-shape-container-color: var(--md-sys-color-primary-container);
+      --m3e-shape-transition: clip-path var(--md-sys-motion-spring-fast-spatial, 350ms cubic-bezier(0.42, 1.67, 0.21, 0.90));
+      display: inline-grid;
+      place-items: center;
+      color: var(--md-sys-color-on-primary-container);
+    }
+
+    .brand-shape-inner {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--md-sys-color-on-primary-container);
+    }
+
+    .brand-shape m3e-icon {
+      --m3e-icon-size: 22px;
+    }
+
+    .brand-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--md-sys-color-on-surface);
+      font-size: clamp(1.15rem, 2vw, 1.35rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-variation-settings: "ROND" 100, "opsz" 24;
+      white-space: nowrap;
+      border-radius: 8px;
+      outline-offset: 4px;
+    }
+
+    .brand-title:hover {
+      color: var(--md-sys-color-primary);
+    }
+
+    .topbar-trailing {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .desktop-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      margin-inline-end: 8px;
+    }
+
+    .topbar-divider {
+      width: 1px;
+      height: 24px;
+      background-color: var(--md-sys-color-outline-variant);
+      margin-inline: 4px 8px;
+    }
+
+    .mobile-nav-trigger {
+      display: none;
+    }
+
+    /* ── Main Layout Container ─────────────────────────────────── */
+    .page-main {
+      width: min(var(--page-max), calc(100% - var(--page-gutter) * 2));
+      margin-inline: auto;
+      padding-block: clamp(28px, 5vw, 56px) clamp(32px, 5vw, 56px);
+    }
+
+    /* ── Hero / Showcase Section ───────────────────────────────── */
+    .showcase {
+      display: grid;
+      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+      align-items: center;
+      gap: clamp(28px, 4.5vw, 56px);
+    }
+
+    .showcase-intro {
+      min-width: 0;
+    }
+
+    .hero-chips {
+      margin-block-end: 20px;
+    }
+
+    .hero-chips m3e-chip {
+      --m3e-chip-container-shape: 999px;
+    }
+
+    .hero-title {
+      margin: 0;
+      color: var(--md-sys-color-on-surface);
+      font-size: clamp(2.85rem, 6.2vw, 4.75rem);
+      font-weight: 760;
+      line-height: 0.98;
+      letter-spacing: -0.055em;
+      font-variation-settings: "ROND" 100, "opsz" 96;
+      text-wrap: balance;
+    }
+
+    .hero-title .accent {
+      color: var(--md-sys-color-primary);
+    }
+
+    .hero-description {
+      max-width: 46ch;
+      margin: 22px 0 0;
+      color: var(--md-sys-color-on-surface-variant);
+      font-size: clamp(1rem, 1.35vw, 1.15rem);
+      line-height: 1.65;
+      font-weight: 430;
+    }
+
+    .hero-actions {
+      margin-block-start: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-actions m3e-button-group {
+      flex-wrap: wrap;
+    }
+
+    /* ── Benchmark Comparison Card ─────────────────────────────── */
+    .benchmark-card {
+      width: 100%;
+      --m3e-card-shape: 32px;
+      --m3e-card-padding: clamp(20px, 3vw, 28px);
+      --m3e-filled-card-container-color: var(--md-sys-color-surface-container-low);
+    }
+
+    .benchmark-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .benchmark-title-group {
+      min-width: 0;
+    }
+
+    .eyebrow-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 4px;
+      color: var(--md-sys-color-primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--md-sys-color-primary);
+      flex: none;
+    }
+
+    .benchmark-heading {
+      font-variation-settings: "ROND" 90, "opsz" 32;
+    }
+
+    .benchmark-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: none;
+    }
+
+    .chart-mode-toggle {
+      --md-sys-density-scale: -2;
+    }
+
+    /* Expressive 7.8x Hero Badge */
+    .multiplier-banner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-block: 16px 22px;
+      padding: 14px 18px;
+      border-radius: 24px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+    }
+
+    .multiplier-shape {
+      --m3e-shape-size: 68px;
+      --m3e-shape-container-color: var(--md-sys-color-tertiary-container);
+      --m3e-shape-transition: clip-path var(--md-sys-motion-spring-default-spatial, 500ms cubic-bezier(0.38, 1.21, 0.22, 1));
+      flex: none;
+      cursor: pointer;
+    }
+
+    .multiplier-shape-value {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--md-sys-color-on-tertiary-container);
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      font-variation-settings: "ROND" 100, "opsz" 36;
+      user-select: none;
+    }
+
+    .multiplier-copy {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .multiplier-headline {
+      margin: 0;
+      color: var(--md-sys-color-on-surface);
+      font-size: 1rem;
+      font-weight: 680;
+      letter-spacing: -0.015em;
+    }
+
+    .multiplier-subtext {
+      margin: 0;
+      color: var(--md-sys-color-on-surface-variant);
+      font-size: 0.875rem;
+      line-height: 1.45;
+    }
+
+    /* View 1: Vertical Expressive Pill Bars */
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(8px, 1.8vw, 16px);
+      align-items: end;
+    }
+
+    .chart-col {
+      appearance: none;
+      border: none;
+      padding: 12px 8px 10px;
+      margin: 0;
+      background: transparent;
+      border-radius: 20px;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 0;
+      transition:
+        background-color var(--md-sys-motion-spring-fast-effects, 150ms ease),
+        transform var(--md-sys-motion-spring-fast-spatial, 350ms cubic-bezier(0.42, 1.67, 0.21, 0.90));
+    }
+
+    .chart-col:hover {
+      background-color: var(--md-sys-color-surface-container);
+    }
+
+    .chart-col:focus-visible {
+      outline: 3px solid var(--md-sys-color-primary);
+      outline-offset: 2px;
+    }
+
+    .chart-col.is-selected {
+      background-color: var(--md-sys-color-surface-container-lowest);
+    }
+
+    .chart-col-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.8em;
+      margin: 0 0 6px;
+      color: var(--md-sys-color-on-surface-variant);
+      font-size: clamp(0.7rem, 1.25vw, 0.8rem);
+      font-weight: 600;
+      line-height: 1.28;
+      overflow-wrap: break-word;
+    }
+
+    .chart-col.is-primary .chart-col-label {
+      color: var(--md-sys-color-primary);
+      font-weight: 700;
+    }
+
+    .chart-col-value {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--md-sys-color-on-surface);
+      font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+      font-weight: 780;
+      letter-spacing: -0.045em;
+      font-variant-numeric: tabular-nums;
+      font-variation-settings: "ROND" 100, "opsz" 40;
+      line-height: 1;
+    }
+
+    .chart-col.is-primary .chart-col-value {
+      color: var(--md-sys-color-primary);
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 144px;
+      padding: 5px;
+      border-radius: 20px;
+      background-color: var(--md-sys-color-surface-container-high);
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      display: block;
+      width: 100%;
+      height: var(--bar-h, 0%);
+      min-height: 16px;
+      border-radius: 15px;
+      background-color: color-mix(in srgb, var(--md-sys-color-secondary) 38%, var(--md-sys-color-surface-container-highest));
+      transition:
+        height var(--md-sys-motion-spring-slow-spatial, 650ms cubic-bezier(0.39, 1.29, 0.35, 0.98)),
+        border-radius var(--md-sys-motion-spring-fast-spatial, 350ms cubic-bezier(0.42, 1.67, 0.21, 0.90)),
+        background-color var(--md-sys-motion-spring-fast-effects, 150ms ease);
+    }
+
+    .chart-col.is-primary .bar-fill {
+      background-color: var(--md-sys-color-primary);
+    }
+
+    .chart-col:hover .bar-fill,
+    .chart-col.is-selected .bar-fill {
+      border-radius: 10px;
+    }
+
+    .chart-col:not(.is-primary).is-selected .bar-fill {
+      background-color: var(--md-sys-color-secondary);
+    }
+
+    /* View 2: Horizontal Wavy M3E Progress Comparison */
+    .chart-detail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .detail-row {
+      padding: 14px 16px;
+      border-radius: 20px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .detail-row.is-primary {
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+    }
+
+    .detail-row-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .detail-name {
+      font-size: 0.925rem;
+      font-weight: 650;
+    }
+
+    .detail-metrics {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .detail-score {
+      font-size: 1.25rem;
+      font-weight: 780;
+      letter-spacing: -0.03em;
+      font-variation-settings: "ROND" 100;
+    }
+
+    .detail-pct {
+      font-size: 0.8rem;
+      font-weight: 600;
+      opacity: 0.78;
+    }
+
+    .detail-progress-primary {
+      --m3e-linear-progress-indicator-thickness: 8px;
+      --m3e-linear-wavy-progress-indicator-amplitude: 3px;
+      --m3e-linear-wavy-progress-indicator-wavelength: 36px;
+      --m3e-progress-indicator-color: var(--md-sys-color-primary);
+      --m3e-progress-indicator-track-color: color-mix(in srgb, var(--md-sys-color-on-primary-container) 16%, transparent);
+    }
+
+    .detail-progress-other {
+      --m3e-linear-progress-indicator-thickness: 8px;
+      --m3e-linear-progress-indicator-shape: 999px;
+      --m3e-progress-indicator-color: var(--md-sys-color-secondary);
+      --m3e-progress-indicator-track-color: var(--md-sys-color-surface-container-high);
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* ── Info Bento Grid ───────────────────────────────────────── */
+    .info-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+      gap: clamp(16px, 2.2vw, 24px);
+      margin-block-start: clamp(36px, 5vw, 56px);
+      align-items: stretch;
+    }
+
+    .perf-card {
+      --m3e-card-shape: 32px;
+      --m3e-card-padding: clamp(22px, 3.2vw, 32px);
+      --m3e-filled-card-container-color: var(--md-sys-color-surface-container);
+    }
+
+    .fabric-card {
+      --m3e-card-shape: 32px;
+      --m3e-card-padding: clamp(22px, 3.2vw, 32px);
+      --m3e-filled-card-container-color: var(--md-sys-color-secondary-container);
+      --m3e-filled-card-text-color: var(--md-sys-color-on-secondary-container);
+    }
+
+    .card-header-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .card-icon-shape {
+      --m3e-shape-size: 56px;
+      --m3e-shape-container-color: var(--md-sys-color-primary-container);
+      --m3e-shape-transition: clip-path var(--md-sys-motion-spring-default-spatial, 500ms cubic-bezier(0.38, 1.21, 0.22, 1));
+      flex: none;
+    }
+
+    .card-icon-shape-inner {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--md-sys-color-on-primary-container);
+    }
+
+    .card-icon-shape m3e-icon {
+      --m3e-icon-size: 28px;
+    }
+
+    .fabric-icon-shape {
+      --m3e-shape-container-color: var(--md-sys-color-tertiary-container);
+    }
+
+    .fabric-icon-shape .card-icon-shape-inner {
+      color: var(--md-sys-color-on-tertiary-container);
+    }
+
+    .card-heading {
+      font-variation-settings: "ROND" 100, "opsz" 40;
+    }
+
+    .card-lead {
+      margin: 16px 0 0;
+      color: var(--md-sys-color-on-surface-variant);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .fabric-card .card-lead {
+      color: var(--md-sys-color-on-secondary-container);
+      opacity: 0.9;
+    }
+
+    /* Material 3 Expressive Segmented List inside Performance card */
+    .feature-segmented-list {
+      margin-block-start: 22px;
+      --m3e-list-item-container-color: var(--md-sys-color-surface-container-lowest);
+      --m3e-list-item-leading-color: var(--md-sys-color-primary);
+      --m3e-list-item-label-text-color: var(--md-sys-color-on-surface);
+      --m3e-list-item-padding-block: 14px;
+      --m3e-list-item-padding-inline: 18px;
+    }
+
+    .feature-segmented-list m3e-list-item {
+      --m3e-list-item-font-size: 0.95rem;
+      --m3e-list-item-line-height: 1.45;
+      --m3e-list-item-font-weight: 500;
+    }
+
+    .fabric-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-block-start: 22px;
+    }
+
+    .fabric-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background-color: color-mix(in srgb, var(--md-sys-color-on-secondary-container) 10%, transparent);
+      color: var(--md-sys-color-on-secondary-container);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .fabric-pill m3e-icon {
+      --m3e-icon-size: 18px;
+    }
+
+    .fabric-actions {
+      width: 100%;
+      padding-block-start: 8px;
+    }
+
+    /* ── Expressive Download Landmark Banner ───────────────────── */
+    .download-banner {
+      position: relative;
+      overflow: hidden;
+      margin-block-start: clamp(44px, 6vw, 72px);
+      padding: clamp(44px, 7vw, 80px) clamp(24px, 5vw, 56px);
+      border-radius: 40px;
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      isolation: isolate;
+    }
+
+    .banner-decor {
+      position: absolute;
+      pointer-events: none;
+      z-index: -1;
+      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-primary) 13%, transparent);
+      --m3e-shape-transition: clip-path var(--md-sys-motion-spring-slow-spatial, 650ms ease);
+    }
+
+    .banner-decor-left {
+      --m3e-shape-size: clamp(160px, 24vw, 270px);
+      inset-block-start: -46px;
+      inset-inline-start: -48px;
+    }
+
+    .banner-decor-right {
+      --m3e-shape-size: clamp(150px, 22vw, 250px);
+      inset-block-end: -54px;
+      inset-inline-end: -40px;
+      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-tertiary) 16%, transparent);
+    }
+
+    .download-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: color-mix(in srgb, var(--md-sys-color-on-primary-container) 10%, transparent);
+      color: var(--md-sys-color-on-primary-container);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-block-end: 18px;
+    }
+
+    .download-eyebrow m3e-icon {
+      --m3e-icon-size: 18px;
+    }
+
+    .download-title {
+      margin: 0;
+      color: var(--md-sys-color-on-primary-container);
+      font-size: clamp(2.9rem, 8.5vw, 5.75rem);
+      font-weight: 780;
+      line-height: 0.96;
+      letter-spacing: -0.06em;
+      font-variation-settings: "ROND" 100, "opsz" 120;
+      text-wrap: balance;
+    }
+
+    .download-subtitle {
+      max-width: 44ch;
+      margin: 18px 0 32px;
+      color: var(--md-sys-color-on-primary-container);
+      opacity: 0.88;
+      font-size: clamp(0.98rem, 1.5vw, 1.125rem);
+      line-height: 1.6;
+      text-wrap: balance;
+    }
+
+    .download-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* ── Footer ────────────────────────────────────────────────── */
+    .site-footer-divider {
+      margin-block-start: clamp(44px, 6vw, 64px);
+    }
+
+    .site-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding-block: 20px 8px;
+      color: var(--md-sys-color-on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    .footer-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ── Theme Menu Styling ────────────────────────────────────── */
+    .theme-menu-header {
+      padding: 8px 16px 4px;
+      color: var(--md-sys-color-on-surface-variant);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Dark-mode Material 3 Tonal Elevation refinement (elevated surfaces brighten in dark theme) */
+    body.is-dark .perf-card {
+      --m3e-filled-card-container-color: var(--md-sys-color-surface-container-low);
+    }
+
+    body.is-dark .feature-segmented-list {
+      --m3e-list-item-container-color: var(--md-sys-color-surface-container-high);
+    }
+
+    body.is-dark .multiplier-banner,
+    body.is-dark .detail-row:not(.is-primary) {
+      background-color: var(--md-sys-color-surface-container-high);
+    }
+
+    body.is-dark .chart-col.is-selected {
+      background-color: var(--md-sys-color-surface-container-high);
+    }
+
+    body.is-dark .download-banner {
+      background-color: color-mix(in srgb, var(--md-sys-color-primary) 16%, var(--md-sys-color-surface-container));
+      color: var(--md-sys-color-on-surface);
+    }
+
+    body.is-dark .download-eyebrow {
+      background-color: color-mix(in srgb, var(--md-sys-color-primary) 22%, transparent);
+      color: var(--md-sys-color-primary);
+    }
+
+    body.is-dark .download-title {
+      color: var(--md-sys-color-on-surface);
+    }
+
+    body.is-dark .download-subtitle {
+      color: var(--md-sys-color-on-surface-variant);
+      opacity: 1;
+    }
+
+    body.is-dark .banner-decor-left {
+      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-primary) 12%, transparent);
+    }
+
+    body.is-dark .banner-decor-right {
+      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-tertiary) 14%, transparent);
+    }
+
+    /* ── Responsive Breakpoints ────────────────────────────────── */
+    @media (max-width: 920px) {
+      .showcase {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .desktop-nav,
+      .topbar-divider {
+        display: none;
+      }
+
+      .mobile-nav-trigger {
+        display: inline-flex;
+      }
+
+      .benchmark-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .benchmark-controls {
+        justify-content: flex-start;
+      }
+
+      .bar-track {
+        height: 112px;
+      }
+
+      .download-banner {
+        border-radius: 32px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .chart-grid {
+        gap: 4px;
+      }
+
+      .chart-col {
+        padding: 8px 4px;
+        border-radius: 16px;
+      }
+
+      .chart-col-label {
+        min-height: 3.4em;
+        font-size: 0.67rem;
+      }
+
+      .chart-col-value {
+        font-size: 1.25rem;
+      }
+
+      .bar-track {
+        height: 92px;
+        border-radius: 16px;
+        padding: 4px;
+      }
+
+      .bar-fill {
+        border-radius: 12px;
+      }
+
+      .multiplier-banner {
+        padding: 12px 14px;
+        gap: 12px;
+      }
+
+      .multiplier-shape {
+        --m3e-shape-size: 56px;
+      }
+
+      .multiplier-shape-value {
+        font-size: 1.05rem;
+      }
+
+      .site-footer {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      body,
+      .topbar-shell,
+      .chart-col,
+      .bar-fill {
+        transition: none;
+      }
+    }
+  </style>
 </head>
 <body>
-    <header class="topbar">
-        <nav class="nav-inner" aria-label="Main navigation">
-            <a class="brand" href="/modpack/" aria-label="NoSlop Fast home">NoSlop Fast</a>
-            <div class="nav-links">
-                <a class="nav-link" href="https://modrinth.com/modpack/noslop-fast" target="_blank" rel="noopener noreferrer">About</a>
-                <a class="nav-link" href="https://www.curseforge.com/members/stone_block9965/projects" target="_blank" rel="noopener noreferrer">CurseForge</a>
-                <a class="nav-link" href="https://modrinth.com/user/stoneblock9965" target="_blank" rel="noopener noreferrer">Modrinth</a>
-            </div>
-        </nav>
+  <m3e-theme id="app-theme" color="#0F9D58" variant="expressive" motion="expressive" scheme="auto" strong-focus>
+    <!-- Sticky Material 3 Top App Bar -->
+    <header class="topbar-shell" id="topbar-shell">
+      <m3e-app-bar class="site-app-bar">
+        <a
+          slot="leading"
+          class="brand-mark-link"
+          href="/modpack/"
+          aria-label="NoSlop Fast home"
+          id="brand-home-icon"
+        >
+          <m3e-shape class="brand-shape" id="brand-shape" name="pixel-circle">
+            <span class="brand-shape-inner">
+              <m3e-icon name="bolt" variant="rounded" filled></m3e-icon>
+            </span>
+          </m3e-shape>
+        </a>
+
+        <a slot="title" class="brand-title" href="/modpack/" aria-label="NoSlop Fast">NoSlop Fast</a>
+
+        <div slot="trailing" class="topbar-trailing">
+          <nav class="desktop-nav" aria-label="Main navigation">
+            <m3e-button
+              variant="text"
+              href="https://modrinth.com/modpack/noslop-fast"
+              target="_blank"
+              rel="noopener noreferrer"
+            >About</m3e-button>
+            <m3e-button
+              variant="text"
+              href="https://www.curseforge.com/members/stone_block9965/projects"
+              target="_blank"
+              rel="noopener noreferrer"
+            >CurseForge</m3e-button>
+            <m3e-button
+              variant="text"
+              href="https://modrinth.com/user/stoneblock9965"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Modrinth</m3e-button>
+          </nav>
+
+          <span class="topbar-divider" aria-hidden="true"></span>
+
+          <!-- Dynamic Color Palette Picker -->
+          <m3e-icon-button id="palette-btn" aria-label="Choose theme color">
+            <m3e-icon name="palette" variant="rounded"></m3e-icon>
+            <m3e-menu-trigger for="theme-menu"></m3e-menu-trigger>
+          </m3e-icon-button>
+          <m3e-tooltip for="palette-btn">Theme color</m3e-tooltip>
+
+          <!-- Light / Dark Scheme Toggle -->
+          <m3e-icon-button id="scheme-btn" variant="tonal" toggle aria-label="Toggle dark mode">
+            <m3e-icon name="dark_mode" variant="rounded"></m3e-icon>
+            <m3e-icon slot="selected" name="light_mode" variant="rounded" filled></m3e-icon>
+          </m3e-icon-button>
+          <m3e-tooltip for="scheme-btn">Light / Dark mode</m3e-tooltip>
+
+          <!-- Mobile Navigation Menu -->
+          <m3e-icon-button class="mobile-nav-trigger" id="mobile-nav-btn" aria-label="Navigation links">
+            <m3e-icon name="menu" variant="rounded"></m3e-icon>
+            <m3e-menu-trigger for="mobile-nav-menu"></m3e-menu-trigger>
+          </m3e-icon-button>
+        </div>
+      </m3e-app-bar>
     </header>
 
-    <main class="container">
-        <section class="showcase" aria-label="NoSlop Fast introduction and performance comparison">
-            <div class="showcase-intro">
-                <h1 class="showcase-title">Zero Slop, Faster</h1>
-                <p class="showcase-description">A lightweight Minecraft experience focused on performance. No unnecessary extras — just a cleaner, faster way to play.</p>
+    <!-- Dynamic Color Menu -->
+    <m3e-menu id="theme-menu" position-x="before">
+      <div class="theme-menu-header">Dynamic Color</div>
+      <m3e-menu-item-group id="color-group">
+        <m3e-menu-item-radio data-color="#0F9D58" checked>
+          <m3e-theme-icon slot="icon" color="#0F9D58" variant="expressive"></m3e-theme-icon>
+          Emerald
+        </m3e-menu-item-radio>
+        <m3e-menu-item-radio data-color="#2563EB">
+          <m3e-theme-icon slot="icon" color="#2563EB" variant="expressive"></m3e-theme-icon>
+          Cobalt
+        </m3e-menu-item-radio>
+        <m3e-menu-item-radio data-color="#7C4DFF">
+          <m3e-theme-icon slot="icon" color="#7C4DFF" variant="expressive"></m3e-theme-icon>
+          Amethyst
+        </m3e-menu-item-radio>
+        <m3e-menu-item-radio data-color="#C75B12">
+          <m3e-theme-icon slot="icon" color="#C75B12" variant="expressive"></m3e-theme-icon>
+          Terracotta
+        </m3e-menu-item-radio>
+      </m3e-menu-item-group>
+    </m3e-menu>
+
+    <!-- Mobile Navigation Menu -->
+    <m3e-menu id="mobile-nav-menu" position-x="before">
+      <m3e-menu-item
+        href="https://modrinth.com/modpack/noslop-fast"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <m3e-icon slot="icon" name="info" variant="rounded"></m3e-icon>
+        About
+      </m3e-menu-item>
+      <m3e-menu-item
+        href="https://www.curseforge.com/members/stone_block9965/projects"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <m3e-icon slot="icon" name="deployed_code" variant="rounded"></m3e-icon>
+        CurseForge
+      </m3e-menu-item>
+      <m3e-menu-item
+        href="https://modrinth.com/user/stoneblock9965"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <m3e-icon slot="icon" name="explore" variant="rounded"></m3e-icon>
+        Modrinth
+      </m3e-menu-item>
+    </m3e-menu>
+
+    <main class="page-main">
+      <!-- Hero Showcase & Performance Comparison -->
+      <section class="showcase" aria-label="NoSlop Fast introduction and performance comparison">
+        <div class="showcase-intro">
+          <m3e-chip-set class="hero-chips" aria-label="Modpack highlights">
+            <m3e-chip>
+              <m3e-icon slot="icon" name="bolt" variant="rounded"></m3e-icon>
+              Minecraft Modpack
+            </m3e-chip>
+            <m3e-chip>
+              <m3e-icon slot="icon" name="extension" variant="rounded"></m3e-icon>
+              Fabric
+            </m3e-chip>
+          </m3e-chip-set>
+
+          <h1 class="hero-title">
+            Zero Slop,<br />
+            <span class="accent">Faster</span>
+          </h1>
+
+          <p class="hero-description">
+            A lightweight Minecraft experience focused on performance. No unnecessary extras — just a cleaner, faster way to play.
+          </p>
+
+          <div class="hero-actions">
+            <m3e-button-group size="medium">
+              <m3e-button
+                variant="filled"
+                size="medium"
+                href="https://modrinth.com/modpack/noslop-fast"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <m3e-icon slot="icon" name="download" variant="rounded"></m3e-icon>
+                Download
+              </m3e-button>
+              <m3e-button variant="tonal" size="medium" href="#performance">
+                <m3e-icon slot="icon" name="bar_chart" variant="rounded"></m3e-icon>
+                Performance
+              </m3e-button>
+            </m3e-button-group>
+          </div>
+        </div>
+
+        <!-- Performance Comparison Card -->
+        <m3e-card variant="filled" class="benchmark-card" aria-label="Performance comparison chart">
+          <div slot="header" class="benchmark-header">
+            <div class="benchmark-title-group">
+              <p class="eyebrow-label">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                Benchmark
+              </p>
+              <m3e-heading class="benchmark-heading" variant="title" size="large" emphasized level="2">
+                Performance Comparison
+              </m3e-heading>
             </div>
-            <section class="comparison" aria-label="Performance comparison chart">
-            <div class="chart-grid">
-                <div class="chart-item">
-                    <p class="chart-label">NoSlop Fast</p>
-                    <strong class="chart-value">534</strong>
-                    <div class="bar-track" aria-hidden="true"><span class="bar" style="height: 100%"></span></div>
-                </div>
-                <div class="chart-item">
-                    <p class="chart-label">Other Popular Modpack</p>
-                    <strong class="chart-value">231</strong>
-                    <div class="bar-track" aria-hidden="true"><span class="bar" style="height: 43.3%"></span></div>
-                </div>
-                <div class="chart-item">
-                    <p class="chart-label">Popular Game Client</p>
-                    <strong class="chart-value">197</strong>
-                    <div class="bar-track" aria-hidden="true"><span class="bar" style="height: 36.9%"></span></div>
-                </div>
-                <div class="chart-item">
-                    <p class="chart-label">Vanilla Minecraft</p>
-                    <strong class="chart-value">68</strong>
-                    <div class="bar-track" aria-hidden="true"><span class="bar" style="height: 12.7%"></span></div>
-                </div>
+
+            <div class="benchmark-controls">
+              <m3e-segmented-button
+                id="chart-mode-toggle"
+                class="chart-mode-toggle"
+                hide-selection-indicator
+                aria-label="Chart view mode"
+              >
+                <m3e-button-segment value="bars" checked>Bars</m3e-button-segment>
+                <m3e-button-segment value="detail">Detail</m3e-button-segment>
+              </m3e-segmented-button>
             </div>
-            </section>
-        </section>
+          </div>
 
-        <section class="info-grid" aria-label="About NoSlop Fast">
-            <article class="info-card">
-                <h2 class="section-title">
-                    <svg class="section-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <path d="M3.5 20.5V3.5M3.5 20.5H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                        <path d="M7 17V11.5H10.5V17M13 17V6.5H16.5V17M19 17V9H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                    Performance
-                </h2>
-                <p>NoSlop Fast is built around one goal: making Minecraft feel smoother, especially on lower-end hardware, while keeping the experience familiar.</p>
-                <ul class="feature-list">
-                    <li>Focused on performance instead of extra content.</li>
-                    <li>A lightweight setup for a more responsive game.</li>
-                    <li>Designed to keep the core Minecraft experience front and center.</li>
-                </ul>
-            </article>
+          <div slot="content">
+            <!-- Expressive Shape Callout (Interactive with selected bar) -->
+            <div class="multiplier-banner" aria-live="polite">
+              <m3e-shape class="multiplier-shape" id="multiplier-shape" name="12-sided-cookie">
+                <span class="multiplier-shape-value" id="multiplier-value">7.8×</span>
+              </m3e-shape>
+              <div class="multiplier-copy">
+                <p class="multiplier-headline" id="multiplier-headline">NoSlop Fast leads at 534</p>
+                <p class="multiplier-subtext" id="multiplier-subtext">
+                  7.8× higher than Vanilla Minecraft (68) and 2.3× higher than Other Popular Modpack (231).
+                </p>
+              </div>
+            </div>
 
-            <article class="info-card">
-                <h2 class="section-title">Created with Fabric</h2>
-                <p>Built on Fabric, a lightweight mod loader for Minecraft. The project keeps its focus on a simple setup and performance-minded gameplay.</p>
-                <a class="fabric-mark" href="https://fabricmc.net/" target="_blank" rel="noopener noreferrer"><span class="fabric-dot" aria-hidden="true"></span> Built with Fabric <span aria-hidden="true">↗</span></a>
-            </article>
-        </section>
+            <!-- View 1: Vertical Expressive Bars -->
+            <div class="chart-grid" id="chart-view-bars" role="group" aria-label="Vertical performance comparison">
+              <button
+                type="button"
+                class="chart-col is-primary is-selected"
+                data-key="noslop"
+                aria-pressed="true"
+              >
+                <span class="chart-col-label">NoSlop Fast</span>
+                <strong class="chart-col-value">534</strong>
+                <div class="bar-track" aria-hidden="true">
+                  <span class="bar-fill" style="--bar-h: 100%"></span>
+                </div>
+              </button>
 
-        <section class="download-section" aria-label="Download NoSlop Fast">
-            <h2 class="download-title">Download Now!</h2>
-            <a class="download-button" href="https://modrinth.com/modpack/noslop-fast" target="_blank" rel="noopener noreferrer">
-                NoSlop Fast on Modrinth <span class="download-arrow" aria-hidden="true">↗</span>
-            </a>
-        </section>
+              <button
+                type="button"
+                class="chart-col"
+                data-key="modpack"
+                aria-pressed="false"
+              >
+                <span class="chart-col-label">Other Popular Modpack</span>
+                <strong class="chart-col-value">231</strong>
+                <div class="bar-track" aria-hidden="true">
+                  <span class="bar-fill" style="--bar-h: 43.3%"></span>
+                </div>
+              </button>
 
-        <footer>
-            <span>© stone block 2026</span>
-            <span aria-hidden="true">·</span>
-            <a class="home-link" href="https://stone-block9965.pages.dev/">stone block Homepage</a>
-        </footer>
+              <button
+                type="button"
+                class="chart-col"
+                data-key="client"
+                aria-pressed="false"
+              >
+                <span class="chart-col-label">Popular Game Client</span>
+                <strong class="chart-col-value">197</strong>
+                <div class="bar-track" aria-hidden="true">
+                  <span class="bar-fill" style="--bar-h: 36.9%"></span>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                class="chart-col"
+                data-key="vanilla"
+                aria-pressed="false"
+              >
+                <span class="chart-col-label">Vanilla Minecraft</span>
+                <strong class="chart-col-value">68</strong>
+                <div class="bar-track" aria-hidden="true">
+                  <span class="bar-fill" style="--bar-h: 12.7%"></span>
+                </div>
+              </button>
+            </div>
+
+            <!-- View 2: Horizontal Wavy M3E Progress Comparison (0–600 scale so 534 animates as true M3E wavy progress) -->
+            <div class="chart-detail-list" id="chart-view-detail" hidden>
+              <div class="detail-row is-primary">
+                <div class="detail-row-head">
+                  <span class="detail-name">NoSlop Fast</span>
+                  <span class="detail-metrics">
+                    <strong class="detail-score">534</strong>
+                    <span class="detail-pct">100%</span>
+                  </span>
+                </div>
+                <m3e-linear-progress-indicator
+                  class="detail-progress-primary"
+                  variant="wavy"
+                  max="600"
+                  value="534"
+                  aria-label="NoSlop Fast: 534 (100%)"
+                ></m3e-linear-progress-indicator>
+              </div>
+
+              <div class="detail-row">
+                <div class="detail-row-head">
+                  <span class="detail-name">Other Popular Modpack</span>
+                  <span class="detail-metrics">
+                    <strong class="detail-score">231</strong>
+                    <span class="detail-pct">43.3%</span>
+                  </span>
+                </div>
+                <m3e-linear-progress-indicator
+                  class="detail-progress-other"
+                  max="600"
+                  value="231"
+                  aria-label="Other Popular Modpack: 231 (43.3%)"
+                ></m3e-linear-progress-indicator>
+              </div>
+
+              <div class="detail-row">
+                <div class="detail-row-head">
+                  <span class="detail-name">Popular Game Client</span>
+                  <span class="detail-metrics">
+                    <strong class="detail-score">197</strong>
+                    <span class="detail-pct">36.9%</span>
+                  </span>
+                </div>
+                <m3e-linear-progress-indicator
+                  class="detail-progress-other"
+                  max="600"
+                  value="197"
+                  aria-label="Popular Game Client: 197 (36.9%)"
+                ></m3e-linear-progress-indicator>
+              </div>
+
+              <div class="detail-row">
+                <div class="detail-row-head">
+                  <span class="detail-name">Vanilla Minecraft</span>
+                  <span class="detail-metrics">
+                    <strong class="detail-score">68</strong>
+                    <span class="detail-pct">12.7%</span>
+                  </span>
+                </div>
+                <m3e-linear-progress-indicator
+                  class="detail-progress-other"
+                  max="600"
+                  value="68"
+                  aria-label="Vanilla Minecraft: 68 (12.7%)"
+                ></m3e-linear-progress-indicator>
+              </div>
+            </div>
+          </div>
+        </m3e-card>
+      </section>
+
+      <!-- Info Bento Section -->
+      <section class="info-grid" id="performance" aria-label="About NoSlop Fast">
+        <!-- Performance Card with M3E Segmented List -->
+        <m3e-card variant="filled" class="perf-card">
+          <div slot="header" class="card-header-row">
+            <m3e-shape class="card-icon-shape" id="perf-shape" name="4-sided-cookie">
+              <span class="card-icon-shape-inner">
+                <m3e-icon name="speed" variant="rounded"></m3e-icon>
+              </span>
+            </m3e-shape>
+            <m3e-heading class="card-heading" variant="headline" size="medium" emphasized level="2">
+              Performance
+            </m3e-heading>
+          </div>
+
+          <div slot="content">
+            <p class="card-lead">
+              NoSlop Fast is built around one goal: making Minecraft feel smoother, especially on lower-end hardware, while keeping the experience familiar.
+            </p>
+
+            <m3e-list variant="segmented" class="feature-segmented-list">
+              <m3e-list-item>
+                <m3e-icon slot="leading" name="bolt" variant="rounded"></m3e-icon>
+                Focused on performance instead of extra content.
+              </m3e-list-item>
+              <m3e-list-item>
+                <m3e-icon slot="leading" name="air" variant="rounded"></m3e-icon>
+                A lightweight setup for a more responsive game.
+              </m3e-list-item>
+              <m3e-list-item>
+                <m3e-icon slot="leading" name="deployed_code" variant="rounded"></m3e-icon>
+                Designed to keep the core Minecraft experience front and center.
+              </m3e-list-item>
+            </m3e-list>
+          </div>
+        </m3e-card>
+
+        <!-- Created with Fabric Card -->
+        <m3e-card variant="filled" class="fabric-card">
+          <div slot="header" class="card-header-row">
+            <m3e-shape class="card-icon-shape fabric-icon-shape" id="fabric-shape" name="8-leaf-clover">
+              <span class="card-icon-shape-inner">
+                <m3e-icon name="extension" variant="rounded"></m3e-icon>
+              </span>
+            </m3e-shape>
+            <m3e-heading class="card-heading" variant="headline" size="medium" emphasized level="2">
+              Created with Fabric
+            </m3e-heading>
+          </div>
+
+          <div slot="content">
+            <p class="card-lead">
+              Built on Fabric, a lightweight mod loader for Minecraft. The project keeps its focus on a simple setup and performance-minded gameplay.
+            </p>
+
+            <div class="fabric-highlights" aria-label="Fabric highlights">
+              <span class="fabric-pill">
+                <m3e-icon name="eco" variant="rounded"></m3e-icon>
+                Lightweight loader
+              </span>
+              <span class="fabric-pill">
+                <m3e-icon name="tune" variant="rounded"></m3e-icon>
+                Simple setup
+              </span>
+            </div>
+          </div>
+
+          <div slot="actions" class="fabric-actions">
+            <m3e-button
+              variant="filled"
+              size="medium"
+              href="https://fabricmc.net/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Built with Fabric
+              <m3e-icon slot="trailing-icon" name="open_in_new" variant="rounded"></m3e-icon>
+            </m3e-button>
+          </div>
+        </m3e-card>
+      </section>
+
+      <!-- Expressive Download Landmark Banner -->
+      <section class="download-banner" aria-label="Download NoSlop Fast">
+        <m3e-shape class="banner-decor banner-decor-left" id="banner-decor-left" name="soft-burst" aria-hidden="true"></m3e-shape>
+        <m3e-shape class="banner-decor banner-decor-right" id="banner-decor-right" name="pixel-circle" aria-hidden="true"></m3e-shape>
+
+        <span class="download-eyebrow">
+          <m3e-icon name="rocket_launch" variant="rounded"></m3e-icon>
+          Available on Modrinth
+        </span>
+
+        <h2 class="download-title">Download Now!</h2>
+
+        <p class="download-subtitle">
+          A cleaner, faster way to play Minecraft — zero slop, ready on Fabric.
+        </p>
+
+        <div class="download-cta-row">
+          <m3e-split-button id="download-split-btn" variant="filled" size="large">
+            <m3e-button
+              slot="leading-button"
+              href="https://modrinth.com/modpack/noslop-fast"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <m3e-icon slot="icon" name="download" variant="rounded"></m3e-icon>
+              NoSlop Fast on Modrinth
+            </m3e-button>
+            <m3e-icon-button slot="trailing-button" aria-label="More project links">
+              <m3e-icon name="keyboard_arrow_down" variant="rounded"></m3e-icon>
+              <m3e-menu-trigger for="download-menu"></m3e-menu-trigger>
+            </m3e-icon-button>
+          </m3e-split-button>
+
+          <m3e-menu id="download-menu" position-x="before" position-y="above">
+            <m3e-menu-item
+              href="https://modrinth.com/modpack/noslop-fast"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <m3e-icon slot="icon" name="download" variant="rounded"></m3e-icon>
+              Modrinth Modpack
+            </m3e-menu-item>
+            <m3e-menu-item
+              href="https://modrinth.com/user/stoneblock9965"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <m3e-icon slot="icon" name="explore" variant="rounded"></m3e-icon>
+              All Projects on Modrinth
+            </m3e-menu-item>
+            <m3e-menu-item
+              href="https://www.curseforge.com/members/stone_block9965/projects"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <m3e-icon slot="icon" name="deployed_code" variant="rounded"></m3e-icon>
+              CurseForge Projects
+            </m3e-menu-item>
+            <m3e-divider></m3e-divider>
+            <m3e-menu-item
+              href="https://fabricmc.net/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <m3e-icon slot="icon" name="extension" variant="rounded"></m3e-icon>
+              Fabric Mod Loader
+            </m3e-menu-item>
+          </m3e-menu>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <m3e-divider class="site-footer-divider"></m3e-divider>
+      <footer class="site-footer">
+        <div class="footer-meta">
+          <span>© stone block 2026</span>
+        </div>
+        <m3e-button variant="text" size="small" href="https://stone-block9965.pages.dev/">
+          stone block Homepage
+          <m3e-icon slot="trailing-icon" name="arrow_outward" variant="rounded"></m3e-icon>
+        </m3e-button>
+      </footer>
     </main>
+  </m3e-theme>
+
+  <script type="module">
+    // Graceful reveal once M3E web components hydrate (with safety timeout)
+    const reveal = () => document.body.classList.add("m3e-ready");
+    Promise.race([
+      Promise.all([
+        customElements.whenDefined("m3e-theme"),
+        customElements.whenDefined("m3e-app-bar"),
+        customElements.whenDefined("m3e-button"),
+        customElements.whenDefined("m3e-card"),
+        customElements.whenDefined("m3e-shape"),
+      ]),
+      new Promise((resolve) => setTimeout(resolve, 1200)),
+    ]).then(() => requestAnimationFrame(reveal));
+
+    const themeEl = document.getElementById("app-theme");
+    const schemeBtn = document.getElementById("scheme-btn");
+    const colorRadios = Array.from(document.querySelectorAll("#color-group m3e-menu-item-radio"));
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+    const storageGet = (key) => {
+      try {
+        return localStorage.getItem(key);
+      } catch {
+        return null;
+      }
+    };
+    const storageSet = (key, val) => {
+      try {
+        localStorage.setItem(key, val);
+      } catch {
+        // Ignore storage restrictions
+      }
+    };
+
+    const syncThemeColorMeta = () => {
+      requestAnimationFrame(() => {
+        const bg = getComputedStyle(document.documentElement).getPropertyValue("--md-sys-color-surface").trim();
+        if (bg && themeColorMeta) themeColorMeta.setAttribute("content", bg);
+      });
+    };
+
+    const syncSchemeButton = () => {
+      const isDark =
+        typeof themeEl.isDark === "boolean"
+          ? themeEl.isDark
+          : themeEl.scheme === "dark" ||
+            (themeEl.scheme === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.body.classList.toggle("is-dark", isDark);
+      schemeBtn.selected = isDark;
+      schemeBtn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+    };
+
+    // Restore saved theme preferences
+    const savedColor = storageGet("noslop-m3e-color");
+    const savedScheme = storageGet("noslop-m3e-scheme");
+    if (savedColor) {
+      themeEl.color = savedColor;
+      colorRadios.forEach((radio) => {
+        radio.checked = radio.dataset.color === savedColor;
+      });
+    }
+    if (savedScheme === "light" || savedScheme === "dark") {
+      themeEl.scheme = savedScheme;
+    }
+
+    customElements.whenDefined("m3e-theme").then(() => {
+      syncSchemeButton();
+      syncThemeColorMeta();
+    });
+
+    themeEl.addEventListener("change", () => {
+      syncSchemeButton();
+      syncThemeColorMeta();
+    });
+
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+      if (themeEl.scheme === "auto") {
+        syncSchemeButton();
+        syncThemeColorMeta();
+      }
+    });
+
+    schemeBtn.addEventListener("change", () => {
+      const nextScheme = schemeBtn.selected ? "dark" : "light";
+      themeEl.scheme = nextScheme;
+      storageSet("noslop-m3e-scheme", nextScheme);
+      syncSchemeButton();
+      syncThemeColorMeta();
+    });
+
+    // Adapt large split button to medium on narrow viewports so it never overflows
+    const downloadSplitBtn = document.getElementById("download-split-btn");
+    const compactMedia = window.matchMedia("(max-width: 600px)");
+    const syncSplitButtonSize = () => {
+      if (!downloadSplitBtn) return;
+      downloadSplitBtn.size = compactMedia.matches ? "medium" : "large";
+    };
+    compactMedia.addEventListener("change", syncSplitButtonSize);
+    customElements.whenDefined("m3e-split-button").then(syncSplitButtonSize);
+
+    colorRadios.forEach((radio) => {
+      radio.addEventListener("click", () => {
+        const nextColor = radio.dataset.color;
+        if (!nextColor) return;
+        themeEl.color = nextColor;
+        storageSet("noslop-m3e-color", nextColor);
+        syncThemeColorMeta();
+      });
+    });
+
+    // Topbar tonal elevation on scroll
+    const topbarShell = document.getElementById("topbar-shell");
+    const updateScrollState = () => {
+      topbarShell.classList.toggle("scrolled", window.scrollY > 8);
+    };
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    updateScrollState();
+
+    // Benchmark view switcher (Bars <-> Detail with M3E wavy progress)
+    const chartModeToggle = document.getElementById("chart-mode-toggle");
+    const chartSegments = Array.from(chartModeToggle.querySelectorAll("m3e-button-segment"));
+    const chartViewBars = document.getElementById("chart-view-bars");
+    const chartViewDetail = document.getElementById("chart-view-detail");
+
+    const syncChartMode = () => {
+      const active = chartSegments.find((seg) => seg.checked);
+      const mode = active?.value || active?.getAttribute("value") || "bars";
+      chartViewBars.hidden = mode !== "bars";
+      chartViewDetail.hidden = mode !== "detail";
+    };
+
+    chartModeToggle.addEventListener("change", syncChartMode);
+    chartModeToggle.addEventListener("input", syncChartMode);
+
+    // Interactive benchmark callout & M3E shape morphing
+    const benchmarkData = {
+      noslop: {
+        badge: "7.8×",
+        shape: "12-sided-cookie",
+        headline: "NoSlop Fast leads at 534",
+        subtext: "7.8× higher than Vanilla Minecraft (68) and 2.3× higher than Other Popular Modpack (231).",
+      },
+      modpack: {
+        badge: "2.3×",
+        shape: "8-leaf-clover",
+        headline: "2.3× faster than Other Popular Modpack",
+        subtext: "NoSlop Fast scores 534 vs 231 — more than double the result with zero bloat.",
+      },
+      client: {
+        badge: "2.7×",
+        shape: "soft-burst",
+        headline: "2.7× faster than Popular Game Client",
+        subtext: "NoSlop Fast scores 534 vs 197 — staying lightweight and close to vanilla.",
+      },
+      vanilla: {
+        badge: "7.8×",
+        shape: "very-sunny",
+        headline: "7.8× faster than Vanilla Minecraft",
+        subtext: "NoSlop Fast scores 534 vs 68 — built for smoother gameplay on lower-end hardware.",
+      },
+    };
+
+    const chartCols = Array.from(document.querySelectorAll(".chart-col"));
+    const multiplierShape = document.getElementById("multiplier-shape");
+    const multiplierValue = document.getElementById("multiplier-value");
+    const multiplierHeadline = document.getElementById("multiplier-headline");
+    const multiplierSubtext = document.getElementById("multiplier-subtext");
+
+    const selectBenchmark = (key) => {
+      const info = benchmarkData[key];
+      if (!info) return;
+      chartCols.forEach((col) => {
+        const isMatch = col.dataset.key === key;
+        col.classList.toggle("is-selected", isMatch);
+        col.setAttribute("aria-pressed", String(isMatch));
+      });
+      multiplierShape.setAttribute("name", info.shape);
+      multiplierValue.textContent = info.badge;
+      multiplierHeadline.textContent = info.headline;
+      multiplierSubtext.textContent = info.subtext;
+    };
+
+    chartCols.forEach((col) => {
+      col.addEventListener("click", () => selectBenchmark(col.dataset.key));
+    });
+
+    // Subtle M3E shape morphing on pointer hover (respects reduced motion)
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const bindShapeMorph = (triggerSelector, shapeId, restShape, activeShape) => {
+      const trigger = document.querySelector(triggerSelector);
+      const shape = document.getElementById(shapeId);
+      if (!trigger || !shape) return;
+      trigger.addEventListener("mouseenter", () => {
+        if (!reducedMotion.matches) shape.setAttribute("name", activeShape);
+      });
+      trigger.addEventListener("mouseleave", () => {
+        shape.setAttribute("name", restShape);
+      });
+    };
+
+    bindShapeMorph("#brand-home-icon", "brand-shape", "pixel-circle", "soft-burst");
+    bindShapeMorph(".perf-card", "perf-shape", "4-sided-cookie", "7-sided-cookie");
+    bindShapeMorph(".fabric-card", "fabric-shape", "8-leaf-clover", "4-leaf-clover");
+    bindShapeMorph(".download-banner", "banner-decor-left", "soft-burst", "12-sided-cookie");
+    bindShapeMorph(".download-banner", "banner-decor-right", "pixel-circle", "very-sunny");
+
+    // Cycle multiplier shape playfully when clicked
+    const cycleShapes = ["12-sided-cookie", "very-sunny", "soft-burst", "8-leaf-clover", "pixel-circle"];
+    let cycleIdx = 0;
+    multiplierShape.addEventListener("click", () => {
+      if (reducedMotion.matches) return;
+      cycleIdx = (cycleIdx + 1) % cycleShapes.length;
+      multiplierShape.setAttribute("name", cycleShapes[cycleIdx]);
+    });
+  </script>
 </body>
 </html>
