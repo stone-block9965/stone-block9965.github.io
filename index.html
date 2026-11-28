@@ -66,8 +66,6 @@
       --md-sys-motion-spring-fast-spatial-duration: 350ms;
       --md-sys-motion-spring-default-spatial: cubic-bezier(0.38, 1.21, 0.22, 1);
       --md-sys-motion-spring-default-spatial-duration: 500ms;
-      --md-sys-motion-spring-default-effects: cubic-bezier(0.34, 0.8, 0.34, 1);
-      --md-sys-motion-spring-default-effects-duration: 200ms;
       --md-ref-typeface-brand: "Google Sans Flex", "Noto Sans JP", system-ui, sans-serif;
       --md-ref-typeface-plain: "Google Sans Flex", "Noto Sans JP", system-ui, sans-serif;
     }
@@ -84,24 +82,34 @@
     body {
       margin: 0;
       min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
       font-family: "Google Sans Flex", "Noto Sans JP", system-ui, -apple-system, sans-serif;
       font-variation-settings: "ROND" 50;
       background-color: var(--md-sys-color-surface);
       color: var(--md-sys-color-on-surface);
-      line-height: 1.6;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
       overflow-x: clip;
       transition: background-color 280ms ease, color 280ms ease;
     }
 
-    /* Hide un-upgraded custom elements briefly for clean FOUC-free reveal */
+    m3e-theme {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      width: 100%;
+    }
+
     body:not(.m3e-ready) main,
-    body:not(.m3e-ready) .topbar-shell {
+    body:not(.m3e-ready) .topbar-shell,
+    body:not(.m3e-ready) footer {
       opacity: 0;
     }
     body.m3e-ready main,
-    body.m3e-ready .topbar-shell {
+    body.m3e-ready .topbar-shell,
+    body.m3e-ready footer {
       opacity: 1;
       transition: opacity 220ms ease;
     }
@@ -111,7 +119,7 @@
     }
 
     /* ============================================================
-       TOP APP BAR
+       TOP APP BAR (Full 16:9 Widescreen Span)
        ============================================================ */
     .topbar-shell {
       position: sticky;
@@ -120,25 +128,26 @@
       background-color: color-mix(in srgb, var(--md-sys-color-surface) 88%, transparent);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 40%, transparent);
     }
 
     .topbar-inner {
-      max-width: 1280px;
+      width: 100%;
+      max-width: 1640px;
       margin: 0 auto;
     }
 
     m3e-app-bar {
       --m3e-app-bar-container-color: transparent;
-      --m3e-app-bar-padding-left: 20px;
-      --m3e-app-bar-padding-right: 20px;
-      --m3e-app-bar-small-container-height: 68px;
+      --m3e-app-bar-padding-left: clamp(14px, 2vw, 28px);
+      --m3e-app-bar-padding-right: clamp(14px, 2vw, 28px);
+      --m3e-app-bar-small-container-height: 60px;
     }
 
     .brand-link {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       text-decoration: none;
       color: var(--md-sys-color-on-surface);
       padding: 4px 10px 4px 4px;
@@ -151,8 +160,8 @@
     }
 
     .brand-mark {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       display: grid;
       place-items: center;
       position: relative;
@@ -160,7 +169,7 @@
     }
 
     .brand-mark m3e-shape {
-      --m3e-shape-size: 36px;
+      --m3e-shape-size: 34px;
       --m3e-shape-container-color: var(--md-sys-color-primary-container);
       position: absolute;
       inset: 0;
@@ -175,11 +184,11 @@
       position: relative;
       z-index: 1;
       color: var(--md-sys-color-on-primary-container);
-      font-size: 19px;
+      font-size: 18px;
     }
 
     .brand-text {
-      font-size: 1.06rem;
+      font-size: 1.04rem;
       font-weight: 800;
       letter-spacing: -0.025em;
       font-variation-settings: "opsz" 24, "wght" 800, "ROND" 100;
@@ -200,25 +209,24 @@
 
     .nav-divider {
       width: 1px;
-      height: 22px;
+      height: 20px;
       background: var(--md-sys-color-outline-variant);
       margin: 0 4px;
       opacity: 0.6;
     }
 
-    /* Quick Launcher Search Pill in App Bar */
     .cmd-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      height: 40px;
-      padding: 0 12px 0 14px;
+      height: 38px;
+      padding: 0 10px 0 13px;
       border-radius: 999px;
       border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 80%, transparent);
       background-color: var(--md-sys-color-surface-container-low);
       color: var(--md-sys-color-on-surface-variant);
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 500;
       cursor: pointer;
       transition: background-color 180ms ease, border-color 180ms ease, transform 220ms var(--md-sys-motion-spring-fast-spatial);
@@ -235,23 +243,22 @@
     }
 
     .cmd-pill m3e-icon {
-      font-size: 18px;
+      font-size: 17px;
       color: var(--md-sys-color-primary);
     }
 
     .kbd-badge {
       display: inline-flex;
       align-items: center;
-      gap: 2px;
       padding: 2px 7px;
-      border-radius: 8px;
+      border-radius: 7px;
       background-color: var(--md-sys-color-surface-container-highest);
       color: var(--md-sys-color-on-surface-variant);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.02em;
       font-family: "Google Sans Flex", ui-monospace, monospace;
-      margin-left: 6px;
+      margin-left: 4px;
     }
 
     .nav-mobile-btn {
@@ -259,40 +266,43 @@
     }
 
     /* ============================================================
-       MAIN 16:9 WIDE BENTO SHELL
+       MAIN 16:9 WIDESCREEN BENTO CANVAS
        ============================================================ */
     main {
-      max-width: 1280px;
+      width: 100%;
+      max-width: 1640px;
       margin: 0 auto;
-      padding: 22px 24px 64px;
+      padding: clamp(14px, 1.5vw, 22px) clamp(14px, 2vw, 28px) 22px;
       display: flex;
       flex-direction: column;
-      gap: 22px;
-    }
-
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 18px;
-      align-items: stretch;
+      justify-content: center;
+      gap: 14px;
+      flex: 1 0 auto;
     }
 
     /* ============================================================
-       ROW 1: HERO (7 cols) + RIGHT BENTO STACK (5 cols)
+       ROW 1: WIDESCREEN 3-COLUMN TOP BENTO (5fr | 4.5fr | 2.5fr)
        ============================================================ */
+    .top-bento {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 4.5fr) minmax(0, 2.5fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    /* Left: Expressive Hero Tile */
     .hero-tile {
-      grid-column: span 7;
       position: relative;
       overflow: hidden;
-      border-radius: 34px;
+      border-radius: 30px;
       background-color: var(--md-sys-color-surface-container-low);
       border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 38%, transparent);
-      padding: clamp(32px, 4.2vw, 52px);
+      padding: clamp(24px, 2.4vw, 36px) clamp(24px, 2.6vw, 38px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 28px;
-      min-height: 410px;
+      gap: 20px;
+      min-height: 296px;
       isolation: isolate;
     }
 
@@ -305,16 +315,16 @@
 
     .hero-shape-tl {
       top: -54px;
-      right: -36px;
-      --m3e-shape-size: 210px;
+      right: -34px;
+      --m3e-shape-size: 184px;
       --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-primary-container) 78%, transparent);
       transform: rotate(-10deg);
     }
 
     .hero-shape-br {
-      bottom: -66px;
-      right: 110px;
-      --m3e-shape-size: 164px;
+      bottom: -62px;
+      right: 84px;
+      --m3e-shape-size: 138px;
       --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-tertiary-container) 72%, transparent);
       transform: rotate(16deg);
     }
@@ -331,32 +341,31 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 16px;
+      gap: 10px;
     }
 
     .hero-kicker {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 14px 6px 10px;
+      gap: 7px;
+      padding: 5px 13px 5px 9px;
       border-radius: 999px;
       background-color: var(--md-sys-color-surface-container-lowest);
       border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
       color: var(--md-sys-color-on-surface);
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.01em;
     }
 
     .hero-kicker m3e-icon {
-      font-size: 17px;
+      font-size: 16px;
       color: var(--md-sys-color-primary);
     }
 
     .hero-title {
       margin: 0;
-      font-size: clamp(2.85rem, 5.4vw, 4.75rem);
-      line-height: 1.01;
+      font-size: clamp(2.45rem, 4.1vw, 4.15rem);
+      line-height: 1.0;
       letter-spacing: -0.045em;
       font-weight: 900;
       font-variation-settings: "opsz" 144, "wght" 900, "ROND" 100;
@@ -368,11 +377,10 @@
     }
 
     .hero-sub {
-      margin: 0;
-      font-size: clamp(1rem, 1.5vw, 1.18rem);
+      margin: 2px 0 0;
+      font-size: clamp(0.95rem, 1.15vw, 1.08rem);
       font-weight: 500;
       color: var(--md-sys-color-on-surface-variant);
-      max-width: 44ch;
     }
 
     .hero-bottom {
@@ -380,64 +388,59 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       gap: 10px;
     }
 
     .hero-shortcut-hint {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.78rem;
+      gap: 5px;
+      font-size: 0.74rem;
       font-weight: 600;
       color: var(--md-sys-color-on-surface-variant);
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
-      background-color: color-mix(in srgb, var(--md-sys-color-surface-container-highest) 70%, transparent);
+      background-color: color-mix(in srgb, var(--md-sys-color-surface-container-highest) 72%, transparent);
+      white-space: nowrap;
     }
 
-    /* Right column stack (5 cols) */
-    .right-stack {
-      grid-column: span 5;
+    /* Middle Column: Mini About (top) + 4 Primary Link Tiles in 1 Row (bottom) */
+    .mid-stack {
       display: grid;
-      grid-template-rows: auto 1fr;
-      gap: 18px;
+      grid-template-rows: 1fr auto;
+      gap: 14px;
+      min-width: 0;
     }
 
-    /* Mini About Card */
     .about-tile {
-      border-radius: 30px;
+      border-radius: 28px;
       background-color: var(--md-sys-color-surface-container);
       border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 35%, transparent);
-      padding: 22px 24px;
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
     }
 
     .about-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .about-id {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       min-width: 0;
     }
 
     .about-avatar {
-      width: 46px;
-      height: 46px;
+      width: 42px;
+      height: 42px;
       position: relative;
       display: grid;
       place-items: center;
@@ -445,7 +448,7 @@
     }
 
     .about-avatar m3e-shape {
-      --m3e-shape-size: 46px;
+      --m3e-shape-size: 42px;
       --m3e-shape-container-color: var(--md-sys-color-tertiary-container);
       position: absolute;
       inset: 0;
@@ -454,93 +457,192 @@
     .about-avatar m3e-icon {
       position: relative;
       z-index: 1;
-      font-size: 22px;
+      font-size: 20px;
       color: var(--md-sys-color-on-tertiary-container);
     }
 
     .about-name {
       margin: 0;
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       font-weight: 800;
       letter-spacing: -0.02em;
-      line-height: 1.2;
+      line-height: 1.15;
     }
 
     .about-bio {
       margin: 2px 0 0;
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       color: var(--md-sys-color-on-surface-variant);
-      line-height: 1.45;
+      line-height: 1.35;
     }
 
     .about-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
     }
 
     .interest-pill {
       display: inline-flex;
       align-items: center;
-      padding: 4px 11px;
+      padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       font-weight: 700;
       background-color: var(--md-sys-color-surface-container-lowest);
       color: var(--md-sys-color-on-surface);
-      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 50%, transparent);
     }
 
     .env-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      padding-top: 2px;
+      gap: 6px;
     }
 
     .env-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.75rem;
+      gap: 5px;
+      font-size: 0.72rem;
       font-weight: 600;
       color: var(--md-sys-color-on-surface-variant);
       background-color: color-mix(in srgb, var(--md-sys-color-surface-container-highest) 75%, transparent);
-      padding: 5px 10px;
-      border-radius: 12px;
+      padding: 4px 9px;
+      border-radius: 10px;
+      max-width: 100%;
     }
 
     .env-pill m3e-icon {
-      font-size: 15px;
+      font-size: 14px;
       color: var(--md-sys-color-primary);
+      flex: none;
     }
 
-    /* Bottom sub-grid inside right stack: Clock + Social 2x2 Hub */
-    .widget-pair {
+    /* 4-up Primary Social Icon Tiles Row */
+    .social-row {
       display: grid;
-      grid-template-columns: 1fr 1.12fr;
-      gap: 18px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
     }
 
-    /* M3E Big Clock Widget (Android Lockscreen style) */
+    .social-mini-card {
+      --m3e-card-padding: 0px;
+      --m3e-card-shape: 22px;
+      --m3e-filled-card-container-color: var(--md-sys-color-surface-container-low);
+      display: flex;
+      width: 100%;
+      text-decoration: none;
+      transition: transform 280ms var(--md-sys-motion-spring-fast-spatial);
+    }
+
+    .social-mini-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .social-mini-card.tone-x {
+      --m3e-filled-card-container-color: var(--md-sys-color-tertiary-container);
+      --m3e-filled-card-text-color: var(--md-sys-color-on-tertiary-container);
+    }
+
+    .social-mini-inner {
+      width: 100%;
+      padding: 12px 12px 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .social-mini-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .social-mini-icon {
+      width: 32px;
+      height: 32px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .social-mini-icon m3e-shape {
+      position: absolute;
+      inset: 0;
+      --m3e-shape-size: 32px;
+      --m3e-shape-container-color: var(--md-sys-color-primary-container);
+      transition: transform 320ms var(--md-sys-motion-spring-fast-spatial);
+    }
+
+    .social-mini-card.tone-x .social-mini-icon m3e-shape {
+      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-tertiary) 24%, transparent);
+    }
+
+    .social-mini-card:hover .social-mini-icon m3e-shape {
+      transform: rotate(15deg) scale(1.08);
+    }
+
+    .social-mini-icon m3e-icon,
+    .social-mini-icon svg {
+      position: relative;
+      z-index: 1;
+      font-size: 16px;
+      width: 15px;
+      height: 15px;
+      color: var(--md-sys-color-on-primary-container);
+    }
+
+    .social-mini-card.tone-x .social-mini-icon svg {
+      color: var(--md-sys-color-on-tertiary-container);
+    }
+
+    .social-mini-ext {
+      font-size: 15px;
+      opacity: 0.6;
+    }
+
+    .social-mini-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .social-mini-sub {
+      font-size: 0.67rem;
+      opacity: 0.72;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Right Column: M3E Big Clock Widget (Full Row-1 Height!) */
     .clock-tile {
       position: relative;
       border-radius: 30px;
       background-color: var(--md-sys-color-primary-container);
       color: var(--md-sys-color-on-primary-container);
-      padding: 18px;
+      padding: 18px 18px 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
       cursor: pointer;
       border: none;
       font-family: inherit;
       text-align: center;
       overflow: hidden;
-      min-height: 204px;
-      transition: transform 280ms var(--md-sys-motion-spring-fast-spatial), filter 200ms ease;
+      min-height: 240px;
+      transition: transform 280ms var(--md-sys-motion-spring-fast-spatial);
     }
 
     .clock-tile:hover {
@@ -548,7 +650,7 @@
     }
 
     .clock-tile:active {
-      transform: scale(0.975);
+      transform: scale(0.98);
     }
 
     .clock-tile:focus-visible {
@@ -561,18 +663,18 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.7rem;
-      font-weight: 700;
+      font-size: 0.74rem;
+      font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      opacity: 0.82;
+      opacity: 0.85;
       z-index: 2;
     }
 
     .clock-stage {
       position: relative;
-      width: 136px;
-      height: 136px;
+      width: clamp(148px, 11.8vw, 184px);
+      height: clamp(148px, 11.8vw, 184px);
       display: grid;
       place-items: center;
       z-index: 1;
@@ -581,8 +683,8 @@
     .clock-stage m3e-shape {
       position: absolute;
       inset: 0;
-      --m3e-shape-size: 136px;
-      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 78%, transparent);
+      --m3e-shape-size: clamp(148px, 11.8vw, 184px);
+      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 80%, transparent);
       --m3e-shape-transition: 480ms var(--md-sys-motion-spring-default-spatial);
       transition: transform 420ms var(--md-sys-motion-spring-default-spatial);
     }
@@ -602,145 +704,38 @@
     }
 
     .clock-time {
-      font-size: 2.15rem;
+      font-size: clamp(2.15rem, 2.7vw, 2.85rem);
       font-weight: 900;
-      letter-spacing: -0.04em;
+      letter-spacing: -0.045em;
       font-variant-numeric: tabular-nums;
-      font-variation-settings: "opsz" 72, "wght" 900, "ROND" 100;
+      font-variation-settings: "opsz" 96, "wght" 900, "ROND" 100;
     }
 
     .clock-sec {
-      font-size: 0.78rem;
+      font-size: 0.84rem;
       font-weight: 700;
-      opacity: 0.72;
+      opacity: 0.7;
       font-variant-numeric: tabular-nums;
-      margin-top: 3px;
+      margin-top: 4px;
     }
 
     .clock-bottom-meta {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      opacity: 0.82;
+      opacity: 0.84;
       display: inline-flex;
       align-items: center;
       gap: 4px;
       z-index: 2;
     }
 
-    /* Social 2x2 Icon Tile Hub */
-    .social-hub {
-      border-radius: 30px;
-      background-color: var(--md-sys-color-surface-container-low);
-      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 38%, transparent);
-      padding: 14px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .social-mini-card {
-      --m3e-card-padding: 0px;
-      --m3e-card-shape: 20px;
-      --m3e-filled-card-container-color: var(--md-sys-color-surface-container-lowest);
-      display: flex;
-      width: 100%;
-      height: 100%;
-      text-decoration: none;
-      transition: transform 280ms var(--md-sys-motion-spring-fast-spatial);
-    }
-
-    .social-mini-card:hover {
-      transform: translateY(-2px);
-    }
-
-    .social-mini-card.tone-x {
-      --m3e-filled-card-container-color: var(--md-sys-color-tertiary-container);
-      --m3e-filled-card-text-color: var(--md-sys-color-on-tertiary-container);
-    }
-
-    .social-mini-inner {
-      width: 100%;
-      height: 100%;
-      padding: 13px 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .social-mini-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .social-mini-icon {
-      width: 34px;
-      height: 34px;
-      position: relative;
-      display: grid;
-      place-items: center;
-    }
-
-    .social-mini-icon m3e-shape {
-      position: absolute;
-      inset: 0;
-      --m3e-shape-size: 34px;
-      --m3e-shape-container-color: var(--md-sys-color-primary-container);
-      transition: transform 320ms var(--md-sys-motion-spring-fast-spatial);
-    }
-
-    .social-mini-card.tone-x .social-mini-icon m3e-shape {
-      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-tertiary) 24%, transparent);
-    }
-
-    .social-mini-card:hover .social-mini-icon m3e-shape {
-      transform: rotate(15deg) scale(1.08);
-    }
-
-    .social-mini-icon m3e-icon,
-    .social-mini-icon svg {
-      position: relative;
-      z-index: 1;
-      font-size: 18px;
-      width: 17px;
-      height: 17px;
-      color: var(--md-sys-color-on-primary-container);
-    }
-
-    .social-mini-card.tone-x .social-mini-icon svg {
-      color: var(--md-sys-color-on-tertiary-container);
-    }
-
-    .social-mini-ext {
-      font-size: 16px;
-      opacity: 0.6;
-    }
-
-    .social-mini-label {
-      font-size: 0.86rem;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-      line-height: 1.15;
-    }
-
-    .social-mini-sub {
-      font-size: 0.7rem;
-      opacity: 0.74;
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
     /* ============================================================
-       SECTION HEADER BAR
+       ROW 2: WORKS SHOWCASE — SINGLE WIDESCREEN 5-CARD ROW!
        ============================================================ */
     .section-block {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
     }
 
     .section-head {
@@ -748,22 +743,22 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 4px 4px 0;
+      gap: 10px;
+      padding: 2px 4px 0;
     }
 
     .section-title-group {
       display: flex;
       align-items: baseline;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .section-eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      font-size: 0.76rem;
+      gap: 6px;
+      font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.09em;
       text-transform: uppercase;
@@ -772,48 +767,47 @@
 
     .section-eyebrow::before {
       content: "";
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--md-sys-color-primary);
     }
 
     .section-heading {
       margin: 0;
-      font-size: 1.38rem;
+      font-size: 1.2rem;
       font-weight: 800;
       letter-spacing: -0.025em;
-      font-variation-settings: "opsz" 32, "wght" 800, "ROND" 80;
+      font-variation-settings: "opsz" 28, "wght" 800, "ROND" 80;
     }
 
-    /* ============================================================
-       ROW 2: WORKS SHOWCASE BENTO
-       ============================================================ */
     .works-grid {
       display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 16px;
+      grid-template-columns: 1.35fr 1.45fr 0.95fr 0.95fr 0.95fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .works-grid.is-filtered {
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     }
 
     .work-card {
-      grid-column: span 4;
       --m3e-card-padding: 0px;
-      --m3e-card-shape: 28px;
+      --m3e-card-shape: 24px;
       --m3e-filled-card-container-color: var(--md-sys-color-surface-container-low);
       display: flex;
       width: 100%;
       text-decoration: none;
-      transition: transform 320ms var(--md-sys-motion-spring-fast-spatial);
+      transition: transform 300ms var(--md-sys-motion-spring-fast-spatial);
     }
 
     .work-card.featured {
-      grid-column: span 6;
       --m3e-filled-card-container-color: var(--md-sys-color-primary-container);
       --m3e-filled-card-text-color: var(--md-sys-color-on-primary-container);
     }
 
     .work-card.wide {
-      grid-column: span 6;
       --m3e-filled-card-container-color: var(--md-sys-color-secondary-container);
       --m3e-filled-card-text-color: var(--md-sys-color-on-secondary-container);
     }
@@ -828,24 +822,24 @@
 
     .work-inner {
       width: 100%;
-      padding: 22px 24px;
+      padding: 16px 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
-      min-height: 174px;
+      gap: 14px;
+      min-height: 142px;
     }
 
     .work-top {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
     }
 
     .work-badge-icon {
-      width: 50px;
-      height: 50px;
+      width: 40px;
+      height: 40px;
       position: relative;
       display: grid;
       place-items: center;
@@ -855,7 +849,7 @@
     .work-badge-icon m3e-shape {
       position: absolute;
       inset: 0;
-      --m3e-shape-size: 50px;
+      --m3e-shape-size: 40px;
       --m3e-shape-container-color: var(--md-sys-color-primary-container);
       transition: transform 360ms var(--md-sys-motion-spring-fast-spatial);
     }
@@ -875,7 +869,7 @@
     .work-badge-icon m3e-icon {
       position: relative;
       z-index: 1;
-      font-size: 24px;
+      font-size: 20px;
       color: var(--md-sys-color-on-primary-container);
     }
 
@@ -890,26 +884,28 @@
     .work-meta-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .work-tag {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
-      background-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 75%, transparent);
+      background-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 78%, transparent);
       color: var(--md-sys-color-on-surface);
+      white-space: nowrap;
     }
 
     .work-arrow {
-      width: 34px;
-      height: 34px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       display: grid;
       place-items: center;
       background-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 78%, transparent);
       color: var(--md-sys-color-on-surface);
+      flex: none;
       transition: transform 280ms var(--md-sys-motion-spring-fast-spatial);
     }
 
@@ -918,44 +914,46 @@
     }
 
     .work-arrow m3e-icon {
-      font-size: 18px;
+      font-size: 16px;
     }
 
     .work-title {
       margin: 0;
-      font-size: 1.24rem;
+      font-size: 1.04rem;
       font-weight: 800;
       letter-spacing: -0.02em;
-      font-variation-settings: "opsz" 28, "wght" 800, "ROND" 80;
+      line-height: 1.25;
+      font-variation-settings: "opsz" 24, "wght" 800, "ROND" 80;
     }
 
     .work-desc {
-      margin: 5px 0 0;
-      font-size: 0.9rem;
+      margin: 4px 0 0;
+      font-size: 0.8rem;
       opacity: 0.84;
+      line-height: 1.4;
     }
 
     /* ============================================================
-       ROW 3: EXPANSION PANEL (COLLAPSIBLE ALL-LINKS HUB)
+       ROW 3: COLLAPSIBLE ALL-LINKS PANEL (replaces /links/ + /stats/)
        ============================================================ */
     .links-accordion-wrap {
-      scroll-margin-top: 86px;
+      scroll-margin-top: 76px;
     }
 
     #all-links-panel {
       --m3e-expansion-panel-container-color: var(--md-sys-color-surface-container-low);
-      --m3e-expansion-panel-shape: 28px;
-      --m3e-expansion-panel-open-shape: 28px;
+      --m3e-expansion-panel-shape: 24px;
+      --m3e-expansion-panel-open-shape: 24px;
       --m3e-expansion-panel-elevation: none;
       --m3e-expansion-panel-open-elevation: none;
-      --m3e-expansion-header-collapsed-height: 82px;
-      --m3e-expansion-header-expanded-height: 82px;
-      --m3e-expansion-header-padding-left: 24px;
-      --m3e-expansion-header-padding-right: 24px;
-      --m3e-expansion-panel-content-padding: 6px 24px 24px;
+      --m3e-expansion-header-collapsed-height: 66px;
+      --m3e-expansion-header-expanded-height: 66px;
+      --m3e-expansion-header-padding-left: 20px;
+      --m3e-expansion-header-padding-right: 20px;
+      --m3e-expansion-panel-content-padding: 6px 20px 20px;
       display: block;
       border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
-      border-radius: 28px;
+      border-radius: 24px;
       overflow: hidden;
     }
 
@@ -963,21 +961,21 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       width: 100%;
-      padding-right: 12px;
+      padding-right: 10px;
     }
 
     .exp-header-left {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       min-width: 0;
     }
 
     .exp-icon-badge {
-      width: 44px;
-      height: 44px;
+      width: 38px;
+      height: 38px;
       position: relative;
       display: grid;
       place-items: center;
@@ -987,41 +985,46 @@
     .exp-icon-badge m3e-shape {
       position: absolute;
       inset: 0;
-      --m3e-shape-size: 44px;
+      --m3e-shape-size: 38px;
       --m3e-shape-container-color: var(--md-sys-color-primary-container);
     }
 
     .exp-icon-badge m3e-icon {
       position: relative;
       z-index: 1;
-      font-size: 21px;
+      font-size: 19px;
       color: var(--md-sys-color-on-primary-container);
     }
 
+    .exp-title-line {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      min-width: 0;
+    }
+
     .exp-title {
-      font-size: 1.08rem;
+      font-size: 0.98rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--md-sys-color-on-surface);
-      line-height: 1.25;
     }
 
     .exp-sub {
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       font-weight: 500;
       color: var(--md-sys-color-on-surface-variant);
-      margin-top: 2px;
     }
 
     .exp-count-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
+      padding: 4px 11px;
       border-radius: 999px;
       background-color: var(--md-sys-color-secondary-container);
       color: var(--md-sys-color-on-secondary-container);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 800;
       white-space: nowrap;
       flex: none;
@@ -1029,15 +1032,15 @@
 
     .drawer-columns {
       display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 20px;
+      grid-template-columns: 1.75fr 1fr;
+      gap: 18px;
       padding-top: 12px;
       border-top: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 45%, transparent);
     }
 
     .drawer-group-title {
-      margin: 0 0 10px;
-      font-size: 0.76rem;
+      margin: 0 0 8px;
+      font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -1046,20 +1049,20 @@
 
     .drawer-link-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
     }
 
-    .drawer-link-grid.single-col {
-      grid-template-columns: 1fr;
+    .drawer-link-grid.ext-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .drawer-link-item {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: 18px;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 16px;
       text-decoration: none;
       background-color: var(--md-sys-color-surface-container-lowest);
       border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 38%, transparent);
@@ -1079,9 +1082,9 @@
     }
 
     .drawer-item-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
       display: grid;
       place-items: center;
       flex: none;
@@ -1096,9 +1099,9 @@
 
     .drawer-item-icon m3e-icon,
     .drawer-item-icon svg {
-      font-size: 19px;
-      width: 17px;
-      height: 17px;
+      font-size: 18px;
+      width: 16px;
+      height: 16px;
     }
 
     .drawer-item-body {
@@ -1107,17 +1110,17 @@
     }
 
     .drawer-item-name {
-      font-size: 0.87rem;
+      font-size: 0.84rem;
       font-weight: 700;
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px;
-      line-height: 1.25;
+      gap: 5px;
+      line-height: 1.2;
     }
 
     .new-pill {
-      font-size: 0.65rem;
+      font-size: 0.62rem;
       font-weight: 800;
       padding: 1px 6px;
       border-radius: 999px;
@@ -1127,7 +1130,7 @@
     }
 
     .drawer-item-desc {
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       color: var(--md-sys-color-on-surface-variant);
       margin-top: 2px;
       white-space: nowrap;
@@ -1136,31 +1139,30 @@
     }
 
     .drawer-item-arrow {
-      font-size: 17px;
+      font-size: 16px;
       color: var(--md-sys-color-on-surface-variant);
       flex: none;
     }
 
     /* ============================================================
-       ROW 4: KEEP ANDROID OPEN + MOE VISITOR COUNTER BENTO TILES
+       ROW 4: SLIM WIDESCREEN KEEP ANDROID OPEN + VISITORS STRIP
        ============================================================ */
     .bottom-bento {
       display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 18px;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 14px;
       align-items: stretch;
     }
 
     .campaign-tile {
-      grid-column: span 7;
-      border-radius: 28px;
+      border-radius: 24px;
       background-color: var(--md-sys-color-surface-container-low);
       border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 38%, transparent);
-      padding: 18px 22px;
+      padding: 12px 20px;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
 
     .tile-micro-label {
@@ -1172,6 +1174,7 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--md-sys-color-on-surface-variant);
+      white-space: nowrap;
     }
 
     .tile-micro-label m3e-icon {
@@ -1185,31 +1188,29 @@
       align-items: center;
       width: fit-content;
       max-width: 100%;
-      margin: 0 auto;
       border-radius: 14px;
       overflow: hidden;
     }
 
     .visitor-tile {
-      grid-column: span 5;
-      border-radius: 28px;
+      border-radius: 24px;
       background-color: var(--md-sys-color-surface-container-low);
       border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 38%, transparent);
-      padding: 18px 22px;
+      padding: 10px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
 
     .visitor-meta {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
     }
 
     .visitor-sub {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--md-sys-color-on-surface-variant);
     }
 
@@ -1217,15 +1218,15 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 8px 14px;
-      border-radius: 18px;
+      padding: 6px 12px;
+      border-radius: 16px;
       background-color: var(--md-sys-color-surface-container-lowest);
       border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 38%, transparent);
     }
 
     .visitor-counter-frame img {
       display: block;
-      width: 150px;
+      width: 142px;
       max-width: 100%;
       height: auto;
       image-rendering: pixelated;
@@ -1428,19 +1429,20 @@
     }
 
     /* ============================================================
-       FOOTER
+       SLIM FOOTER (Widescreen Span)
        ============================================================ */
     footer {
-      max-width: 1280px;
+      width: 100%;
+      max-width: 1640px;
       margin: 0 auto;
-      padding: 24px 24px 44px;
-      border-top: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
+      padding: 14px clamp(14px, 2vw, 28px) 22px;
+      border-top: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 38%, transparent);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      font-size: 0.86rem;
+      gap: 12px;
+      font-size: 0.82rem;
       color: var(--md-sys-color-on-surface-variant);
     }
 
@@ -1471,126 +1473,101 @@
     }
 
     /* ============================================================
-       RESPONSIVE BREAKPOINTS
+       RESPONSIVE BREAKPOINTS (Keep widescreen down to 920px!)
        ============================================================ */
-    @media (max-width: 1080px) {
-      .hero-tile {
-        grid-column: span 12;
-        min-height: 320px;
+    @media (max-width: 1180px) {
+      .social-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-
-      .right-stack {
-        grid-column: span 12;
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: auto;
+      .works-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
       }
-
-      .work-card {
-        grid-column: span 6;
+      .work-card.featured,
+      .work-card.wide {
+        grid-column: span 3;
       }
-
-      .campaign-tile,
-      .visitor-tile {
-        grid-column: span 12;
+      .work-card:not(.featured):not(.wide) {
+        grid-column: span 2;
+      }
+      .drawer-link-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .drawer-link-grid.ext-grid {
+        grid-template-columns: 1fr;
+      }
+      .campaign-tile {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
       }
     }
 
-    @media (max-width: 820px) {
+    @media (max-width: 920px) {
+      .top-bento {
+        grid-template-columns: 1fr 1fr;
+      }
+      .hero-tile {
+        grid-column: span 2;
+        min-height: 240px;
+      }
+      .social-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .bottom-bento {
+        grid-template-columns: 1fr;
+      }
+      .drawer-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
       .nav-desktop,
       .nav-divider {
         display: none;
       }
-
       .nav-mobile-btn {
         display: inline-flex;
       }
-
       .cmd-pill .cmd-label,
       .cmd-pill .kbd-badge {
         display: none;
       }
-
       .cmd-pill {
-        width: 40px;
+        width: 38px;
         padding: 0;
         justify-content: center;
       }
-
-      .right-stack {
+      .top-bento {
         grid-template-columns: 1fr;
       }
-
-      .drawer-columns {
-        grid-template-columns: 1fr;
-      }
-
-      .drawer-link-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 640px) {
-      m3e-app-bar {
-        --m3e-app-bar-padding-left: 12px;
-        --m3e-app-bar-padding-right: 12px;
-      }
-
-      main {
-        padding: 14px 14px 48px;
-        gap: 16px;
-      }
-
       .hero-tile {
-        border-radius: 26px;
-        padding: 26px 20px;
-        min-height: 0;
+        grid-column: span 1;
       }
-
-      .hero-shape-tl {
-        --m3e-shape-size: 136px;
-        top: -36px;
-        right: -30px;
-      }
-
-      .hero-shape-br {
-        --m3e-shape-size: 112px;
-        bottom: -44px;
-        right: 30px;
-      }
-
-      .hero-shortcut-hint {
-        display: none;
-      }
-
-      .widget-pair {
+      .works-grid,
+      .works-grid.is-filtered {
         grid-template-columns: 1fr;
       }
-
-      .work-card,
       .work-card.featured,
-      .work-card.wide {
-        grid-column: span 12;
+      .work-card.wide,
+      .work-card:not(.featured):not(.wide) {
+        grid-column: span 1;
       }
-
+      .drawer-link-grid,
+      .drawer-link-grid.ext-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-shortcut-hint,
       .exp-count-pill {
         display: none;
       }
-
-      #all-links-panel {
-        --m3e-expansion-header-padding-left: 16px;
-        --m3e-expansion-header-padding-right: 16px;
-        --m3e-expansion-panel-content-padding: 6px 16px 18px;
-      }
-
       .visitor-tile {
         flex-direction: column;
         align-items: flex-start;
       }
-
       footer {
         flex-direction: column;
         align-items: flex-start;
-        padding: 20px 16px 36px;
       }
     }
   </style>
@@ -1695,11 +1672,11 @@
       </m3e-menu-item>
     </m3e-menu>
 
-    <!-- Main 16:9 Wide Bento Workspace -->
+    <!-- Main 16:9 Widescreen Bento Dashboard -->
     <main>
-      <!-- ROW 1: Hero + Mini About + Clock + Quick Social Hub -->
-      <section class="bento-grid" aria-label="メインダッシュボード">
-        <!-- Hero Tile (7 cols) -->
+      <!-- ROW 1: 3-Column Widescreen Bento (Hero | Mini About + 4 SNS | Big Clock) -->
+      <section class="top-bento" aria-label="メインダッシュボード">
+        <!-- Col 1: Hero Tile -->
         <div class="hero-tile">
           <m3e-shape class="hero-shape hero-shape-tl" name="12-sided-cookie" aria-hidden="true"></m3e-shape>
           <m3e-shape class="hero-shape hero-shape-br" name="8-leaf-clover" aria-hidden="true"></m3e-shape>
@@ -1714,28 +1691,26 @@
           </div>
 
           <div class="hero-bottom">
-            <div class="hero-actions">
-              <m3e-button-group id="hero-btn-group" variant="connected">
-                <m3e-button variant="filled" size="medium" href="#works">
-                  <m3e-icon slot="icon" variant="rounded" name="apps"></m3e-icon>
-                  作ったもの
-                </m3e-button>
-                <m3e-button variant="tonal" size="medium" id="hero-open-links-btn">
-                  <m3e-icon slot="icon" variant="rounded" name="link"></m3e-icon>
-                  全リンクを開く
-                </m3e-button>
-              </m3e-button-group>
-            </div>
+            <m3e-button-group id="hero-btn-group" variant="connected">
+              <m3e-button variant="filled" size="medium" href="#works">
+                <m3e-icon slot="icon" variant="rounded" name="apps"></m3e-icon>
+                作ったもの
+              </m3e-button>
+              <m3e-button variant="tonal" size="medium" id="hero-open-links-btn">
+                <m3e-icon slot="icon" variant="rounded" name="link"></m3e-icon>
+                全リンクを開く
+              </m3e-button>
+            </m3e-button-group>
+
             <span class="hero-shortcut-hint">
-              <m3e-icon variant="rounded" name="keyboard_command_key" style="font-size:15px;"></m3e-icon>
-              Ctrl + K でクイック移動
+              <m3e-icon variant="rounded" name="keyboard_command_key" style="font-size:14px;"></m3e-icon>
+              Ctrl + K
             </span>
           </div>
         </div>
 
-        <!-- Right Stack (5 cols): Mini About + [M3E Big Clock | 2x2 Social Hub] -->
-        <div class="right-stack">
-          <!-- Mini About Card -->
+        <!-- Col 2: Mini About + 4-up Primary Links Strip -->
+        <div class="mid-stack">
           <article class="about-tile" aria-label="ミニプロフィール">
             <div class="about-header">
               <div class="about-id">
@@ -1765,7 +1740,7 @@
             <div class="env-strip" aria-label="使用環境">
               <span class="env-pill">
                 <m3e-icon variant="rounded" name="computer"></m3e-icon>
-                CachyOS · KDE Plasma · i5-12600KF / GTX 1080 FE
+                CachyOS · KDE · i5-12600KF / GTX 1080 FE
               </span>
               <span class="env-pill">
                 <m3e-icon variant="rounded" name="smartphone"></m3e-icon>
@@ -1774,106 +1749,99 @@
             </div>
           </article>
 
-          <!-- Pair: M3E Big Clock + Social 2x2 Icon Tiles -->
-          <div class="widget-pair">
-            <!-- M3E Big Clock Widget -->
-            <button type="button" class="clock-tile" id="clock-widget" aria-label="現在時刻ウィジェット（クリックでシェイプ変形）">
-              <span class="clock-top-meta">
-                <span>JST</span>
-                <span id="clock-date">---</span>
-              </span>
-
-              <span class="clock-stage" aria-hidden="true">
-                <m3e-shape id="clock-shape" name="sunny"></m3e-shape>
-                <span class="clock-readout">
-                  <span class="clock-time" id="clock-hm">--:--</span>
-                  <span class="clock-sec" id="clock-sec">:--</span>
-                </span>
-              </span>
-
-              <span class="clock-bottom-meta">
-                <m3e-icon variant="rounded" name="auto_awesome" style="font-size:14px;"></m3e-icon>
-                <span id="clock-shape-label">タップで変形</span>
-              </span>
-            </button>
-
-            <!-- 2x2 Primary Links Icon Hub -->
-            <div class="social-hub" aria-label="主要アカウントリンク">
-              <!-- X -->
-              <m3e-card class="social-mini-card tone-x" variant="filled" actionable href="https://x.com/stone_block9965" target="_blank" rel="noopener noreferrer">
-                <div class="social-mini-inner">
-                  <div class="social-mini-top">
-                    <span class="social-mini-icon" aria-hidden="true">
-                      <m3e-shape name="12-sided-cookie"></m3e-shape>
-                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                      </svg>
-                    </span>
-                    <m3e-icon class="social-mini-ext" variant="rounded" name="arrow_outward"></m3e-icon>
-                  </div>
-                  <div>
-                    <div class="social-mini-label">X垢</div>
-                    <div class="social-mini-sub">@stone_block9965</div>
-                  </div>
+          <!-- 4-up Primary Social Icon Tiles -->
+          <div class="social-row" aria-label="主要アカウントリンク">
+            <m3e-card class="social-mini-card tone-x" variant="filled" actionable href="https://x.com/stone_block9965" target="_blank" rel="noopener noreferrer">
+              <div class="social-mini-inner">
+                <div class="social-mini-top">
+                  <span class="social-mini-icon" aria-hidden="true">
+                    <m3e-shape name="12-sided-cookie"></m3e-shape>
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                  </span>
+                  <m3e-icon class="social-mini-ext" variant="rounded" name="arrow_outward"></m3e-icon>
                 </div>
-              </m3e-card>
-
-              <!-- Modrinth -->
-              <m3e-card class="social-mini-card" variant="filled" actionable href="https://modrinth.com/user/stoneblock9965" target="_blank" rel="noopener noreferrer">
-                <div class="social-mini-inner">
-                  <div class="social-mini-top">
-                    <span class="social-mini-icon" aria-hidden="true">
-                      <m3e-shape name="8-leaf-clover"></m3e-shape>
-                      <m3e-icon variant="rounded" name="extension"></m3e-icon>
-                    </span>
-                    <m3e-icon class="social-mini-ext" variant="rounded" name="arrow_outward"></m3e-icon>
-                  </div>
-                  <div>
-                    <div class="social-mini-label">Modrinth</div>
-                    <div class="social-mini-sub">Minecraft制作物</div>
-                  </div>
+                <div>
+                  <div class="social-mini-label">X垢</div>
+                  <div class="social-mini-sub">@stone_block9965</div>
                 </div>
-              </m3e-card>
+              </div>
+            </m3e-card>
 
-              <!-- CurseForge -->
-              <m3e-card class="social-mini-card" variant="filled" actionable href="https://www.curseforge.com/members/stone_block9965/projects" target="_blank" rel="noopener noreferrer">
-                <div class="social-mini-inner">
-                  <div class="social-mini-top">
-                    <span class="social-mini-icon" aria-hidden="true">
-                      <m3e-shape name="4-sided-cookie"></m3e-shape>
-                      <m3e-icon variant="rounded" name="category"></m3e-icon>
-                    </span>
-                    <m3e-icon class="social-mini-ext" variant="rounded" name="arrow_outward"></m3e-icon>
-                  </div>
-                  <div>
-                    <div class="social-mini-label">CurseForge</div>
-                    <div class="social-mini-sub">Projects</div>
-                  </div>
+            <m3e-card class="social-mini-card" variant="filled" actionable href="https://modrinth.com/user/stoneblock9965" target="_blank" rel="noopener noreferrer">
+              <div class="social-mini-inner">
+                <div class="social-mini-top">
+                  <span class="social-mini-icon" aria-hidden="true">
+                    <m3e-shape name="8-leaf-clover"></m3e-shape>
+                    <m3e-icon variant="rounded" name="extension"></m3e-icon>
+                  </span>
+                  <m3e-icon class="social-mini-ext" variant="rounded" name="arrow_outward"></m3e-icon>
                 </div>
-              </m3e-card>
+                <div>
+                  <div class="social-mini-label">Modrinth</div>
+                  <div class="social-mini-sub">MC制作物</div>
+                </div>
+              </div>
+            </m3e-card>
 
-              <!-- GitHub -->
-              <m3e-card class="social-mini-card" variant="filled" actionable href="https://github.com/stone-block9965" target="_blank" rel="noopener noreferrer">
-                <div class="social-mini-inner">
-                  <div class="social-mini-top">
-                    <span class="social-mini-icon" aria-hidden="true">
-                      <m3e-shape name="7-sided-cookie"></m3e-shape>
-                      <m3e-icon variant="rounded" name="code"></m3e-icon>
-                    </span>
-                    <m3e-icon class="social-mini-ext" variant="rounded" name="arrow_outward"></m3e-icon>
-                  </div>
-                  <div>
-                    <div class="social-mini-label">GitHub</div>
-                    <div class="social-mini-sub">stone-block9965</div>
-                  </div>
+            <m3e-card class="social-mini-card" variant="filled" actionable href="https://www.curseforge.com/members/stone_block9965/projects" target="_blank" rel="noopener noreferrer">
+              <div class="social-mini-inner">
+                <div class="social-mini-top">
+                  <span class="social-mini-icon" aria-hidden="true">
+                    <m3e-shape name="4-sided-cookie"></m3e-shape>
+                    <m3e-icon variant="rounded" name="category"></m3e-icon>
+                  </span>
+                  <m3e-icon class="social-mini-ext" variant="rounded" name="arrow_outward"></m3e-icon>
                 </div>
-              </m3e-card>
-            </div>
+                <div>
+                  <div class="social-mini-label">CurseForge</div>
+                  <div class="social-mini-sub">Projects</div>
+                </div>
+              </div>
+            </m3e-card>
+
+            <m3e-card class="social-mini-card" variant="filled" actionable href="https://github.com/stone-block9965" target="_blank" rel="noopener noreferrer">
+              <div class="social-mini-inner">
+                <div class="social-mini-top">
+                  <span class="social-mini-icon" aria-hidden="true">
+                    <m3e-shape name="7-sided-cookie"></m3e-shape>
+                    <m3e-icon variant="rounded" name="code"></m3e-icon>
+                  </span>
+                  <m3e-icon class="social-mini-ext" variant="rounded" name="arrow_outward"></m3e-icon>
+                </div>
+                <div>
+                  <div class="social-mini-label">GitHub</div>
+                  <div class="social-mini-sub">stone-block9965</div>
+                </div>
+              </div>
+            </m3e-card>
           </div>
         </div>
+
+        <!-- Col 3: M3E Big Clock Widget -->
+        <button type="button" class="clock-tile" id="clock-widget" aria-label="現在時刻ウィジェット（クリックでシェイプ変形）">
+          <span class="clock-top-meta">
+            <span>JST</span>
+            <span id="clock-date">---</span>
+          </span>
+
+          <span class="clock-stage" aria-hidden="true">
+            <m3e-shape id="clock-shape" name="sunny"></m3e-shape>
+            <span class="clock-readout">
+              <span class="clock-time" id="clock-hm">--:--</span>
+              <span class="clock-sec" id="clock-sec">:--</span>
+            </span>
+          </span>
+
+          <span class="clock-bottom-meta">
+            <m3e-icon variant="rounded" name="auto_awesome" style="font-size:14px;"></m3e-icon>
+            <span id="clock-shape-label">タップで変形</span>
+          </span>
+        </button>
       </section>
 
-      <!-- ROW 2: WORKS SHOWCASE -->
+      <!-- ROW 2: WORKS SHOWCASE (Widescreen 5-card single row!) -->
       <section class="section-block" id="works" aria-labelledby="works-heading">
         <div class="section-head">
           <div class="section-title-group">
@@ -1889,8 +1857,8 @@
           </m3e-filter-chip-set>
         </div>
 
-        <div class="works-grid">
-          <!-- Featured 1: NoSlop Fast -->
+        <div class="works-grid" id="works-grid">
+          <!-- 1: NoSlop Fast -->
           <m3e-card class="work-card featured" data-cat="minecraft" variant="filled" actionable href="/modpack/">
             <div class="work-inner">
               <div class="work-top">
@@ -1899,7 +1867,7 @@
                   <m3e-icon variant="rounded" name="bolt" filled></m3e-icon>
                 </span>
                 <div class="work-meta-right">
-                  <span class="work-tag">Minecraft · Modpack</span>
+                  <span class="work-tag">Modpack</span>
                   <span class="work-arrow" aria-hidden="true">
                     <m3e-icon variant="rounded" name="arrow_forward"></m3e-icon>
                   </span>
@@ -1907,12 +1875,12 @@
               </div>
               <div>
                 <h3 class="work-title">NoSlop Fast</h3>
-                <p class="work-desc">私が作ったModpack — 余計な機能なし、純粋な軽量化と快適さに特化した Fabric パック</p>
+                <p class="work-desc">私が作ったModpack — 軽量化特化の Fabric パック</p>
               </div>
             </div>
           </m3e-card>
 
-          <!-- Featured 2: CPU / GPU Bottleneck Checker -->
+          <!-- 2: CPU / GPU Bottleneck Checker -->
           <m3e-card class="work-card wide" data-cat="tool" variant="filled" actionable href="/bottleneck-checker/">
             <div class="work-inner">
               <div class="work-top">
@@ -1921,20 +1889,20 @@
                   <m3e-icon variant="rounded" name="memory"></m3e-icon>
                 </span>
                 <div class="work-meta-right">
-                  <span class="work-tag">ツール · PC</span>
+                  <span class="work-tag">ツール</span>
                   <span class="work-arrow" aria-hidden="true">
                     <m3e-icon variant="rounded" name="arrow_forward"></m3e-icon>
                   </span>
                 </div>
               </div>
               <div>
-                <h3 class="work-title">CPU / GPU ボトルネックチェッカー</h3>
-                <p class="work-desc">CPUとGPUのバランスをチェックできる自作Webツール</p>
+                <h3 class="work-title">CPU/GPU ボトルネックチェッカー</h3>
+                <p class="work-desc">CPUとGPUのバランスをチェック</p>
               </div>
             </div>
           </m3e-card>
 
-          <!-- Work 3: 色違い探し -->
+          <!-- 3: 色違い探し -->
           <m3e-card class="work-card" data-cat="web" variant="filled" actionable href="/color/">
             <div class="work-inner">
               <div class="work-top">
@@ -1956,7 +1924,7 @@
             </div>
           </m3e-card>
 
-          <!-- Work 4: CPS Test -->
+          <!-- 4: CPS Test -->
           <m3e-card class="work-card" data-cat="web tool" variant="filled" actionable href="/cps/">
             <div class="work-inner">
               <div class="work-top">
@@ -1978,7 +1946,7 @@
             </div>
           </m3e-card>
 
-          <!-- Work 5: 超軽量ホームページ -->
+          <!-- 5: 超軽量ホームページ -->
           <m3e-card class="work-card" data-cat="web" variant="filled" actionable href="/lite/">
             <div class="work-inner">
               <div class="work-top">
@@ -2011,9 +1979,9 @@
                 <m3e-shape name="4-sided-cookie"></m3e-shape>
                 <m3e-icon variant="rounded" name="link"></m3e-icon>
               </span>
-              <div>
-                <div class="exp-title">リンク・ページ一覧を開く</div>
-                <div class="exp-sub">Modrinth・CurseForge・ゲーム・ツール・Stats（/stats/）など</div>
+              <div class="exp-title-line">
+                <span class="exp-title">リンク・ページ一覧を開く</span>
+                <span class="exp-sub">Modrinth・CurseForge・ゲーム・ツール・Stats（/stats/）など</span>
               </div>
             </div>
             <span class="exp-count-pill">11 リンク</span>
@@ -2033,7 +2001,7 @@
                       Modrinth 統計
                       <span class="new-pill">/stats/</span>
                     </span>
-                    <span class="drawer-item-desc">ModrinthのDL数・統計ページ</span>
+                    <span class="drawer-item-desc">DL数・プロジェクト統計</span>
                   </span>
                   <m3e-icon class="drawer-item-arrow" variant="rounded" name="arrow_forward"></m3e-icon>
                 </a>
@@ -2054,8 +2022,8 @@
                     <m3e-icon variant="rounded" name="memory"></m3e-icon>
                   </span>
                   <span class="drawer-item-body">
-                    <span class="drawer-item-name">CPU/GPU ボトルネックチェッカー</span>
-                    <span class="drawer-item-desc">CPUとGPUのバランスをチェック</span>
+                    <span class="drawer-item-name">ボトルネックチェッカー</span>
+                    <span class="drawer-item-desc">CPUとGPUのバランスを確認</span>
                   </span>
                   <m3e-icon class="drawer-item-arrow" variant="rounded" name="arrow_forward"></m3e-icon>
                 </a>
@@ -2077,7 +2045,7 @@
                   </span>
                   <span class="drawer-item-body">
                     <span class="drawer-item-name">CPS Test</span>
-                    <span class="drawer-item-desc">クリック速度を測定するテスト</span>
+                    <span class="drawer-item-desc">クリック速度を測定</span>
                   </span>
                   <m3e-icon class="drawer-item-arrow" variant="rounded" name="arrow_forward"></m3e-icon>
                 </a>
@@ -2099,7 +2067,7 @@
                   </span>
                   <span class="drawer-item-body">
                     <span class="drawer-item-name">About</span>
-                    <span class="drawer-item-desc">stone blockについて・環境など</span>
+                    <span class="drawer-item-desc">プロフィール・環境など</span>
                   </span>
                   <m3e-icon class="drawer-item-arrow" variant="rounded" name="arrow_forward"></m3e-icon>
                 </a>
@@ -2109,7 +2077,7 @@
             <!-- Column 2: External Accounts -->
             <div>
               <h3 class="drawer-group-title">外部アカウント・SNS</h3>
-              <div class="drawer-link-grid single-col">
+              <div class="drawer-link-grid ext-grid">
                 <a class="drawer-link-item" href="https://x.com/stone_block9965" target="_blank" rel="noopener noreferrer">
                   <span class="drawer-item-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -2151,7 +2119,7 @@
                   </span>
                   <span class="drawer-item-body">
                     <span class="drawer-item-name">GitHub</span>
-                    <span class="drawer-item-desc">GitHubのプロフィール</span>
+                    <span class="drawer-item-desc">GitHubプロフィール</span>
                   </span>
                   <m3e-icon class="drawer-item-arrow" variant="rounded" name="arrow_outward"></m3e-icon>
                 </a>
@@ -2161,9 +2129,8 @@
         </m3e-expansion-panel>
       </section>
 
-      <!-- ROW 4: Keep Android Open + Moe Visitor Counter Bento Integration -->
+      <!-- ROW 4: Slim Keep Android Open + Moe Visitor Counter Bento Strip -->
       <section class="bottom-bento" aria-label="バナーと訪問者カウンター">
-        <!-- Keep Android Open Tile -->
         <div class="campaign-tile">
           <span class="tile-micro-label">
             <m3e-icon variant="rounded" name="campaign"></m3e-icon>
@@ -2336,15 +2303,18 @@
 
     /* ── Works Category Filter Chips ──────────────────────────── */
     const worksFilter = document.getElementById("works-filter");
+    const worksGrid = document.getElementById("works-grid");
     const workCards = Array.from(document.querySelectorAll(".work-card"));
 
     function applyWorksFilter() {
       const chips = Array.from(worksFilter.querySelectorAll("m3e-filter-chip"));
       const selectedChip = chips.find((c) => c.selected);
       const val = selectedChip ? selectedChip.getAttribute("value") : "all";
+      const isFiltered = !!(val && val !== "all");
+      worksGrid?.classList.toggle("is-filtered", isFiltered);
       workCards.forEach((card) => {
         const cats = (card.getAttribute("data-cat") || "").split(/\s+/);
-        const show = !val || val === "all" || cats.includes(val);
+        const show = !isFiltered || cats.includes(val);
         card.classList.toggle("is-hidden", !show);
       });
     }
@@ -2451,7 +2421,7 @@
       },
       {
         group: "ページ・作ったもの",
-        title: "CPU / GPU ボトルネックチェッカー",
+        title: "CPU/GPU ボトルネックチェッカー",
         sub: "/bottleneck-checker/ · CPUとGPUのバランスをチェック",
         icon: "memory",
         keywords: "bottleneck cpu gpu pc ツール チェッカー",
