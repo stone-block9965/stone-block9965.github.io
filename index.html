@@ -783,7 +783,7 @@
 
     .works-grid {
       display: grid;
-      grid-template-columns: 1.35fr 1.45fr 0.95fr 0.95fr 0.95fr;
+      grid-template-columns: 1.12fr 1.14fr 1.24fr 0.84fr 0.96fr 0.86fr;
       gap: 12px;
       align-items: stretch;
     }
@@ -805,6 +805,11 @@
     .work-card.featured {
       --m3e-filled-card-container-color: var(--md-sys-color-primary-container);
       --m3e-filled-card-text-color: var(--md-sys-color-on-primary-container);
+    }
+
+    .work-card.accent {
+      --m3e-filled-card-container-color: var(--md-sys-color-tertiary-container);
+      --m3e-filled-card-text-color: var(--md-sys-color-on-tertiary-container);
     }
 
     .work-card.wide {
@@ -858,6 +863,10 @@
       --m3e-shape-container-color: var(--md-sys-color-primary);
     }
 
+    .work-card.accent .work-badge-icon m3e-shape {
+      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-tertiary) 24%, transparent);
+    }
+
     .work-card.wide .work-badge-icon m3e-shape {
       --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-secondary) 22%, transparent);
     }
@@ -875,6 +884,10 @@
 
     .work-card.featured .work-badge-icon m3e-icon {
       color: var(--md-sys-color-on-primary);
+    }
+
+    .work-card.accent .work-badge-icon m3e-icon {
+      color: var(--md-sys-color-on-tertiary-container);
     }
 
     .work-card.wide .work-badge-icon m3e-icon {
@@ -1394,6 +1407,19 @@
       --m3e-filled-card-text-color: var(--md-sys-color-on-surface);
     }
 
+    body.is-dark .work-card.accent {
+      --m3e-filled-card-container-color: color-mix(in srgb, var(--md-sys-color-tertiary-container) 24%, var(--md-sys-color-surface-container));
+      --m3e-filled-card-text-color: var(--md-sys-color-on-surface);
+    }
+
+    body.is-dark .work-card.accent .work-badge-icon m3e-shape {
+      --m3e-shape-container-color: var(--md-sys-color-tertiary-container);
+    }
+
+    body.is-dark .work-card.accent .work-badge-icon m3e-icon {
+      color: var(--md-sys-color-on-tertiary-container);
+    }
+
     body.is-dark .work-card.wide {
       --m3e-filled-card-container-color: color-mix(in srgb, var(--md-sys-color-secondary-container) 28%, var(--md-sys-color-surface-container));
       --m3e-filled-card-text-color: var(--md-sys-color-on-surface);
@@ -1475,19 +1501,18 @@
     /* ============================================================
        RESPONSIVE BREAKPOINTS (Keep widescreen down to 920px!)
        ============================================================ */
+    @media (max-width: 1480px) {
+      .works-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 1180px) {
       .social-row {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .works-grid {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-      }
-      .work-card.featured,
-      .work-card.wide {
-        grid-column: span 3;
-      }
-      .work-card:not(.featured):not(.wide) {
-        grid-column: span 2;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
       .drawer-link-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1880,7 +1905,29 @@
             </div>
           </m3e-card>
 
-          <!-- 2: CPU / GPU Bottleneck Checker -->
+          <!-- 2: Minecraft ツールボックス -->
+          <m3e-card class="work-card accent" data-cat="minecraft tool" variant="filled" actionable href="/mctool/">
+            <div class="work-inner">
+              <div class="work-top">
+                <span class="work-badge-icon" aria-hidden="true">
+                  <m3e-shape name="soft-burst"></m3e-shape>
+                  <m3e-icon variant="rounded" name="construction"></m3e-icon>
+                </span>
+                <div class="work-meta-right">
+                  <span class="work-tag">MCツール</span>
+                  <span class="work-arrow" aria-hidden="true">
+                    <m3e-icon variant="rounded" name="arrow_forward"></m3e-icon>
+                  </span>
+                </div>
+              </div>
+              <div>
+                <h3 class="work-title">Minecraft ツールボックス</h3>
+                <p class="work-desc">ネザー座標・シュルカー・金床最適手順・MOTD生成</p>
+              </div>
+            </div>
+          </m3e-card>
+
+          <!-- 3: CPU / GPU Bottleneck Checker -->
           <m3e-card class="work-card wide" data-cat="tool" variant="filled" actionable href="/bottleneck-checker/">
             <div class="work-inner">
               <div class="work-top">
@@ -1984,7 +2031,7 @@
                 <span class="exp-sub">Modrinth・CurseForge・ゲーム・ツール・Stats（/stats/）など</span>
               </div>
             </div>
-            <span class="exp-count-pill">11 リンク</span>
+            <span class="exp-count-pill">12 リンク</span>
           </div>
 
           <div class="drawer-columns">
@@ -1998,10 +2045,10 @@
                   </span>
                   <span class="drawer-item-body">
                     <span class="drawer-item-name">
-                      Modrinth 統計
+                      ダウンロード統計
                       <span class="new-pill">/stats/</span>
                     </span>
-                    <span class="drawer-item-desc">DL数・プロジェクト統計</span>
+                    <span class="drawer-item-desc">Modrinth・CurseForge のDL数</span>
                   </span>
                   <m3e-icon class="drawer-item-arrow" variant="rounded" name="arrow_forward"></m3e-icon>
                 </a>
@@ -2013,6 +2060,20 @@
                   <span class="drawer-item-body">
                     <span class="drawer-item-name">NoSlop Fast</span>
                     <span class="drawer-item-desc">私が作ったModpack</span>
+                  </span>
+                  <m3e-icon class="drawer-item-arrow" variant="rounded" name="arrow_forward"></m3e-icon>
+                </a>
+
+                <a class="drawer-link-item" href="/mctool/">
+                  <span class="drawer-item-icon" aria-hidden="true">
+                    <m3e-icon variant="rounded" name="construction"></m3e-icon>
+                  </span>
+                  <span class="drawer-item-body">
+                    <span class="drawer-item-name">
+                      MCツールボックス
+                      <span class="new-pill">NEW</span>
+                    </span>
+                    <span class="drawer-item-desc">座標・シュルカー・金床・MOTD</span>
                   </span>
                   <m3e-icon class="drawer-item-arrow" variant="rounded" name="arrow_forward"></m3e-icon>
                 </a>
@@ -2301,6 +2362,10 @@
     document.getElementById("mobile-open-links-item")?.addEventListener("click", openAllLinksPanel);
     document.getElementById("footer-open-links-btn")?.addEventListener("click", openAllLinksPanel);
 
+    if (window.location.hash === "#all-links") {
+      linksPanel.open = true;
+    }
+
     /* ── Works Category Filter Chips ──────────────────────────── */
     const worksFilter = document.getElementById("works-filter");
     const worksGrid = document.getElementById("works-grid");
@@ -2405,10 +2470,18 @@
       },
       {
         group: "ページ・作ったもの",
-        title: "Modrinth 統計 (/stats/)",
-        sub: "/stats/ · DL数・プロジェクト統計ページ",
+        title: "Minecraft ツールボックス",
+        sub: "/mctool/ · ネザー座標・シュルカー・金床・MOTD",
+        icon: "construction",
+        keywords: "mctool minecraft マイクラ ネザー 座標 スタック シュルカー 金床 エンチャント motd tellraw ツール",
+        run: () => { window.location.href = "/mctool/"; },
+      },
+      {
+        group: "ページ・作ったもの",
+        title: "ダウンロード統計 (/stats/)",
+        sub: "/stats/ · Modrinth・CurseForge のDL数統計",
         icon: "bar_chart",
-        keywords: "stats modrinth 統計 ダウンロード dl",
+        keywords: "stats modrinth curseforge 統計 ダウンロード dl",
         run: () => { window.location.href = "/stats/"; },
       },
       {
