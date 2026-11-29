@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- CPU / GPU ボトルネックチェッカー | Build: v3.0.1 (全379モデル＋6ゲーム完全内蔵版) -->
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
@@ -1709,7 +1710,7 @@
     <!-- SHARED FOOTER -->
     <footer>
       <div class="footer-inner">
-        <span>&copy; stone block 2026 &middot; Version 3.0.0</span>
+        <span>&copy; stone block 2026 &middot; Version 3.0.1</span>
         <div class="footer-links">
           <a href="/">ホーム</a>
           <a href="/about/">About</a>
@@ -1811,7 +1812,503 @@
     /* ============================================================
        COMPLETE HARDWARE & GAME DATASET (Exact 379-model dataset)
        ============================================================ */
-    /*__DATA_BLOCK__*/
+    const DESKTOP_CPUS = [
+      ["Arrow Lake Refresh (2026)", [
+        ["Core Ultra 7 270K Plus",77.5],
+        ["Core Ultra 5 250K Plus",73.3]
+      ]],
+      ["Zen 5 (2024-26)", [
+        ["Ryzen 9 9950X3D",100],
+        ["Ryzen 7 9850X3D",98],
+        ["Ryzen 7 9800X3D",97],
+        ["Ryzen 9 9900X3D",86.9],
+        ["Ryzen 9 9950X",76.9],
+        ["Ryzen 9 9900X",73.9],
+        ["Ryzen 5 9600X",72.6]
+      ]],
+      ["Core Ultra 200S / Arrow Lake (2024)", [
+        ["Core Ultra 9 285K",71.8],
+        ["Core Ultra 7 265K",70.3],
+        ["Core Ultra 5 245K",67.1],
+        ["Core Ultra 5 225",62.5]
+      ]],
+      ["Core 14世代 / Raptor Lake Refresh (2023)", [
+        ["Core i9-14900K",78.2],
+        ["Core i7-14700K",76.4],
+        ["Core i5-14600K",72.8],
+        ["Core i5-14400",58]
+      ]],
+      ["Zen 4 (2022-23)", [
+        ["Ryzen 7 7800X3D",85.6],
+        ["Ryzen 9 7950X3D",83.9],
+        ["Ryzen 5 7600X3D",80.6],
+        ["Ryzen 7 7900X3D",77.1],
+        ["Ryzen 9 7950X",71],
+        ["Ryzen 7 7700X",70.6],
+        ["Ryzen 9 7900X",69.2],
+        ["Ryzen 5 7600X",67.3]
+      ]],
+      ["Core 13世代 / Raptor Lake (2022)", [
+        ["Core i9-13900KS",78.3,1],
+        ["Core i9-13900K/KF",76.8],
+        ["Core i9-13900/F",73.5,1],
+        ["Core i7-13700K/KF",75.8],
+        ["Core i7-13700/F",73,1],
+        ["Core i5-13600K/KF",70.9],
+        ["Core i5-13600",67,1],
+        ["Core i5-13500",66.5,1],
+        ["Core i5-13490F",59,1],
+        ["Core i5-13400/F",55,1],
+        ["Core i3-13100/F",42.3,1]
+      ]],
+      ["Core 11世代 / Rocket Lake (2021)", [
+        ["Core i9-11900K",72.4],
+        ["Core i7-11700K",67.6],
+        ["Core i5-11600K",65.8],
+        ["Core i5-11400/F",63.4]
+      ]],
+      ["Core 12世代 / Alder Lake (2021)", [
+        ["Core i9-12900KS",68.6],
+        ["Core i9-12900K/KF",67.3],
+        ["Core i9-12900/F",66,1],
+        ["Core i7-12700K/KF",65.8],
+        ["Core i7-12700/F",64,1],
+        ["Core i5-12600K/KF",60.8],
+        ["Core i5-12600",55.5,1],
+        ["Core i5-12500",54,1],
+        ["Core i5-12400/F",52.5],
+        ["Core i3-12300",45.5,1],
+        ["Core i3-12100/F",41.5]
+      ]],
+      ["Core 10世代 / Comet Lake (2020)", [
+        ["Core i9-10900K",66.6],
+        ["Core i9-10850K",66.2],
+        ["Core i7-10700K/F",63.1],
+        ["Core i5-10600K/KF",59],
+        ["Core i3-10100/F",55.4]
+      ]],
+      ["Core 9世代 / Coffee Lake Refresh (2018-19)", [
+        ["Core i9-9900KS",59.6],
+        ["Core i9-9900K/F",57.5],
+        ["Core i7-9700K",57.6],
+        ["Core i5-9600K",52.5],
+        ["Core i5-9400/F",50.8],
+        ["Core i3-9350KF",44.2]
+      ]],
+      ["Core i 8世代 / Coffee Lake (2017-18)", [
+        ["Core i7-8700K",54.7],
+        ["Core i7-8700",53.5],
+        ["Core i5-8600K",51.8],
+        ["Core i5-8400",50.3],
+        ["Core i3-8350K",43.8],
+        ["Core i3-8100",41.5]
+      ]],
+      ["Core i 7世代 / Kaby Lake (2016-17)", [
+        ["Core i7-7700K",48.2],
+        ["Core i7-7700",46.8],
+        ["Core i5-7600K",43.8],
+        ["Core i5-7500",41],
+        ["Core i3-7350K",38.4],
+        ["Core i3-7100",35.5]
+      ]],
+      ["Core i 6世代 / Skylake (2015-16)", [
+        ["Core i7-6700K",45.6],
+        ["Core i7-6700",43.9],
+        ["Core i5-6600K",40.8],
+        ["Core i5-6500",38.7],
+        ["Core i3-6320",34.8],
+        ["Core i3-6100",32.8]
+      ]],
+      ["Zen 3 (2020-22)", [
+        ["Ryzen 7 5800X3D",73.9],
+        ["Ryzen 9 5950X",56.4],
+        ["Ryzen 9 5900X",56.1],
+        ["Ryzen 7 5800X",55.5],
+        ["Ryzen 7 5700X",54.4],
+        ["Ryzen 5 5600X",52.9]
+      ]]
+    ];
+
+    const DESKTOP_GPUS = [
+      ["GeForce RTX 50 (2025)", [
+        ["RTX 5090","32GB",100,100,100],
+        ["RTX 5080","16GB",81.9,76.7,69.8],
+        ["RTX 5070 Ti","16GB",76.2,69.8,61.9],
+        ["RTX 5070","12GB",65.1,57.6,49],
+        ["RTX 5060 Ti 16GB","16GB",51.6,43.9,36.3],
+        ["RTX 5060 Ti 8GB","8GB",49.3,41,25.4],
+        ["RTX 5060","8GB",43.4,35.8,19.6],
+        ["RTX 5050","8GB",34,27.1,15.4]
+      ]],
+      ["Radeon RX 9000 (2025)", [
+        ["RX 9070 XT","16GB",76.9,69.7,59.4],
+        ["RX 9070","16GB",69.1,62.1,52.1],
+        ["RX 9070 GRE","12GB",59.2,51.8,41.8],
+        ["RX 9060 XT 16GB","16GB",48.2,40.2,31.7],
+        ["RX 9060 XT 8GB","8GB",45.7,37.3,26.8]
+      ]],
+      ["Intel Arc B (2024)", [
+        ["Arc B580","12GB",35.1,30.3,24.9],
+        ["Arc B570","10GB",31.1,26.5,17.7]
+      ]],
+      ["GeForce RTX 40 (2022-23)", [
+        ["RTX 4090","24GB",90.1,85.7,80.4],
+        ["RTX 4080 Super","16GB",78,70.9,62.6],
+        ["RTX 4080","16GB",77.2,70.3,60.9],
+        ["RTX 4070 Ti Super","16GB",69.3,62.1,52.8],
+        ["RTX 4070 Ti","12GB",66.3,58.6,48.6],
+        ["RTX 4070 Super","12GB",62.2,54.5,44.4],
+        ["RTX 4070","12GB",54.7,46.5,37.2],
+        ["RTX 4060 Ti 16GB","16GB",43.8,36.2,28.2],
+        ["RTX 4060 Ti 8GB","8GB",43.2,35.2,21.5],
+        ["RTX 4060","8GB",35.1,28.4,15.7]
+      ]],
+      ["Radeon RX 7000 (2022-23)", [
+        ["RX 7900 XTX","24GB",79.3,73.1,63.7],
+        ["RX 7900 XT","20GB",71.3,64.6,54],
+        ["RX 7800 XT","16GB",58.1,50.7,40.7],
+        ["RX 7700 XT","12GB",50.5,43.4,34.3],
+        ["RX 7600 XT","16GB",50.1,30,23.1],
+        ["RX 7600","8GB",34.3,27.2,16.6]
+      ]],
+      ["Radeon RX 6000 (2020-22)", [
+        ["RX 6950 XT","16GB",60.5,53.5,43.6],
+        ["RX 6900 XT","16GB",57.4,50.2,40.5],
+        ["RX 6800 XT","16GB",54.9,47.6,38.1],
+        ["RX 6750 XT","12GB",40.8,34.4,26.7],
+        ["RX 6700 XT","12GB",38.9,32.5,25.3],
+        ["RX 6650 XT","8GB",31.5,22.7,17.1],
+        ["RX 6600 XT","8GB",30.8,24.3,15.6],
+        ["RX 6600","8GB",25.5,14.9,13.1]
+      ]],
+      ["GeForce RTX 30 (2020-21)", [
+        ["RTX 3090 Ti","24GB",64.7,59.7,53.5],
+        ["RTX 3090","24GB",60.3,54.7,47.9],
+        ["RTX 3080 Ti","12GB",58.7,53.3,46],
+        ["RTX 3080","10GB",54.8,49,39.6],
+        ["RTX 3070 Ti","8GB",46.4,40,23.5],
+        ["RTX 3070","8GB",42.8,34.8,23.6],
+        ["RTX 3060 Ti","8GB",36.4,30.5,17.5],
+        ["RTX 3060 12GB","12GB",30.2,25,20],
+        ["RTX 3050","8GB",21.9,17.8,11.4]
+      ]],
+      ["GeForce GTX 16 (2019-20)", [
+        ["GTX 1660 Ti","6GB",30.3,22.8,16],
+        ["GTX 1660 Super","6GB",30.3,22.8,16],
+        ["GTX 1660","6GB",27.7,20.8,14.5],
+        ["GTX 1650 Super","4GB",22,14.5,10.5],
+        ["GTX 1650 GDDR6","4GB",18.7,13,9],
+        ["GTX 1650","4GB",17.5,12,8],
+        ["GTX 1630","4GB",10.9,7.5,4.5]
+      ]],
+      ["GeForce GTX 10 (2016-18)", [
+        ["GTX 1080 Ti","11GB",43.1,34.4,25.8],
+        ["GTX 1080","8GB",34.4,27,19],
+        ["GTX 1070 Ti","8GB",33.1,26,18.5],
+        ["GTX 1070","8GB",29,22.7,16],
+        ["GTX 1060 6GB","6GB",20.8,15.8,11],
+        ["GTX 1060 3GB","3GB",18.5,14,9.5],
+        ["GTX 1050 Ti","4GB",12.9,9.5,6.5],
+        ["GTX 1050","2GB",9,6.5,4.5]
+      ]],
+      ["GeForce RTX 20 (2018-19)", [
+        ["RTX 2080 Ti","11GB",56.3,44.4,30.6],
+        ["RTX 2080 Super","8GB",50.3,38.7,25.8],
+        ["RTX 2080","8GB",48.2,37,25.2],
+        ["RTX 2070 Super","8GB",45.3,34.3,22.6],
+        ["RTX 2070","8GB",40.8,30.4,19.8],
+        ["RTX 2060 Super","8GB",38.3,28.4,17.6],
+        ["RTX 2060","6GB",32.4,23.6,14.1]
+      ]]
+    ];
+
+    const LAPTOP_CPUS = [
+      ["Ryzen 9000 HX / Fire Range (2025-26)", [
+        ["Ryzen 9 9955HX3D",100],
+        ["Ryzen 9 9955HX",94],
+        ["Ryzen 9 9850HX",91,1]
+      ]],
+      ["Ryzen AI Max 300 (2025)", [
+        ["Ryzen AI Max+ 395",89,1],
+        ["Ryzen AI Max 390",84,1],
+        ["Ryzen AI Max 385",77,1]
+      ]],
+      ["Ryzen 7000シリーズ (2022-23)", [
+        ["Ryzen 9 7945HX",88],
+        ["Ryzen 9 7845HX",83,1],
+        ["Ryzen 7 7745HX",74,1],
+        ["Ryzen 5 7645HX",66,1],
+        ["Ryzen 9 7940HS",73,1],
+        ["Ryzen 7 7840HS",69,1],
+        ["Ryzen 5 7640HS",60,1],
+        ["Ryzen 7 7840U",61,1],
+        ["Ryzen 5 7640U",54,1],
+        ["Ryzen 7 7735HS",58,1],
+        ["Ryzen 5 7535HS",52,1],
+        ["Ryzen 7 7735U",49,1],
+        ["Ryzen 5 7535U",44,1],
+        ["Ryzen 3 7335U",37,1],
+        ["Ryzen 7 7730U",47,1],
+        ["Ryzen 5 7530U",42,1],
+        ["Ryzen 3 7330U",34,1],
+        ["Ryzen 5 7520U",31,1],
+        ["Ryzen 3 7320U",27,1],
+        ["Ryzen 3 7220U",24,1]
+      ]],
+      ["Ryzen 6000シリーズ (2022)", [
+        ["Ryzen 9 6980HX",55,1],
+        ["Ryzen 9 6900HX",53,1],
+        ["Ryzen 9 6900HS",52,1],
+        ["Ryzen 7 6800H",51,1],
+        ["Ryzen 7 6800HS",49,1],
+        ["Ryzen 7 6800U",44,1],
+        ["Ryzen 5 6600H",42,1],
+        ["Ryzen 5 6600HS",40,1],
+        ["Ryzen 5 6600U",36,1]
+      ]],
+      ["Ryzen 5000シリーズ (2021)", [
+        ["Ryzen 9 5980HX",51,1],
+        ["Ryzen 9 5900HX",49,1],
+        ["Ryzen 9 5900HS",47,1],
+        ["Ryzen 7 5800H",46,1],
+        ["Ryzen 7 5800HS",44,1],
+        ["Ryzen 7 5800U",40,1],
+        ["Ryzen 5 5600H",37,1],
+        ["Ryzen 5 5600HS",35,1],
+        ["Ryzen 5 5600U",32,1]
+      ]],
+      ["Ryzen 8000シリーズ (2024)", [
+        ["Ryzen 9 8945HS",69],
+        ["Ryzen 7 8845HS",64],
+        ["Ryzen 7 8840HS",61,1],
+        ["Ryzen 7 8840U",57,1],
+        ["Ryzen 5 8645HS",53,1],
+        ["Ryzen 5 8640HS",48,1],
+        ["Ryzen 5 8640U",44,1],
+        ["Ryzen 5 8540U",39,1],
+        ["Ryzen 3 8440U",32,1]
+      ]],
+      ["Core Ultra Series 3 / Panther Lake (2026)", [
+        ["Core Ultra X9 388H",88,1],
+        ["Core Ultra X9 378H",86,1],
+        ["Core Ultra X7 368H",84,1],
+        ["Core Ultra X7 358H",82,1],
+        ["Core Ultra 9 386H",85,1],
+        ["Core Ultra 7 366H",81,1],
+        ["Core Ultra 7 365",78,1],
+        ["Core Ultra 7 356H",79,1],
+        ["Core Ultra 7 355",76,1],
+        ["Core Ultra 5 338H",75,1],
+        ["Core Ultra 5 336H",72,1],
+        ["Core Ultra 5 335",69,1],
+        ["Core Ultra 5 325",67,1],
+        ["Core Ultra 5 322",64,1],
+        ["Core Ultra 5 332",63,1]
+      ]],
+      ["Core Ultra Series 2 (2024-26)", [
+        ["Core Ultra 9 290HX Plus",93,1],
+        ["Core Ultra 9 285HX",92],
+        ["Core Ultra 9 285H",82,1],
+        ["Core Ultra 7 270HX Plus",89,1],
+        ["Core Ultra 7 265HX",85],
+        ["Core Ultra 7 255HX",82,1],
+        ["Core Ultra 7 265H",78,1],
+        ["Core Ultra 7 255H",75,1],
+        ["Core Ultra 7 265U",65,1],
+        ["Core Ultra 9 288V",76,1],
+        ["Core Ultra 7 268V",72,1],
+        ["Core Ultra 7 266V",69,1],
+        ["Core Ultra 7 258V",68,1],
+        ["Core Ultra 7 256V",66,1],
+        ["Core Ultra 5 245HX",78,1],
+        ["Core Ultra 5 235HX",76,1],
+        ["Core Ultra 5 235H",72,1],
+        ["Core Ultra 5 225H",68,1],
+        ["Core Ultra 5 238V",63,1],
+        ["Core Ultra 5 228V",59,1],
+        ["Core Ultra 5 226V",58,1],
+        ["Core Ultra 5 235U",55,1]
+      ]],
+      ["Core i 12世代 / Alder Lake (2022)", [
+        ["Core i9-12900HX",57,1],
+        ["Core i9-12900HK",55,1],
+        ["Core i9-12900H",54,1],
+        ["Core i7-12800HX",52,1],
+        ["Core i7-12800H",51,1],
+        ["Core i7-12700H",49,1],
+        ["Core i7-12650H",46,1],
+        ["Core i5-12600H",44,1],
+        ["Core i5-12500H",42,1],
+        ["Core i5-12450H",37,1],
+        ["Core i7-1280P",43,1],
+        ["Core i7-1260P",39,1]
+      ]],
+      ["Core Ultra Series 1 / Meteor Lake (2023-24)", [
+        ["Core Ultra 9 185H",74,1],
+        ["Core Ultra 7 165H",71,1],
+        ["Core Ultra 7 155H",68,1],
+        ["Core Ultra 7 165U",55,1],
+        ["Core Ultra 7 155U",53,1],
+        ["Core Ultra 7 164U",51,1],
+        ["Core Ultra 5 135H",64,1],
+        ["Core Ultra 5 125H",61,1],
+        ["Core Ultra 5 135U",49,1],
+        ["Core Ultra 5 125U",47,1],
+        ["Core Ultra 5 134U",45,1]
+      ]],
+      ["Core 14世代 / Raptor Lake Refresh (2024)", [
+        ["Core i9-14900HX",82,1],
+        ["Core i7-14700HX",76,1],
+        ["Core i7-14650HX",72,1],
+        ["Core i5-14500HX",67,1],
+        ["Core i5-14450HX",62,1]
+      ]],
+      ["Core 13世代 / Raptor Lake (2022-23)", [
+        ["Core i9-13980HX",80,1],
+        ["Core i9-13950HX",78,1],
+        ["Core i9-13900HX",76,1],
+        ["Core i7-13850HX",74,1],
+        ["Core i7-13700HX",71,1],
+        ["Core i7-13650HX",67,1],
+        ["Core i5-13620HX",62,1],
+        ["Core i9-13900H",68,1],
+        ["Core i7-13800H",65,1],
+        ["Core i7-13700H",63,1],
+        ["Core i7-13620H",59,1],
+        ["Core i5-13500H",56,1],
+        ["Core i5-13420H",52,1],
+        ["Core i7-1370P",58,1],
+        ["Core i7-1360P",54,1],
+        ["Core i5-1350P",50,1],
+        ["Core i5-1340P",47,1],
+        ["Core i7-1365U",48,1],
+        ["Core i7-1355U",45,1],
+        ["Core i5-1345U",43,1],
+        ["Core i5-1335U",41,1],
+        ["Core i3-1315U",34,1]
+      ]],
+      ["Core i 10世代 / Comet Lake (2020)", [
+        ["Core i9-10980HK",66,1],
+        ["Core i7-10875H",64.8,1],
+        ["Core i7-10850H",63.8,1],
+        ["Core i7-10750H",63,1],
+        ["Core i5-10500H",60.9,1],
+        ["Core i5-10400H",60.1,1],
+        ["Core i5-10300H",59.9,1],
+        ["Core i5-10200H",57,1]
+      ]],
+      ["Core i 9世代 / Coffee Lake Refresh (2019)", [
+        ["Core i9-9980HK",64.8,1],
+        ["Core i9-9880H",62.3,1],
+        ["Core i7-9850H",61.1,1],
+        ["Core i7-9750H",60.3,1],
+        ["Core i5-9300H",57,1]
+      ]],
+      ["Core i 8世代 / Coffee Lake-H (2018)", [
+        ["Core i9-8950HK",61,1],
+        ["Core i7-8850H",58.5,1],
+        ["Core i7-8750H",56.5,1],
+        ["Core i5-8400H",52,1],
+        ["Core i5-8300H",50.5,1],
+        ["Core i3-8100H",45,1]
+      ]],
+      ["Core i 7世代 / Kaby Lake-H (2017)", [
+        ["Core i7-7820HK",49,1],
+        ["Core i7-7700HQ",46.5,1],
+        ["Core i5-7440HQ",42,1],
+        ["Core i5-7300HQ",40,1],
+        ["Core i7-7500U",35.5,1],
+        ["Core i5-7200U",32,1]
+      ]],
+      ["Core i 6世代 / Skylake-H (2015-16)", [
+        ["Core i7-6820HK",45,1],
+        ["Core i7-6700HQ",42,1],
+        ["Core i5-6440HQ",38.5,1],
+        ["Core i5-6300HQ",37,1],
+        ["Core i7-6700U",31.5,1],
+        ["Core i5-6200U",28.5,1]
+      ]]
+    ];
+
+    const LAPTOP_GPUS = [
+      ["GeForce RTX 50 Laptop GPU（ComputerBase / Notebookcheck実測ベース）", [
+        ["GeForce RTX 5090 Laptop GPU","24GB",105,104,90],
+        ["GeForce RTX 5080 Laptop GPU","16GB",99,95,82],
+        ["GeForce RTX 5070 Ti Laptop GPU","12GB",87,82,68],
+        ["GeForce RTX 5070 Laptop GPU","8GB",82,67,52],
+        ["GeForce RTX 5060 Laptop GPU","8GB",74,59,43],
+        ["GeForce RTX 5050 Laptop GPU","8GB",67,null,null]
+      ]],
+      ["GeForce RTX 40 Laptop GPU（ComputerBase実測・高TGP構成）", [
+        ["GeForce RTX 4090 Laptop GPU","16GB",100,100,null],
+        ["GeForce RTX 4080 Laptop GPU","12GB",96.3,89.7,null],
+        ["GeForce RTX 4070 Laptop GPU","8GB",76.2,61,null],
+        ["GeForce RTX 4060 Laptop GPU","8GB",64.6,52.1,null],
+        ["GeForce RTX 4050 Laptop GPU","6GB",37.8,null,null]
+      ]],
+      ["GeForce RTX 30 Laptop GPU（Notebookcheck実測ベース）", [
+        ["GeForce RTX 3080 Ti Laptop GPU","16GB",68,68,68],
+        ["GeForce RTX 3080 Laptop GPU","16GB",56.6,56.6,56.6],
+        ["GeForce RTX 3070 Ti Laptop GPU","8GB",60.8,60.8,60.8],
+        ["GeForce RTX 3070 Laptop GPU","8GB",55.9,55.9,55.9],
+        ["GeForce RTX 3060 Laptop GPU","6GB",47,47,47],
+        ["GeForce RTX 3050 Ti Laptop GPU","4GB",33.6,33.6,33.6],
+        ["GeForce RTX 3050 Laptop GPU","4GB",30,30,30]
+      ]],
+      ["GeForce RTX 20 Laptop GPU（Notebookcheck参照・相対スコア）", [
+        ["GeForce RTX 2080 Super Laptop GPU","8GB",51,46,35],
+        ["GeForce RTX 2080 Laptop GPU","8GB",48,43,33],
+        ["GeForce RTX 2070 Super Laptop GPU","8GB",45,40,30],
+        ["GeForce RTX 2070 Laptop GPU","8GB",41,36,27],
+        ["GeForce RTX 2060 Laptop GPU","6GB",34,29,20]
+      ]],
+      ["GeForce GTX 16 Laptop GPU（Notebookcheck参照・相対スコア）", [
+        ["GeForce GTX 1660 Ti Laptop GPU","6GB",31,25,17],
+        ["GeForce GTX 1660 Laptop GPU","6GB",27,22,15],
+        ["GeForce GTX 1650 Ti Laptop GPU","4GB",24,19,13],
+        ["GeForce GTX 1650 Laptop GPU","4GB",20.5,16.5,11.5]
+      ]],
+      ["GeForce GTX 10 Laptop GPU（Notebookcheck参照・相対スコア）", [
+        ["GeForce GTX 1080 Laptop GPU","8GB",46,41,32],
+        ["GeForce GTX 1070 Laptop GPU","8GB",37,32,25],
+        ["GeForce GTX 1060 6GB Laptop GPU","6GB",24,20,15],
+        ["GeForce GTX 1060 3GB Laptop GPU","3GB",21.5,18,13],
+        ["GeForce GTX 1050 Ti Laptop GPU","4GB",15,12,8.5],
+        ["GeForce GTX 1050 Laptop GPU","4GB",12,9.5,6.8]
+      ]],
+      ["Radeon RX 7000M/S Laptop GPU（Notebookcheck参照・相対スコア）", [
+        ["Radeon RX 7900M","16GB",76,66,52],
+        ["Radeon RX 7800M XT","16GB",68,59,46],
+        ["Radeon RX 7700S","8GB",48,40,30],
+        ["Radeon RX 7600M XT","8GB",50,42,32],
+        ["Radeon RX 7600M","8GB",44,37,28],
+        ["Radeon RX 7600S","8GB",43,36,27]
+      ]],
+      ["Radeon RX 6000M/S Laptop GPU（Notebookcheck参照・相対スコア）", [
+        ["Radeon RX 6850M XT","12GB",54,46,35],
+        ["Radeon RX 6800M","12GB",52,44,34],
+        ["Radeon RX 6800S","8GB",46,39,30],
+        ["Radeon RX 6700M","10GB",43,36,27],
+        ["Radeon RX 6700S","8GB",40,34,25],
+        ["Radeon RX 6650M XT","8GB",38,32,24],
+        ["Radeon RX 6650M","8GB",36,30,22],
+        ["Radeon RX 6600M","8GB",34,28,20],
+        ["Radeon RX 6600S","4GB",31,26,19],
+        ["Radeon RX 6550M","4GB",23,19,14],
+        ["Radeon RX 6550S","4GB",21,18,13],
+        ["Radeon RX 6500M","4GB",19,16,12],
+        ["Radeon RX 6300M","2GB",14,12,9]
+      ]]
+    ];
+
+    const GAMES = [
+      ["Minecraft (Java版)",[0.7,0.62,0.52]],
+      ["Counter-Strike 2",[0.75,0.65,0.5]],
+      ["Flight Simulator 2024",[0.65,0.55,0.42]],
+      ["Baldur's Gate 3",[0.5,0.4,0.3]],
+      ["Alan Wake 2",[0.3,0.22,0.15]],
+      ["Cyberpunk 2077 (RT)",[0.25,0.18,0.12]]
+    ];
 
     const RESOLUTIONS = ["1080p", "1440p", "4K"];
     const BALANCE_MARGIN = 15;
@@ -2705,5 +3202,5 @@
     renderLauncher("");
     syncAllUI(true);
   </script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61e233e4defe094',t:'MTc5NTkxODg3Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61e233e4defe094',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
