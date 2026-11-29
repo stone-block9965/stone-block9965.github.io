@@ -1,0 +1,3020 @@
+<!doctype html>
+<!-- Minecraft ツールボックス (/mctool/) | stone block -->
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Minecraft ツールボックス | stone block</title>
+  <meta name="description" content="ネザー座標変換・スタック＆シュルカー計算・金床エンチャント最適順序・MOTD＆/tellrawグラデーション生成を1画面で使える Minecraft 実用ツールボックス - stone block" />
+
+  <!-- OGP / Social -->
+  <meta property="og:title" content="Minecraft ツールボックス | stone block" />
+  <meta property="og:description" content="ネザー座標変換・シュルカー計算・金床最適エンチャント順序・MOTDグラデーション生成を1画面に集約！" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://stone-block9965.github.io/mctool/" />
+  <meta property="og:site_name" content="stone block" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Fonts: Expressive Google Sans Flex + Noto Sans JP + Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@6..144,100..1000,0..100&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400..600,0..1,0&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400..600,0..1,0&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Official matraic/m3e (@m3e/web) Material 3 Expressive Web Components -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@m3e/web@2.13.7/dist/all.min.js"></script>
+
+  <style>
+    /* Zero-specificity fallback tokens so <m3e-theme>'s dynamic html{} rules always win */
+    :where(html) {
+      --md-sys-color-primary: #3f5baa;
+      --md-sys-color-on-primary: #ffffff;
+      --md-sys-color-primary-container: #dae2ff;
+      --md-sys-color-on-primary-container: #001849;
+      --md-sys-color-secondary: #535e78;
+      --md-sys-color-on-secondary: #ffffff;
+      --md-sys-color-secondary-container: #d8e2ff;
+      --md-sys-color-on-secondary-container: #101b32;
+      --md-sys-color-tertiary: #006b58;
+      --md-sys-color-on-tertiary: #ffffff;
+      --md-sys-color-tertiary-container: #9ff3dc;
+      --md-sys-color-on-tertiary-container: #002019;
+      --md-sys-color-error: #ba1a1a;
+      --md-sys-color-error-container: #ffdad6;
+      --md-sys-color-on-error-container: #410002;
+      --md-sys-color-surface: #faf8ff;
+      --md-sys-color-surface-container-lowest: #ffffff;
+      --md-sys-color-surface-container-low: #f2f3fc;
+      --md-sys-color-surface-container: #eceef8;
+      --md-sys-color-surface-container-high: #e6e8f2;
+      --md-sys-color-surface-container-highest: #e0e2ec;
+      --md-sys-color-on-surface: #191b23;
+      --md-sys-color-on-surface-variant: #444752;
+      --md-sys-color-outline: #747783;
+      --md-sys-color-outline-variant: #c4c6d3;
+      --md-sys-motion-spring-fast-spatial: cubic-bezier(0.38, 1.21, 0.22, 1);
+      --md-sys-motion-spring-fast-spatial-duration: 350ms;
+      --md-sys-motion-spring-default-spatial: cubic-bezier(0.38, 1.21, 0.22, 1);
+      --md-sys-motion-spring-default-spatial-duration: 500ms;
+      --md-ref-typeface-brand: "Google Sans Flex", "Noto Sans JP", system-ui, sans-serif;
+      --md-ref-typeface-plain: "Google Sans Flex", "Noto Sans JP", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      font-family: "Google Sans Flex", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+      font-variation-settings: "ROND" 50;
+      background-color: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+      transition: background-color 280ms ease, color 280ms ease;
+    }
+
+    m3e-theme {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      width: 100%;
+    }
+
+    body:not(.m3e-ready) main,
+    body:not(.m3e-ready) .topbar-shell,
+    body:not(.m3e-ready) footer {
+      opacity: 0;
+    }
+    body.m3e-ready main,
+    body.m3e-ready .topbar-shell,
+    body.m3e-ready footer {
+      opacity: 1;
+      transition: opacity 220ms ease;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :root {
+      --mc-overworld: #16a34a;
+      --mc-nether: #dc2626;
+      --mc-xp: #65a30d;
+      --mc-enchant: #7c3aed;
+    }
+
+    body.is-dark {
+      --mc-overworld: #4ade80;
+      --mc-nether: #fb7185;
+      --mc-xp: #a3e635;
+      --mc-enchant: #c4b5fd;
+    }
+
+    /* ============================================================
+       SHARED TOP APP BAR
+       ============================================================ */
+    .topbar-shell {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: color-mix(in srgb, var(--md-sys-color-surface) 88%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 40%, transparent);
+    }
+
+    .topbar-inner {
+      width: 100%;
+      max-width: 1640px;
+      margin: 0 auto;
+    }
+
+    m3e-app-bar {
+      --m3e-app-bar-container-color: transparent;
+      --m3e-app-bar-padding-left: clamp(14px, 2vw, 28px);
+      --m3e-app-bar-padding-right: clamp(14px, 2vw, 28px);
+      --m3e-app-bar-small-container-height: 58px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--md-sys-color-on-surface);
+      padding: 4px 10px 4px 4px;
+      border-radius: 999px;
+      transition: background-color 180ms ease;
+    }
+
+    .brand-link:hover {
+      background-color: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      flex: none;
+    }
+
+    .brand-mark m3e-shape {
+      --m3e-shape-size: 34px;
+      --m3e-shape-container-color: var(--md-sys-color-primary-container);
+      position: absolute;
+      inset: 0;
+      transition: transform var(--md-sys-motion-spring-fast-spatial-duration) var(--md-sys-motion-spring-fast-spatial);
+    }
+
+    .brand-link:hover .brand-mark m3e-shape {
+      transform: rotate(22deg) scale(1.08);
+    }
+
+    .brand-mark m3e-icon {
+      position: relative;
+      z-index: 1;
+      color: var(--md-sys-color-on-primary-container);
+      font-size: 18px;
+    }
+
+    .brand-text {
+      font-size: 1.04rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      font-variation-settings: "opsz" 24, "wght" 800, "ROND" 100;
+      white-space: nowrap;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-desktop {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-divider {
+      width: 1px;
+      height: 20px;
+      background-color: color-mix(in srgb, var(--md-sys-color-outline-variant) 65%, transparent);
+      margin: 0 4px;
+    }
+
+    .launcher-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 10px 0 12px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 75%, transparent);
+      background-color: var(--md-sys-color-surface-container-low);
+      color: var(--md-sys-color-on-surface-variant);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease,
+        transform var(--md-sys-motion-spring-fast-spatial-duration) var(--md-sys-motion-spring-fast-spatial);
+    }
+
+    .launcher-pill:hover {
+      background-color: var(--md-sys-color-surface-container);
+      border-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .launcher-pill:active {
+      transform: scale(0.97);
+    }
+
+    .launcher-pill m3e-icon {
+      font-size: 17px;
+      color: var(--md-sys-color-primary);
+    }
+
+    .launcher-kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background-color: var(--md-sys-color-surface-container-highest);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .nav-mobile-btn {
+      display: none;
+    }
+
+    /* ============================================================
+       FLOATING TOAST NOTIFICATION
+       ============================================================ */
+    .mc-toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      z-index: 60;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background-color: var(--md-sys-color-on-surface);
+      color: var(--md-sys-color-surface);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateX(-50%) translateY(10px) scale(0.95);
+      transition: opacity 180ms ease, transform 240ms var(--md-sys-motion-spring-fast-spatial);
+    }
+
+    .mc-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    .mc-toast m3e-icon {
+      font-size: 17px;
+    }
+
+    /* ============================================================
+       MAIN 16:9 WIDESCREEN BENTO LAYOUT
+       ============================================================ */
+    main {
+      width: 100%;
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: clamp(10px, 1.2vw, 16px) clamp(14px, 2vw, 28px) clamp(10px, 1.2vw, 16px);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Compact Expressive Header Strip */
+    .hero-strip {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 46%, transparent);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      isolation: isolate;
+    }
+
+    .hero-strip-decor {
+      position: absolute;
+      right: -28px;
+      top: -42px;
+      z-index: -1;
+      pointer-events: none;
+      --m3e-shape-size: 130px;
+      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-primary-container) 55%, transparent);
+    }
+
+    .hero-strip-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .hero-badge {
+      width: 38px;
+      height: 38px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .hero-badge m3e-shape {
+      position: absolute;
+      inset: 0;
+      --m3e-shape-size: 38px;
+      --m3e-shape-container-color: var(--md-sys-color-primary-container);
+    }
+
+    .hero-badge m3e-icon {
+      position: relative;
+      z-index: 1;
+      font-size: 20px;
+      color: var(--md-sys-color-on-primary-container);
+    }
+
+    .hero-title-wrap {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: clamp(1.16rem, 1.55vw, 1.44rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      font-variation-settings: "opsz" 40, "wght" 900, "ROND" 100;
+    }
+
+    .page-sub {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .hero-strip-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pin-count-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent);
+      background-color: var(--md-sys-color-surface-container-lowest);
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .pin-count-pill:hover {
+      border-color: var(--md-sys-color-primary);
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+    }
+
+    .pin-count-pill m3e-icon {
+      font-size: 16px;
+      color: var(--md-sys-color-primary);
+    }
+
+    /* 2x2 Widescreen Bento Grid */
+    .mc-bento {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .tool-card {
+      position: relative;
+      border-radius: 28px;
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 46%, transparent);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .card-icon {
+      width: 34px;
+      height: 34px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .card-icon m3e-shape {
+      position: absolute;
+      inset: 0;
+      --m3e-shape-size: 34px;
+      --m3e-shape-container-color: var(--md-sys-color-primary-container);
+    }
+
+    .card-icon.is-tertiary m3e-shape {
+      --m3e-shape-container-color: var(--md-sys-color-tertiary-container);
+    }
+
+    .card-icon.is-secondary m3e-shape {
+      --m3e-shape-container-color: color-mix(in srgb, var(--mc-enchant) 20%, var(--md-sys-color-surface-container-highest));
+    }
+
+    .card-icon m3e-icon {
+      position: relative;
+      z-index: 1;
+      font-size: 18px;
+      color: var(--md-sys-color-on-primary-container);
+    }
+
+    .card-icon.is-tertiary m3e-icon {
+      color: var(--md-sys-color-on-tertiary-container);
+    }
+
+    .card-icon.is-secondary m3e-icon {
+      color: var(--mc-enchant);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .card-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background-color: var(--md-sys-color-surface-container-highest);
+      color: var(--md-sys-color-on-surface-variant);
+      white-space: nowrap;
+    }
+
+    /* Segmented Pill Control */
+    .seg-group {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background-color: var(--md-sys-color-surface-container-highest);
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      padding: 4px 11px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--md-sys-color-on-surface-variant);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn.is-on {
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+    }
+
+    /* Mini Pill Action Buttons */
+    .mini-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .mini-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
+      background-color: var(--md-sys-color-surface-container-lowest);
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+
+    .mini-pill:hover {
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border-color: var(--md-sys-color-primary);
+    }
+
+    .mini-pill.is-on {
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      border-color: var(--md-sys-color-primary);
+    }
+
+    .mini-pill m3e-icon {
+      font-size: 14px;
+    }
+
+    /* ============================================================
+       CARD 1: NETHER <-> OVERWORLD COORDINATES
+       ============================================================ */
+    .coord-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 10px;
+      align-items: center;
+    }
+
+    .dim-box {
+      border-radius: 20px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border: 1.5px solid transparent;
+      background-color: var(--md-sys-color-surface-container-lowest);
+    }
+
+    .dim-box.is-ow {
+      border-color: color-mix(in srgb, var(--mc-overworld) 38%, transparent);
+    }
+
+    .dim-box.is-nether {
+      border-color: color-mix(in srgb, var(--mc-nether) 38%, transparent);
+    }
+
+    .dim-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+
+    .dim-head.is-ow { color: var(--mc-overworld); }
+    .dim-head.is-nether { color: var(--mc-nether); }
+
+    .dim-copy-btn {
+      border: none;
+      background: color-mix(in srgb, var(--md-sys-color-surface-container-highest) 75%, transparent);
+      color: var(--md-sys-color-on-surface-variant);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .dim-copy-btn:hover {
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+    }
+
+    .xyz-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .xyz-field {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .xyz-field label {
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: var(--md-sys-color-on-surface-variant);
+      padding-left: 4px;
+    }
+
+    .num-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 8px;
+      border-radius: 12px;
+      border: 1.5px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent);
+      background-color: var(--md-sys-color-surface-container-low);
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      transition: border-color 140ms ease;
+    }
+
+    .num-input:focus {
+      outline: none;
+      border-color: var(--md-sys-color-primary);
+    }
+
+    .coord-mid-icon {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    .coord-mid-icon m3e-icon {
+      font-size: 18px;
+    }
+
+    .coord-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .meta-tile {
+      border-radius: 14px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .meta-k {
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .meta-v {
+      font-size: 0.84rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pin-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pin-name-input {
+      flex: 1;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent);
+      background-color: var(--md-sys-color-surface-container-lowest);
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .pin-name-input:focus {
+      outline: none;
+      border-color: var(--md-sys-color-primary);
+    }
+
+    /* ============================================================
+       CARD 2: STACK & SHULKER CALCULATOR
+       ============================================================ */
+    .stack-top-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .total-input-box {
+      border-radius: 20px;
+      padding: 10px 14px;
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .total-input-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      opacity: 0.82;
+    }
+
+    .total-big-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      font-size: clamp(1.5rem, 2.2vw, 2rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      padding: 0;
+    }
+
+    .reverse-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      border-radius: 20px;
+      padding: 10px 12px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
+      align-items: center;
+    }
+
+    .stack-breakdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .sb-stat {
+      border-radius: 16px;
+      padding: 9px 10px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sb-stat.is-highlight {
+      background-color: var(--md-sys-color-tertiary-container);
+      color: var(--md-sys-color-on-tertiary-container);
+      border-color: color-mix(in srgb, var(--md-sys-color-tertiary) 32%, transparent);
+    }
+
+    .sb-stat-val {
+      font-size: 1.24rem;
+      font-weight: 900;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sb-stat-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      opacity: 0.8;
+    }
+
+    .shulker-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .shulker-bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .shulker-track {
+      height: 10px;
+      border-radius: 999px;
+      background-color: var(--md-sys-color-surface-container-highest);
+      overflow: hidden;
+    }
+
+    .shulker-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--md-sys-color-primary), var(--md-sys-color-tertiary));
+      transition: width 280ms var(--md-sys-motion-spring-fast-spatial);
+    }
+
+    /* ============================================================
+       CARD 3: ANVIL ENCHANTMENT OPTIMIZER
+       ============================================================ */
+    .ench-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .ench-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1.5px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 58%, transparent);
+      background-color: var(--md-sys-color-surface-container-lowest);
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+
+    .ench-chip:hover {
+      border-color: var(--mc-enchant);
+    }
+
+    .ench-chip.is-on {
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border-color: var(--md-sys-color-primary);
+    }
+
+    .ench-chip-lvl {
+      font-size: 0.68rem;
+      font-weight: 900;
+      opacity: 0.8;
+    }
+
+    .anvil-result-box {
+      border-radius: 18px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 44%, transparent);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .anvil-kpi-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .anvil-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .xp-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      background-color: color-mix(in srgb, var(--mc-xp) 18%, var(--md-sys-color-surface-container));
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .xp-badge.is-danger {
+      background-color: var(--md-sys-color-error-container);
+      color: var(--md-sys-color-on-error-container);
+    }
+
+    .anvil-steps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px;
+      max-height: 148px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .anvil-step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 9px;
+      border-radius: 12px;
+      background-color: var(--md-sys-color-surface-container-low);
+      font-size: 0.73rem;
+      font-weight: 700;
+      min-width: 0;
+    }
+
+    .anvil-step-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .anvil-step-cost {
+      flex: none;
+      font-size: 0.7rem;
+      font-weight: 900;
+      color: var(--mc-xp);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .anvil-step-cost.is-danger {
+      color: var(--md-sys-color-error);
+    }
+
+    /* ============================================================
+       CARD 4: MOTD / TELLRAW GRADIENT GENERATOR
+       ============================================================ */
+    .motd-preview {
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 12% 20%, rgba(255, 255, 255, 0.05), transparent 50%),
+        #18181b;
+      border: 1.5px solid #2e2e36;
+      padding: 12px 15px;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+      font-family: "Google Sans Flex", "Noto Sans JP", monospace;
+    }
+
+    .motd-server-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #a1a1aa;
+      margin-bottom: 2px;
+    }
+
+    .motd-ping {
+      color: #4ade80;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .motd-line {
+      font-size: 0.98rem;
+      line-height: 1.38;
+      word-break: break-word;
+      text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.65);
+      min-height: 1.35em;
+    }
+
+    .motd-controls-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .motd-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1.5px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 58%, transparent);
+      background-color: var(--md-sys-color-surface-container-lowest);
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--md-sys-color-primary);
+    }
+
+    .color-pickers {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .color-swatch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 12px;
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent);
+      background-color: var(--md-sys-color-surface-container-lowest);
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--md-sys-color-on-surface-variant);
+      cursor: pointer;
+    }
+
+    .color-swatch-btn input[type="color"] {
+      width: 20px;
+      height: 20px;
+      border: none;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .motd-style-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .motd-output-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .code-box {
+      flex: 1;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 12px;
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 52%, transparent);
+      background-color: var(--md-sys-color-surface-container-lowest);
+      color: var(--md-sys-color-on-surface);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      line-height: 34px;
+      user-select: all;
+    }
+
+    /* ============================================================
+       DARK MODE CONTRAST REFINEMENTS
+       ============================================================ */
+    body.is-dark .total-input-box {
+      background-color: color-mix(in srgb, var(--md-sys-color-primary-container) 32%, var(--md-sys-color-surface-container));
+      color: var(--md-sys-color-on-surface);
+    }
+
+    body.is-dark .sb-stat.is-highlight {
+      background-color: color-mix(in srgb, var(--md-sys-color-tertiary-container) 28%, var(--md-sys-color-surface-container));
+      color: var(--md-sys-color-on-surface);
+    }
+
+    body.is-dark .hero-strip-decor {
+      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-primary) 18%, transparent);
+    }
+
+    /* ============================================================
+       PINNED COORDINATES DIALOG + SHARED QUICK LAUNCHER DIALOG
+       ============================================================ */
+    #pins-dialog,
+    #launcher-dialog {
+      --m3e-dialog-min-width: min(560px, calc(100vw - 32px));
+      --m3e-dialog-max-width: min(600px, calc(100vw - 32px));
+      --m3e-dialog-max-height: min(620px, calc(100dvh - 48px));
+      --m3e-dialog-shape: 28px;
+    }
+
+    .pins-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 380px;
+      overflow-y: auto;
+    }
+
+    .pin-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 45%, transparent);
+    }
+
+    .pin-card-info {
+      min-width: 0;
+    }
+
+    .pin-card-name {
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .pin-card-coords {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--md-sys-color-on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pin-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex: none;
+    }
+
+    .launcher-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .launcher-header m3e-icon {
+      color: var(--md-sys-color-primary);
+    }
+
+    .launcher-search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 14px;
+      height: 48px;
+      border-radius: 16px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 2px solid color-mix(in srgb, var(--md-sys-color-primary) 55%, transparent);
+      margin-bottom: 14px;
+    }
+
+    .launcher-search-box m3e-icon {
+      font-size: 20px;
+      color: var(--md-sys-color-primary);
+      flex: none;
+    }
+
+    .launcher-search-box input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 500;
+    }
+
+    .launcher-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .launcher-group-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--md-sys-color-primary);
+      padding: 8px 10px 4px;
+    }
+
+    .launcher-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 14px;
+      background: transparent;
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 140ms ease;
+    }
+
+    .launcher-item:hover,
+    .launcher-item.is-active {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    .launcher-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .launcher-item-left m3e-icon {
+      font-size: 20px;
+      flex: none;
+      color: var(--md-sys-color-primary);
+    }
+
+    .launcher-item-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .launcher-item-sub {
+      font-size: 0.76rem;
+      opacity: 0.76;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .launcher-empty {
+      text-align: center;
+      padding: 28px 12px;
+      font-size: 0.9rem;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    /* ============================================================
+       SHARED FOOTER
+       ============================================================ */
+    footer {
+      width: 100%;
+      border-top: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
+    }
+
+    .footer-inner {
+      width: 100%;
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: 10px clamp(14px, 2vw, 28px) 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--md-sys-color-primary);
+    }
+
+    /* ============================================================
+       RESPONSIVE BREAKPOINTS
+       ============================================================ */
+    @media (max-width: 1180px) {
+      main {
+        justify-content: flex-start;
+      }
+
+      .mc-bento {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .nav-desktop,
+      .nav-divider,
+      .launcher-pill .launcher-label,
+      .launcher-pill .launcher-kbd {
+        display: none;
+      }
+
+      .launcher-pill {
+        padding: 0;
+        width: 36px;
+        justify-content: center;
+      }
+
+      .nav-mobile-btn {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .coord-pair {
+        grid-template-columns: 1fr;
+      }
+
+      .coord-mid-icon {
+        margin: -4px auto;
+        transform: rotate(90deg);
+      }
+
+      .stack-top-row,
+      .anvil-steps,
+      .motd-controls-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stack-breakdown {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .color-pickers {
+        flex-direction: row;
+      }
+
+      .coord-meta-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tool-card {
+        border-radius: 22px;
+        padding: 14px;
+      }
+
+      .seg-group {
+        border-radius: 16px;
+      }
+
+      .anvil-steps {
+        max-height: none;
+      }
+
+      .shulker-bar-head {
+        flex-direction: column;
+        gap: 2px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Official <m3e-theme> directly under <body> so tokens inject onto <html> -->
+  <m3e-theme id="app-theme" color="#2563EB" variant="expressive" motion="expressive" scheme="auto" strong-focus>
+
+    <!-- Floating Copy / Pin Toast -->
+    <div id="mc-toast" class="mc-toast" aria-live="polite">
+      <m3e-icon variant="rounded" name="check_circle"></m3e-icon>
+      <span id="mc-toast-msg">コピーしました</span>
+    </div>
+
+    <!-- SHARED TOP APP BAR -->
+    <div class="topbar-shell">
+      <div class="topbar-inner">
+        <m3e-app-bar size="small">
+          <a slot="title" class="brand-link" href="/" aria-label="stone block ホーム">
+            <span class="brand-mark" aria-hidden="true">
+              <m3e-shape name="12-sided-cookie"></m3e-shape>
+              <m3e-icon variant="rounded" name="deployed_code" filled></m3e-icon>
+            </span>
+            <span class="brand-text">stone block</span>
+          </a>
+
+          <div slot="trailing-icon" class="topbar-actions">
+            <button
+              type="button"
+              class="launcher-pill"
+              id="open-launcher-btn"
+              aria-label="クイックランチャーを開く (Ctrl+K)"
+            >
+              <m3e-icon variant="rounded" name="search"></m3e-icon>
+              <span class="launcher-label">クイック移動</span>
+              <span class="launcher-kbd" id="kbd-shortcut-label">Ctrl K</span>
+            </button>
+
+            <nav class="nav-desktop" aria-label="メインナビゲーション">
+              <m3e-button variant="tonal" size="small" href="/#works">作ったもの</m3e-button>
+              <m3e-button variant="text" size="small" href="/#all-links">リンク</m3e-button>
+              <m3e-button variant="text" size="small" href="/stats/">Stats</m3e-button>
+              <m3e-button variant="text" size="small" href="/about/">About</m3e-button>
+            </nav>
+
+            <span class="nav-divider" aria-hidden="true"></span>
+
+            <m3e-icon-button id="palette-btn" aria-label="テーマカラーを変更">
+              <m3e-icon variant="rounded" name="palette"></m3e-icon>
+              <m3e-menu-trigger for="palette-menu"></m3e-menu-trigger>
+            </m3e-icon-button>
+            <m3e-tooltip for="palette-btn">テーマカラー</m3e-tooltip>
+
+            <m3e-icon-button id="scheme-btn" variant="tonal" toggle aria-label="ライト／ダークモード切替">
+              <m3e-icon variant="rounded" name="dark_mode"></m3e-icon>
+              <m3e-icon slot="selected" variant="rounded" name="light_mode" filled></m3e-icon>
+            </m3e-icon-button>
+            <m3e-tooltip for="scheme-btn">外観モード</m3e-tooltip>
+
+            <m3e-icon-button class="nav-mobile-btn" id="mobile-nav-btn" aria-label="メニューを開く">
+              <m3e-icon variant="rounded" name="menu"></m3e-icon>
+              <m3e-menu-trigger for="mobile-nav-menu"></m3e-menu-trigger>
+            </m3e-icon-button>
+          </div>
+        </m3e-app-bar>
+      </div>
+    </div>
+
+    <!-- Palette Menu -->
+    <m3e-menu id="palette-menu">
+      <m3e-menu-item data-seed="#2563EB">
+        <m3e-theme-icon slot="icon" color="#2563EB"></m3e-theme-icon>
+        Cobalt（デフォルト）
+      </m3e-menu-item>
+      <m3e-menu-item data-seed="#0F9D58">
+        <m3e-theme-icon slot="icon" color="#0F9D58"></m3e-theme-icon>
+        Emerald
+      </m3e-menu-item>
+      <m3e-menu-item data-seed="#7C3AED">
+        <m3e-theme-icon slot="icon" color="#7C3AED"></m3e-theme-icon>
+        Amethyst
+      </m3e-menu-item>
+      <m3e-menu-item data-seed="#D94E2A">
+        <m3e-theme-icon slot="icon" color="#D94E2A"></m3e-theme-icon>
+        Terracotta
+      </m3e-menu-item>
+    </m3e-menu>
+
+    <!-- Mobile Navigation Menu -->
+    <m3e-menu id="mobile-nav-menu">
+      <m3e-menu-item href="/">
+        <m3e-icon slot="icon" variant="rounded" name="home"></m3e-icon>
+        ホーム
+      </m3e-menu-item>
+      <m3e-menu-item href="/#works">
+        <m3e-icon slot="icon" variant="rounded" name="apps"></m3e-icon>
+        作ったもの
+      </m3e-menu-item>
+      <m3e-menu-item href="/modpack/">
+        <m3e-icon slot="icon" variant="rounded" name="bolt"></m3e-icon>
+        NoSlop Fast
+      </m3e-menu-item>
+      <m3e-menu-item href="/stats/">
+        <m3e-icon slot="icon" variant="rounded" name="bar_chart"></m3e-icon>
+        Stats
+      </m3e-menu-item>
+      <m3e-menu-item href="/about/">
+        <m3e-icon slot="icon" variant="rounded" name="person"></m3e-icon>
+        About
+      </m3e-menu-item>
+    </m3e-menu>
+
+    <!-- MAIN 16:9 WIDESCREEN BENTO -->
+    <main>
+      <!-- Compact Hero Strip -->
+      <section class="hero-strip" aria-label="ツールボックスヘッダー">
+        <m3e-shape class="hero-strip-decor" name="12-sided-cookie" aria-hidden="true"></m3e-shape>
+        <div class="hero-strip-left">
+          <span class="hero-badge" aria-hidden="true">
+            <m3e-shape name="8-leaf-clover"></m3e-shape>
+            <m3e-icon variant="rounded" name="construction"></m3e-icon>
+          </span>
+          <div class="hero-title-wrap">
+            <h1 class="page-title">Minecraft ツールボックス</h1>
+            <span class="page-sub">ネザー座標・シュルカー計算・金床最適手順・MOTDグラデーションを 1 画面で</span>
+          </div>
+        </div>
+
+        <div class="hero-strip-right">
+          <button type="button" class="pin-count-pill" id="open-pins-btn">
+            <m3e-icon variant="rounded" name="push_pin"></m3e-icon>
+            <span>座標メモ (<span id="pin-count">0</span>)</span>
+          </button>
+          <m3e-button variant="tonal" size="small" href="/modpack/">
+            <m3e-icon slot="icon" variant="rounded" name="bolt"></m3e-icon>
+            NoSlop Fast
+          </m3e-button>
+        </div>
+      </section>
+
+      <!-- 2x2 TOOL BENTO -->
+      <div class="mc-bento">
+
+        <!-- ======================================================
+             CARD 1: NETHER <-> OVERWORLD PORTAL & CHUNK CONVERTER
+             ====================================================== -->
+        <section class="tool-card" aria-label="ネザー座標変換・ポータル計算">
+          <div class="card-head">
+            <div class="card-title-group">
+              <span class="card-icon" aria-hidden="true">
+                <m3e-shape name="4-sided-cookie"></m3e-shape>
+                <m3e-icon variant="rounded" name="explore"></m3e-icon>
+              </span>
+              <h2 class="card-title">ネザー ⇔ オーバーワールド座標変換</h2>
+            </div>
+            <span class="card-tag">1 : 8 双方向 / Java準拠</span>
+          </div>
+
+          <div class="coord-pair">
+            <!-- Overworld -->
+            <div class="dim-box is-ow">
+              <div class="dim-head is-ow">
+                <span>オーバーワールド</span>
+                <button type="button" class="dim-copy-btn" id="copy-ow-tp">/tp コピー</button>
+              </div>
+              <div class="xyz-row">
+                <div class="xyz-field">
+                  <label for="ow-x">X</label>
+                  <input id="ow-x" class="num-input" type="number" step="1" value="800" />
+                </div>
+                <div class="xyz-field">
+                  <label for="ow-y">Y</label>
+                  <input id="ow-y" class="num-input" type="number" step="1" value="64" />
+                </div>
+                <div class="xyz-field">
+                  <label for="ow-z">Z</label>
+                  <input id="ow-z" class="num-input" type="number" step="1" value="-400" />
+                </div>
+              </div>
+            </div>
+
+            <div class="coord-mid-icon" aria-hidden="true">
+              <m3e-icon variant="rounded" name="sync_alt"></m3e-icon>
+            </div>
+
+            <!-- Nether -->
+            <div class="dim-box is-nether">
+              <div class="dim-head is-nether">
+                <span>ネザー</span>
+                <button type="button" class="dim-copy-btn" id="copy-ne-tp">/tp コピー</button>
+              </div>
+              <div class="xyz-row">
+                <div class="xyz-field">
+                  <label for="ne-x">X</label>
+                  <input id="ne-x" class="num-input" type="number" step="1" value="100" />
+                </div>
+                <div class="xyz-field">
+                  <label for="ne-y">Y</label>
+                  <input id="ne-y" class="num-input" type="number" step="1" value="64" />
+                </div>
+                <div class="xyz-field">
+                  <label for="ne-z">Z</label>
+                  <input id="ne-z" class="num-input" type="number" step="1" value="-50" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="coord-meta-grid">
+            <div class="meta-tile">
+              <span class="meta-k">チャンク座標 (OW)</span>
+              <span class="meta-v" id="coord-chunk">Chunk 50, -25</span>
+            </div>
+            <div class="meta-tile">
+              <span class="meta-k">リージョンファイル</span>
+              <span class="meta-v" id="coord-region">r.1.-1.mca</span>
+            </div>
+            <div class="meta-tile">
+              <span class="meta-k">原点からの距離 (OW / NE)</span>
+              <span class="meta-v" id="coord-dist">894m / 112m</span>
+            </div>
+          </div>
+
+          <div class="pin-bar">
+            <input
+              id="pin-name-input"
+              class="pin-name-input"
+              type="text"
+              maxlength="28"
+              placeholder="メモ名（例: メイン拠点, エンド要塞, ブレイズTT）"
+            />
+            <m3e-button variant="filled" size="small" id="save-pin-btn">
+              <m3e-icon slot="icon" variant="rounded" name="push_pin"></m3e-icon>
+              メモ保存
+            </m3e-button>
+          </div>
+        </section>
+
+        <!-- ======================================================
+             CARD 2: STACK & SHULKER BOX CALCULATOR
+             ====================================================== -->
+        <section class="tool-card" aria-label="スタック＆シュルカー計算機">
+          <div class="card-head">
+            <div class="card-title-group">
+              <span class="card-icon is-tertiary" aria-hidden="true">
+                <m3e-shape name="7-sided-cookie"></m3e-shape>
+                <m3e-icon variant="rounded" name="inventory_2"></m3e-icon>
+              </span>
+              <h2 class="card-title">スタック &amp; シュルカー計算機</h2>
+            </div>
+
+            <div class="seg-group" role="group" aria-label="1スタック上限">
+              <button type="button" class="seg-btn is-on" data-stacksize="64">64個 / st</button>
+              <button type="button" class="seg-btn" data-stacksize="16">16個 / st</button>
+              <button type="button" class="seg-btn" data-stacksize="1">1個 / st</button>
+            </div>
+          </div>
+
+          <div class="stack-top-row">
+            <div class="total-input-box">
+              <label class="total-input-label" for="stack-total-input">合計アイテム数（直接入力可）</label>
+              <input id="stack-total-input" class="total-big-input" type="number" min="0" max="99999999" value="2500" />
+            </div>
+
+            <div class="reverse-grid" aria-label="シュルカー・スタックから逆算">
+              <div class="xyz-field">
+                <label for="rev-sb">シュルカー (SB)</label>
+                <input id="rev-sb" class="num-input" type="number" min="0" value="1" />
+              </div>
+              <div class="xyz-field">
+                <label for="rev-st">スタック (st)</label>
+                <input id="rev-st" class="num-input" type="number" min="0" value="12" />
+              </div>
+              <div class="xyz-field">
+                <label for="rev-rem">端数 (個)</label>
+                <input id="rev-rem" class="num-input" type="number" min="0" value="4" />
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-breakdown">
+            <div class="sb-stat">
+              <span class="sb-stat-val" id="sb-lc">0.72</span>
+              <span class="sb-stat-label">ラージチェスト (54枠)</span>
+            </div>
+            <div class="sb-stat is-highlight">
+              <span class="sb-stat-val" id="sb-boxes">1 SB</span>
+              <span class="sb-stat-label">満杯シュルカー (27枠)</span>
+            </div>
+            <div class="sb-stat">
+              <span class="sb-stat-val" id="sb-stacks">39 st</span>
+              <span class="sb-stat-label">総スタック数</span>
+            </div>
+            <div class="sb-stat">
+              <span class="sb-stat-val" id="sb-rem">+4 個</span>
+              <span class="sb-stat-label">余り個数</span>
+            </div>
+          </div>
+
+          <div class="shulker-bar-wrap">
+            <div class="shulker-bar-head">
+              <span id="shulker-progress-label">次のシュルカー充填率: 44.6%（満杯まであと 956 個）</span>
+              <span id="shulker-slots-label">必要スロット: 40 枠</span>
+            </div>
+            <div class="shulker-track">
+              <div class="shulker-fill" id="shulker-fill"></div>
+            </div>
+          </div>
+
+          <div class="mini-pills" aria-label="クイックプリセット">
+            <button type="button" class="mini-pill" data-stack-set="256">1チャンク床 (256)</button>
+            <button type="button" class="mini-pill" data-stack-set="164">フルビーコン (164)</button>
+            <button type="button" class="mini-pill" data-stack-set="1476">ビーコン鉱石 (1,476)</button>
+            <button type="button" class="mini-pill" data-stack-add="64">+1 st</button>
+            <button type="button" class="mini-pill" data-stack-add="1728">+1 SB</button>
+            <button type="button" class="mini-pill" id="copy-stack-btn">
+              <m3e-icon variant="rounded" name="content_copy"></m3e-icon>
+              内訳コピー
+            </button>
+          </div>
+        </section>
+
+        <!-- ======================================================
+             CARD 3: ANVIL OPTIMAL ENCHANTMENT ORDER CALCULATOR
+             ====================================================== -->
+        <section class="tool-card" aria-label="金床エンチャント最適順序計算">
+          <div class="card-head">
+            <div class="card-title-group">
+              <span class="card-icon is-secondary" aria-hidden="true">
+                <m3e-shape name="soft-burst"></m3e-shape>
+                <m3e-icon variant="rounded" name="auto_fix_high"></m3e-icon>
+              </span>
+              <h2 class="card-title">金床エンチャント最適順序</h2>
+            </div>
+
+            <div class="seg-group" id="gear-tabs" role="group" aria-label="装備種類">
+              <button type="button" class="seg-btn is-on" data-gear="sword">剣</button>
+              <button type="button" class="seg-btn" data-gear="pickaxe">ツルハシ</button>
+              <button type="button" class="seg-btn" data-gear="axe">斧</button>
+              <button type="button" class="seg-btn" data-gear="bow">弓</button>
+              <button type="button" class="seg-btn" data-gear="helmet">頭</button>
+              <button type="button" class="seg-btn" data-gear="boots">靴</button>
+              <button type="button" class="seg-btn" data-gear="mace">メイス</button>
+              <button type="button" class="seg-btn" data-gear="elytra">エリトラ</button>
+            </div>
+          </div>
+
+          <div class="ench-chips" id="ench-chips" aria-label="付与するエンチャント選択"></div>
+
+          <div class="anvil-result-box">
+            <div class="anvil-kpi-row">
+              <div class="anvil-badges">
+                <span class="xp-badge" id="anvil-total-badge">合計: 0 Lv</span>
+                <span class="xp-badge" id="anvil-max-badge">最大単発: 0 Lv（安全）</span>
+              </div>
+              <div class="mini-pills">
+                <button type="button" class="mini-pill" id="ench-select-max">最強フル構成</button>
+                <button type="button" class="mini-pill" id="ench-clear">クリア</button>
+                <button type="button" class="mini-pill" id="copy-anvil-btn">
+                  <m3e-icon variant="rounded" name="content_copy"></m3e-icon>
+                  手順コピー
+                </button>
+              </div>
+            </div>
+
+            <div class="anvil-steps" id="anvil-steps"></div>
+          </div>
+        </section>
+
+        <!-- ======================================================
+             CARD 4: MOTD / TELLRAW GRADIENT GENERATOR
+             ====================================================== -->
+        <section class="tool-card" aria-label="MOTD・/tellraw グラデーション生成">
+          <div class="card-head">
+            <div class="card-title-group">
+              <span class="card-icon" aria-hidden="true">
+                <m3e-shape name="4-leaf-clover"></m3e-shape>
+                <m3e-icon variant="rounded" name="palette"></m3e-icon>
+              </span>
+              <h2 class="card-title">MOTD &amp; /tellraw グラデーション</h2>
+            </div>
+
+            <div class="seg-group" id="motd-format-tabs" role="group" aria-label="出力形式">
+              <button type="button" class="seg-btn is-on" data-fmt="tellraw">/tellraw</button>
+              <button type="button" class="seg-btn" data-fmt="minimessage">MiniMessage</button>
+              <button type="button" class="seg-btn" data-fmt="motd">server.properties</button>
+            </div>
+          </div>
+
+          <!-- Minecraft Server List Style Preview -->
+          <div class="motd-preview" aria-label="Minecraft 表示プレビュー">
+            <div class="motd-server-meta">
+              <span>Minecraft Server</span>
+              <span class="motd-ping">20/20 &middot; 12ms</span>
+            </div>
+            <div class="motd-line" id="motd-preview-1"></div>
+            <div class="motd-line" id="motd-preview-2"></div>
+          </div>
+
+          <div class="motd-controls-grid">
+            <div class="motd-inputs">
+              <input id="motd-line1" class="text-input" type="text" maxlength="60" value="stone block Survival Server" placeholder="1行目のテキスト" />
+              <input id="motd-line2" class="text-input" type="text" maxlength="60" value="NoSlop Fast 対応 · Java 1.21+" placeholder="2行目のテキスト（空でもOK）" />
+            </div>
+
+            <div class="color-pickers">
+              <label class="color-swatch-btn">
+                <input id="grad-start" type="color" value="#38bdf8" />
+                <span>開始色</span>
+              </label>
+              <label class="color-swatch-btn">
+                <input id="grad-end" type="color" value="#a855f7" />
+                <span>終了色</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="motd-style-row">
+            <div class="mini-pills" aria-label="グラデーションプリセット">
+              <button type="button" class="mini-pill" data-grad="#38bdf8,#a855f7">ダイヤ紫</button>
+              <button type="button" class="mini-pill" data-grad="#4ade80,#06b6d4">エメラルド</button>
+              <button type="button" class="mini-pill" data-grad="#fb923c,#ef4444">ネザー炎</button>
+              <button type="button" class="mini-pill" data-grad="#f472b6,#facc15">サンセット</button>
+              <button type="button" class="mini-pill" data-grad="#2563eb,#14b8a6">Cobalt</button>
+            </div>
+
+            <div class="mini-pills" aria-label="文字装飾">
+              <button type="button" class="mini-pill is-on" data-style="bold">太字</button>
+              <button type="button" class="mini-pill" data-style="italic">斜体</button>
+              <button type="button" class="mini-pill" data-style="underlined">下線</button>
+            </div>
+          </div>
+
+          <div class="motd-output-row">
+            <div class="code-box" id="motd-output-code" title="クリックで選択"></div>
+            <m3e-button variant="filled" size="small" id="copy-motd-btn">
+              <m3e-icon slot="icon" variant="rounded" name="content_copy"></m3e-icon>
+              コピー
+            </m3e-button>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- SHARED FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <span>&copy; stone block 2026 &middot; Minecraft ツールボックス</span>
+        <div class="footer-links">
+          <a href="/">ホーム</a>
+          <a href="/modpack/">NoSlop Fast</a>
+          <a href="/stats/">Stats</a>
+          <a href="/about/">About</a>
+          <button type="button" id="footer-open-launcher-btn">クイック移動 (Ctrl+K)</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- PINNED COORDINATES DIALOG -->
+    <m3e-dialog id="pins-dialog" aria-label="保存した座標メモ一覧">
+      <div slot="header" class="launcher-header">
+        <m3e-icon variant="rounded" name="push_pin" filled></m3e-icon>
+        <span>保存した座標メモ</span>
+      </div>
+
+      <div class="pins-list" id="pins-list"></div>
+
+      <div slot="actions">
+        <m3e-button variant="text" size="small" id="clear-pins-btn">すべて削除</m3e-button>
+        <m3e-button variant="tonal" size="small">
+          <m3e-dialog-action>閉じる</m3e-dialog-action>
+        </m3e-button>
+      </div>
+    </m3e-dialog>
+
+    <!-- SHARED QUICK LAUNCHER DIALOG (Ctrl + K) -->
+    <m3e-dialog id="launcher-dialog" aria-label="クイック移動ランチャー">
+      <div slot="header" class="launcher-header">
+        <m3e-icon variant="rounded" name="bolt" filled></m3e-icon>
+        <span>クイック移動</span>
+      </div>
+
+      <div>
+        <div class="launcher-search-box">
+          <m3e-icon variant="rounded" name="search"></m3e-icon>
+          <input
+            id="launcher-input"
+            type="search"
+            placeholder="ページ・作品・SNS・テーマを検索..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+        <div class="launcher-list" id="launcher-list" role="listbox" aria-label="移動先候補"></div>
+      </div>
+
+      <div slot="actions">
+        <m3e-button variant="text" size="small">
+          <m3e-dialog-action>閉じる</m3e-dialog-action>
+        </m3e-button>
+      </div>
+    </m3e-dialog>
+
+  </m3e-theme>
+
+  <script>
+    /* ============================================================
+       SHARED THEME, TOAST & CLIPBOARD HELPERS
+       ============================================================ */
+    const themeEl = document.getElementById("app-theme");
+    const schemeBtn = document.getElementById("scheme-btn");
+    const paletteMenu = document.getElementById("palette-menu");
+    const launcherDialog = document.getElementById("launcher-dialog");
+    const launcherInput = document.getElementById("launcher-input");
+    const launcherList = document.getElementById("launcher-list");
+    const pinsDialog = document.getElementById("pins-dialog");
+
+    const THEME_SEED_KEY = "stoneblock-m3e-seed";
+    const THEME_SCHEME_KEY = "stoneblock-m3e-scheme";
+    const PINS_STORAGE_KEY = "stoneblock-mctool-pins-v1";
+
+    function syncThemeUI() {
+      if (!themeEl) return;
+      const dark = Boolean(themeEl.isDark);
+      document.body.classList.toggle("is-dark", dark);
+      if (schemeBtn) schemeBtn.selected = dark;
+    }
+
+    function setThemeColor(hex) {
+      if (!themeEl) return;
+      themeEl.setAttribute("color", hex);
+      try { localStorage.setItem(THEME_SEED_KEY, hex); } catch {}
+    }
+
+    function toggleDarkMode() {
+      if (!themeEl) return;
+      const next = themeEl.isDark ? "light" : "dark";
+      themeEl.setAttribute("scheme", next);
+      try { localStorage.setItem(THEME_SCHEME_KEY, next); } catch {}
+      requestAnimationFrame(syncThemeUI);
+    }
+
+    try {
+      const savedSeed = localStorage.getItem(THEME_SEED_KEY);
+      if (savedSeed) themeEl.setAttribute("color", savedSeed);
+      const savedScheme = localStorage.getItem(THEME_SCHEME_KEY);
+      if (savedScheme === "light" || savedScheme === "dark") {
+        themeEl.setAttribute("scheme", savedScheme);
+      }
+    } catch {}
+
+    customElements.whenDefined("m3e-theme").then(() => {
+      document.body.classList.add("m3e-ready");
+      syncThemeUI();
+    });
+    setTimeout(() => document.body.classList.add("m3e-ready"), 900);
+
+    themeEl?.addEventListener("change", syncThemeUI);
+    schemeBtn?.addEventListener("click", toggleDarkMode);
+
+    paletteMenu?.addEventListener("click", (e) => {
+      const item = e.target.closest("m3e-menu-item[data-seed]");
+      if (item) setThemeColor(item.getAttribute("data-seed"));
+    });
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("mc-toast");
+      const msgEl = document.getElementById("mc-toast-msg");
+      if (!el || !msgEl) return;
+      msgEl.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 1900);
+    }
+
+    async function copyText(text, label = "コピーしました") {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      showToast(label);
+    }
+
+    /* ============================================================
+       MODULE 1: NETHER <-> OVERWORLD COORDINATES & PINNED NOTES
+       ============================================================ */
+    const owX = document.getElementById("ow-x");
+    const owY = document.getElementById("ow-y");
+    const owZ = document.getElementById("ow-z");
+    const neX = document.getElementById("ne-x");
+    const neY = document.getElementById("ne-y");
+    const neZ = document.getElementById("ne-z");
+
+    function numVal(input) {
+      const n = Number(input.value);
+      return Number.isFinite(n) ? Math.trunc(n) : 0;
+    }
+
+    function updateCoordMeta() {
+      const x = numVal(owX);
+      const z = numVal(owZ);
+      const nx = numVal(neX);
+      const nz = numVal(neZ);
+
+      const cx = Math.floor(x / 16);
+      const cz = Math.floor(z / 16);
+      const rx = Math.floor(cx / 32);
+      const rz = Math.floor(cz / 32);
+      const distOw = Math.round(Math.hypot(x, z));
+      const distNe = Math.round(Math.hypot(nx, nz));
+
+      document.getElementById("coord-chunk").textContent = `Chunk ${cx}, ${cz}`;
+      document.getElementById("coord-region").textContent = `r.${rx}.${rz}.mca`;
+      document.getElementById("coord-dist").textContent = `${distOw.toLocaleString()}m / ${distNe.toLocaleString()}m`;
+    }
+
+    function syncFromOverworld() {
+      const x = numVal(owX);
+      const y = numVal(owY);
+      const z = numVal(owZ);
+      neX.value = Math.floor(x / 8);
+      neY.value = y;
+      neZ.value = Math.floor(z / 8);
+      updateCoordMeta();
+    }
+
+    function syncFromNether() {
+      const x = numVal(neX);
+      const y = numVal(neY);
+      const z = numVal(neZ);
+      owX.value = x * 8;
+      owY.value = y;
+      owZ.value = z * 8;
+      updateCoordMeta();
+    }
+
+    [owX, owY, owZ].forEach((el) => el.addEventListener("input", syncFromOverworld));
+    [neX, neY, neZ].forEach((el) => el.addEventListener("input", syncFromNether));
+
+    document.getElementById("copy-ow-tp").addEventListener("click", () => {
+      const cmd = `/tp @s ${numVal(owX)} ${numVal(owY)} ${numVal(owZ)}`;
+      copyText(cmd, `コピー: ${cmd}`);
+    });
+
+    document.getElementById("copy-ne-tp").addEventListener("click", () => {
+      const cmd = `/tp @s ${numVal(neX)} ${numVal(neY)} ${numVal(neZ)}`;
+      copyText(cmd, `コピー: ${cmd}`);
+    });
+
+    // Coordinate Pin Storage
+    let savedPins = [];
+    try {
+      const raw = localStorage.getItem(PINS_STORAGE_KEY);
+      if (raw) savedPins = JSON.parse(raw);
+    } catch {}
+
+    function persistPins() {
+      try { localStorage.setItem(PINS_STORAGE_KEY, JSON.stringify(savedPins)); } catch {}
+      document.getElementById("pin-count").textContent = String(savedPins.length);
+      renderPinsDialog();
+    }
+
+    function renderPinsDialog() {
+      const list = document.getElementById("pins-list");
+      if (!list) return;
+      if (!savedPins.length) {
+        list.innerHTML = `<div class="launcher-empty">まだ保存された座標メモがありません。<br>座標変換カードの「メモ保存」から追加できます。</div>`;
+        return;
+      }
+      list.innerHTML = "";
+      savedPins.forEach((pin, idx) => {
+        const card = document.createElement("div");
+        card.className = "pin-card";
+
+        const info = document.createElement("div");
+        info.className = "pin-card-info";
+        const nameEl = document.createElement("div");
+        nameEl.className = "pin-card-name";
+        nameEl.textContent = pin.name;
+        const coordEl = document.createElement("div");
+        coordEl.className = "pin-card-coords";
+        coordEl.textContent = `OW (${pin.ox}, ${pin.oy}, ${pin.oz}) · NE (${pin.nx}, ${pin.ny}, ${pin.nz})`;
+        info.append(nameEl, coordEl);
+
+        const actions = document.createElement("div");
+        actions.className = "pin-card-actions";
+
+        const loadBtn = document.createElement("button");
+        loadBtn.type = "button";
+        loadBtn.className = "mini-pill";
+        loadBtn.textContent = "読込";
+        loadBtn.addEventListener("click", () => {
+          owX.value = pin.ox;
+          owY.value = pin.oy;
+          owZ.value = pin.oz;
+          syncFromOverworld();
+          pinsDialog.hide();
+          showToast(`「${pin.name}」を読み込みました`);
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "mini-pill";
+        delBtn.textContent = "削除";
+        delBtn.addEventListener("click", () => {
+          savedPins.splice(idx, 1);
+          persistPins();
+        });
+
+        actions.append(loadBtn, delBtn);
+        card.append(info, actions);
+        list.appendChild(card);
+      });
+    }
+
+    document.getElementById("save-pin-btn").addEventListener("click", () => {
+      const nameInput = document.getElementById("pin-name-input");
+      const name = nameInput.value.trim() || `地点 #${savedPins.length + 1}`;
+      savedPins.unshift({
+        name,
+        ox: numVal(owX),
+        oy: numVal(owY),
+        oz: numVal(owZ),
+        nx: numVal(neX),
+        ny: numVal(neY),
+        nz: numVal(neZ),
+      });
+      if (savedPins.length > 30) savedPins.pop();
+      nameInput.value = "";
+      persistPins();
+      showToast(`「${name}」を座標メモに保存しました`);
+    });
+
+    document.getElementById("open-pins-btn").addEventListener("click", () => {
+      renderPinsDialog();
+      pinsDialog.show();
+    });
+
+    document.getElementById("clear-pins-btn").addEventListener("click", () => {
+      savedPins = [];
+      persistPins();
+      showToast("座標メモをすべて削除しました");
+    });
+
+    /* ============================================================
+       MODULE 2: STACK & SHULKER BOX CALCULATOR
+       ============================================================ */
+    let stackSize = 64;
+    const stackTotalInput = document.getElementById("stack-total-input");
+    const revSb = document.getElementById("rev-sb");
+    const revSt = document.getElementById("rev-st");
+    const revRem = document.getElementById("rev-rem");
+
+    function getStackTotal() {
+      const n = Number(stackTotalInput.value);
+      return Number.isFinite(n) && n >= 0 ? Math.min(99999999, Math.floor(n)) : 0;
+    }
+
+    function renderStackFromTotal(syncReverse = true) {
+      const total = getStackTotal();
+      const perSb = stackSize * 27;
+      const perLc = stackSize * 54;
+
+      const fullSb = Math.floor(total / perSb);
+      const afterSb = total % perSb;
+      const stInSb = Math.floor(afterSb / stackSize);
+      const rem = afterSb % stackSize;
+
+      const totalStacks = Math.floor(total / stackSize);
+      const totalSlots = Math.ceil(total / stackSize);
+      const lcCount = total / perLc;
+
+      if (syncReverse) {
+        revSb.value = fullSb;
+        revSt.value = stInSb;
+        revRem.value = rem;
+      }
+
+      document.getElementById("sb-lc").textContent = lcCount >= 100 ? lcCount.toFixed(1) : lcCount.toFixed(2);
+      document.getElementById("sb-boxes").textContent = `${fullSb.toLocaleString()} SB`;
+      document.getElementById("sb-stacks").textContent = `${totalStacks.toLocaleString()} st`;
+      document.getElementById("sb-rem").textContent = `+${rem} 個`;
+
+      const pct = total === 0 ? 0 : afterSb === 0 ? 100 : (afterSb / perSb) * 100;
+      const needForFull = afterSb === 0 ? (total === 0 ? perSb : 0) : perSb - afterSb;
+
+      document.getElementById("shulker-fill").style.width = `${pct.toFixed(1)}%`;
+      document.getElementById("shulker-progress-label").textContent =
+        needForFull === 0
+          ? `シュルカーちょうど満杯！（${fullSb} 箱）`
+          : `次のシュルカー充填率: ${pct.toFixed(1)}%（満杯まであと ${needForFull.toLocaleString()} 個）`;
+      document.getElementById("shulker-slots-label").textContent = `必要スロット: ${totalSlots.toLocaleString()} 枠`;
+    }
+
+    function renderStackFromReverse() {
+      const sb = Math.max(0, Math.floor(Number(revSb.value) || 0));
+      const st = Math.max(0, Math.floor(Number(revSt.value) || 0));
+      const r = Math.max(0, Math.floor(Number(revRem.value) || 0));
+      const total = sb * (stackSize * 27) + st * stackSize + r;
+      stackTotalInput.value = total;
+      renderStackFromTotal(false);
+    }
+
+    stackTotalInput.addEventListener("input", () => renderStackFromTotal(true));
+    [revSb, revSt, revRem].forEach((el) => el.addEventListener("input", renderStackFromReverse));
+
+    document.querySelectorAll("[data-stacksize]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        stackSize = Number(btn.dataset.stacksize);
+        document.querySelectorAll("[data-stacksize]").forEach((b) =>
+          b.classList.toggle("is-on", Number(b.dataset.stacksize) === stackSize)
+        );
+        renderStackFromTotal(true);
+      });
+    });
+
+    document.querySelectorAll("[data-stack-set]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        stackTotalInput.value = Number(btn.dataset.stackSet);
+        renderStackFromTotal(true);
+      });
+    });
+
+    document.querySelectorAll("[data-stack-add]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const delta = btn.dataset.stackAdd === "64" ? stackSize : stackSize * 27;
+        stackTotalInput.value = getStackTotal() + delta;
+        renderStackFromTotal(true);
+      });
+    });
+
+    document.getElementById("copy-stack-btn").addEventListener("click", () => {
+      const total = getStackTotal();
+      const perSb = stackSize * 27;
+      const sb = Math.floor(total / perSb);
+      const st = Math.floor((total % perSb) / stackSize);
+      const r = total % stackSize;
+      const txt = `${total.toLocaleString()}個 (${stackSize}/st) = ${sb} SB + ${st} st + ${r}個`;
+      copyText(txt, `コピー: ${txt}`);
+    });
+
+    /* ============================================================
+       MODULE 3: JAVA EDITION ANVIL OPTIMAL ENCHANTMENT ORDER (EXACT DP)
+       ============================================================ */
+    const ROMAN = ["", "I", "II", "III", "IV", "V"];
+
+    // Book multiplier & max level strictly following Minecraft Java Edition wiki
+    const ENCHANTS = {
+      sharpness:      { name: "ダメージ増加",   max: 5, mult: 1, group: "dmg" },
+      smite:          { name: "アンデッド特効", max: 5, mult: 1, group: "dmg" },
+      bane:           { name: "虫特効",         max: 5, mult: 1, group: "dmg" },
+      looting:        { name: "ドロップ増加",   max: 3, mult: 2 },
+      sweeping:       { name: "範囲ダメージ増", max: 3, mult: 2 },
+      fire_aspect:    { name: "火属性",         max: 2, mult: 2 },
+      knockback:      { name: "ノックバック",   max: 2, mult: 1 },
+      unbreaking:     { name: "耐久力",         max: 3, mult: 1 },
+      mending:        { name: "修繕",           max: 1, mult: 2, group: "bow_mend" },
+      efficiency:     { name: "効率強化",       max: 5, mult: 1 },
+      fortune:        { name: "幸運",           max: 3, mult: 2, group: "mine" },
+      silk_touch:     { name: "シルクタッチ",   max: 1, mult: 4, group: "mine" },
+      power:          { name: "射撃ダメージ増", max: 5, mult: 1 },
+      punch:          { name: "パンチ",         max: 2, mult: 2 },
+      flame:          { name: "フレイム",       max: 1, mult: 2 },
+      infinity:       { name: "無限",           max: 1, mult: 4, group: "bow_mend" },
+      protection:     { name: "ダメージ軽減",   max: 4, mult: 1, group: "prot" },
+      fire_prot:      { name: "火炎耐性",       max: 4, mult: 1, group: "prot" },
+      respiration:    { name: "水中呼吸",       max: 3, mult: 2 },
+      aqua_affinity:  { name: "水中採掘",       max: 1, mult: 2 },
+      thorns:         { name: "棘の鎧",         max: 3, mult: 4 },
+      feather:        { name: "落下軽減",       max: 4, mult: 1 },
+      depth_strider:  { name: "水中歩行",       max: 3, mult: 2, group: "walk" },
+      frost_walker:   { name: "氷渡り",         max: 2, mult: 2, group: "walk" },
+      soul_speed:     { name: "ソウルスピード", max: 3, mult: 4 },
+      density:        { name: "重撃",           max: 5, mult: 1, group: "mace_dmg" },
+      breach:         { name: "防具貫通",       max: 4, mult: 2, group: "mace_dmg" },
+      wind_burst:     { name: "ウィンドバースト", max: 3, mult: 2 },
+    };
+
+    const GEAR_CONFIG = {
+      sword: {
+        label: "剣",
+        list: ["sharpness", "smite", "looting", "sweeping", "fire_aspect", "knockback", "unbreaking", "mending"],
+        preset: ["sharpness", "looting", "sweeping", "fire_aspect", "unbreaking", "mending"],
+      },
+      pickaxe: {
+        label: "ツルハシ",
+        list: ["efficiency", "fortune", "silk_touch", "unbreaking", "mending"],
+        preset: ["efficiency", "fortune", "unbreaking", "mending"],
+      },
+      axe: {
+        label: "斧",
+        list: ["efficiency", "sharpness", "smite", "fortune", "silk_touch", "unbreaking", "mending"],
+        preset: ["efficiency", "sharpness", "silk_touch", "unbreaking", "mending"],
+      },
+      bow: {
+        label: "弓",
+        list: ["power", "punch", "flame", "unbreaking", "mending", "infinity"],
+        preset: ["power", "punch", "flame", "unbreaking", "mending"],
+      },
+      helmet: {
+        label: "ヘルメット",
+        list: ["protection", "fire_prot", "respiration", "aqua_affinity", "thorns", "unbreaking", "mending"],
+        preset: ["protection", "respiration", "aqua_affinity", "unbreaking", "mending"],
+      },
+      boots: {
+        label: "ブーツ",
+        list: ["protection", "feather", "depth_strider", "frost_walker", "soul_speed", "thorns", "unbreaking", "mending"],
+        preset: ["protection", "feather", "depth_strider", "soul_speed", "unbreaking", "mending"],
+      },
+      mace: {
+        label: "メイス",
+        list: ["density", "breach", "wind_burst", "fire_aspect", "unbreaking", "mending"],
+        preset: ["density", "wind_burst", "fire_aspect", "unbreaking", "mending"],
+      },
+      elytra: {
+        label: "エリトラ",
+        list: ["unbreaking", "mending"],
+        preset: ["unbreaking", "mending"],
+      },
+    };
+
+    let activeGear = "sword";
+    let selectedEnchants = new Set(GEAR_CONFIG.sword.preset);
+    let lastAnvilCopyText = "";
+
+    function enchantLabel(id) {
+      const e = ENCHANTS[id];
+      return e.max > 1 ? `${e.name} ${ROMAN[e.max]}` : e.name;
+    }
+
+    function solveAnvilOptimal(gearLabel, enchIds) {
+      // Node 0 = base gear item (cost 0, cannot be sacrifice); Nodes 1..k = enchant books
+      const items = [
+        { name: gearLabel, cost: 0, isGear: true },
+        ...enchIds.map((id) => ({
+          name: enchantLabel(id),
+          cost: ENCHANTS[id].max * ENCHANTS[id].mult,
+          isGear: false,
+        })),
+      ];
+      const n = items.length;
+      if (n <= 1) return { total: 0, maxStep: 0, steps: [] };
+
+      const fullMask = (1 << n) - 1;
+      // dp[mask] = Map<priorWorkCount, { maxStep, total, leftMask, leftP, rightMask, rightP, stepCost, enchCostSum }>
+      const dp = Array.from({ length: 1 << n }, () => new Map());
+      const maskCost = new Int32Array(1 << n);
+
+      for (let mask = 1; mask <= fullMask; mask++) {
+        const lsb = mask & -mask;
+        const idx = Math.clz32(lsb) ^ 31;
+        maskCost[mask] = maskCost[mask ^ lsb] + items[idx].cost;
+      }
+
+      for (let i = 0; i < n; i++) {
+        dp[1 << i].set(0, {
+          maxStep: 0,
+          total: 0,
+          stepCost: 0,
+          leaf: i,
+        });
+      }
+
+      // Iterate masks by increasing popcount
+      const masksBySize = Array.from({ length: n + 1 }, () => []);
+      for (let mask = 1; mask <= fullMask; mask++) {
+        let c = 0, x = mask;
+        while (x) { x &= x - 1; c++; }
+        masksBySize[c].push(mask);
+      }
+
+      for (let size = 2; size <= n; size++) {
+        for (const mask of masksBySize[size]) {
+          const hasGear = (mask & 1) !== 0;
+          const map = dp[mask];
+
+          for (let sub = (mask - 1) & mask; sub > 0; sub = (sub - 1) & mask) {
+            const other = mask ^ sub;
+            // Gear MUST be on the left (target); books can be ordered either way
+            if (hasGear && (sub & 1) === 0) continue;
+
+            const leftMap = dp[sub];
+            const rightMap = dp[other];
+            if (!leftMap.size || !rightMap.size) continue;
+
+            const rightEnchCost = maskCost[other];
+
+            for (const [lp, lState] of leftMap.entries()) {
+              for (const [rp, rState] of rightMap.entries()) {
+                const penalty = ((1 << lp) - 1) + ((1 << rp) - 1);
+                const stepCost = penalty + rightEnchCost;
+                const newP = Math.max(lp, rp) + 1;
+                const newMax = Math.max(lState.maxStep, rState.maxStep, stepCost);
+                const newTotal = lState.total + rState.total + stepCost;
+
+                const prev = map.get(newP);
+                if (
+                  !prev ||
+                  newMax < prev.maxStep ||
+                  (newMax === prev.maxStep && newTotal < prev.total)
+                ) {
+                  map.set(newP, {
+                    maxStep: newMax,
+                    total: newTotal,
+                    stepCost,
+                    leftMask: sub,
+                    leftP: lp,
+                    rightMask: other,
+                    rightP: rp,
+                  });
+                }
+              }
+            }
+          }
+        }
+      }
+
+      let bestP = -1;
+      let best = null;
+      for (const [p, st] of dp[fullMask].entries()) {
+        if (
+          !best ||
+          st.maxStep < best.maxStep ||
+          (st.maxStep === best.maxStep && st.total < best.total)
+        ) {
+          best = st;
+          bestP = p;
+        }
+      }
+
+      const steps = [];
+      let bookCounter = 0;
+      let gearStep = 0;
+      const circled = ["", "①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧"];
+
+      function reconstruct(mask, p) {
+        const node = dp[mask].get(p);
+        if (node.leaf !== undefined) {
+          return items[node.leaf].name;
+        }
+        const leftName = reconstruct(node.leftMask, node.leftP);
+        const rightName = reconstruct(node.rightMask, node.rightP);
+        const isFinal = mask === fullMask;
+        let outName;
+        if (mask & 1) {
+          gearStep += 1;
+          outName = isFinal ? `完成${gearLabel}` : `${gearLabel}${circled[gearStep] || gearStep}`;
+        } else {
+          bookCounter += 1;
+          outName = `書#${bookCounter}`;
+        }
+        steps.push({ left: leftName, right: rightName, out: outName, isBook: (mask & 1) === 0, cost: node.stepCost });
+        return outName;
+      }
+
+      reconstruct(fullMask, bestP);
+      return { total: best.total, maxStep: best.maxStep, steps };
+    }
+
+    function renderAnvil() {
+      const cfg = GEAR_CONFIG[activeGear];
+      const chipsWrap = document.getElementById("ench-chips");
+      chipsWrap.innerHTML = "";
+
+      cfg.list.forEach((id) => {
+        const e = ENCHANTS[id];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `ench-chip${selectedEnchants.has(id) ? " is-on" : ""}`;
+        btn.innerHTML = `<span>${e.name}</span>${e.max > 1 ? `<span class="ench-chip-lvl">${ROMAN[e.max]}</span>` : ""}`;
+        btn.addEventListener("click", () => {
+          if (selectedEnchants.has(id)) {
+            selectedEnchants.delete(id);
+          } else {
+            // Auto-resolve mutually exclusive groups
+            if (e.group) {
+              for (const otherId of [...selectedEnchants]) {
+                if (ENCHANTS[otherId]?.group === e.group) {
+                  selectedEnchants.delete(otherId);
+                }
+              }
+            }
+            selectedEnchants.add(id);
+          }
+          renderAnvil();
+        });
+        chipsWrap.appendChild(btn);
+      });
+
+      const activeList = cfg.list.filter((id) => selectedEnchants.has(id));
+      const res = solveAnvilOptimal(cfg.label, activeList);
+
+      const totalBadge = document.getElementById("anvil-total-badge");
+      const maxBadge = document.getElementById("anvil-max-badge");
+      const stepsWrap = document.getElementById("anvil-steps");
+
+      totalBadge.textContent = `合計コスト: ${res.total} Lv`;
+      const danger = res.maxStep >= 40;
+      maxBadge.className = `xp-badge${danger ? " is-danger" : ""}`;
+      maxBadge.textContent = danger
+        ? `最大単発: ${res.maxStep} Lv（コスト過多！）`
+        : `最大単発: ${res.maxStep} Lv（39以下で安全）`;
+
+      stepsWrap.innerHTML = "";
+      if (!res.steps.length) {
+        stepsWrap.innerHTML = `<div class="anvil-step" style="grid-column:1/-1;justify-content:center;opacity:0.75;">上のチップからエンチャントを1つ以上選んでください</div>`;
+        lastAnvilCopyText = "";
+        return;
+      }
+
+      const copyLines = [
+        `【${cfg.label} 金床最適エンチャント手順】合計 ${res.total} Lv / 最大単発 ${res.maxStep} Lv`,
+      ];
+
+      res.steps.forEach((st, idx) => {
+        const div = document.createElement("div");
+        div.className = "anvil-step";
+        const stepDanger = st.cost >= 40;
+        const outHint = st.isBook ? ` → ${st.out}` : "";
+        div.innerHTML = `
+          <span class="anvil-step-text">${idx + 1}. ${st.left} + ${st.right}${outHint}</span>
+          <span class="anvil-step-cost${stepDanger ? " is-danger" : ""}">${st.cost} Lv</span>
+        `;
+        div.title = `${idx + 1}. ${st.left} + ${st.right} → ${st.out} (${st.cost} Lv)`;
+        stepsWrap.appendChild(div);
+        copyLines.push(`${idx + 1}. ${st.left} + ${st.right} → ${st.out} (${st.cost} Lv)`);
+      });
+
+      lastAnvilCopyText = copyLines.join("\n");
+    }
+
+    document.querySelectorAll("#gear-tabs .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeGear = btn.dataset.gear;
+        selectedEnchants = new Set(GEAR_CONFIG[activeGear].preset);
+        document.querySelectorAll("#gear-tabs .seg-btn").forEach((b) =>
+          b.classList.toggle("is-on", b.dataset.gear === activeGear)
+        );
+        renderAnvil();
+      });
+    });
+
+    document.getElementById("ench-select-max").addEventListener("click", () => {
+      selectedEnchants = new Set(GEAR_CONFIG[activeGear].preset);
+      renderAnvil();
+    });
+
+    document.getElementById("ench-clear").addEventListener("click", () => {
+      selectedEnchants.clear();
+      renderAnvil();
+    });
+
+    document.getElementById("copy-anvil-btn").addEventListener("click", () => {
+      if (!lastAnvilCopyText) return showToast("エンチャントを選択してください");
+      copyText(lastAnvilCopyText, "最適エンチャント手順をコピーしました");
+    });
+
+    /* ============================================================
+       MODULE 4: MOTD & /TELLRAW GRADIENT GENERATOR
+       ============================================================ */
+    const motdLine1 = document.getElementById("motd-line1");
+    const motdLine2 = document.getElementById("motd-line2");
+    const gradStart = document.getElementById("grad-start");
+    const gradEnd = document.getElementById("grad-end");
+    const motdOutputCode = document.getElementById("motd-output-code");
+
+    let motdFormat = "tellraw";
+    const motdStyles = { bold: true, italic: false, underlined: false };
+    let lastMotdOutput = "";
+
+    const LEGACY_MC_COLORS = [
+      ["0", 0, 0, 0], ["1", 0, 0, 170], ["2", 0, 170, 0], ["3", 0, 170, 170],
+      ["4", 170, 0, 0], ["5", 170, 0, 170], ["6", 255, 170, 0], ["7", 170, 170, 170],
+      ["8", 85, 85, 85], ["9", 85, 85, 255], ["a", 85, 255, 85], ["b", 85, 255, 255],
+      ["c", 255, 85, 85], ["d", 255, 85, 255], ["e", 255, 255, 85], ["f", 255, 255, 255],
+    ];
+
+    function hexToRgb(hex) {
+      const h = hex.replace("#", "");
+      return [
+        parseInt(h.slice(0, 2), 16),
+        parseInt(h.slice(2, 4), 16),
+        parseInt(h.slice(4, 6), 16),
+      ];
+    }
+
+    function rgbToHex(r, g, b) {
+      return "#" + [r, g, b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
+    }
+
+    function nearestLegacyCode(r, g, b) {
+      let best = "f";
+      let bestD = Infinity;
+      for (const [code, cr, cg, cb] of LEGACY_MC_COLORS) {
+        const d = (r - cr) ** 2 + (g - cg) ** 2 + (b - cb) ** 2;
+        if (d < bestD) { bestD = d; best = code; }
+      }
+      return best;
+    }
+
+    function lerpColor(c1, c2, t) {
+      return [
+        c1[0] + (c2[0] - c1[0]) * t,
+        c1[1] + (c2[1] - c1[1]) * t,
+        c1[2] + (c2[2] - c1[2]) * t,
+      ];
+    }
+
+    function renderLinePreview(targetEl, text, c1, c2) {
+      targetEl.innerHTML = "";
+      const chars = Array.from(text);
+      const len = Math.max(1, chars.length - 1);
+      const frag = document.createDocumentFragment();
+      chars.forEach((ch, idx) => {
+        const span = document.createElement("span");
+        const rgb = lerpColor(c1, c2, idx / len);
+        span.textContent = ch;
+        span.style.color = rgbToHex(...rgb);
+        if (motdStyles.bold) span.style.fontWeight = "800";
+        if (motdStyles.italic) span.style.fontStyle = "italic";
+        if (motdStyles.underlined) span.style.textDecoration = "underline";
+        frag.appendChild(span);
+      });
+      targetEl.appendChild(frag);
+    }
+
+    function buildTellrawParts(text, c1, c2) {
+      const chars = Array.from(text);
+      const len = Math.max(1, chars.length - 1);
+      return chars.map((ch, idx) => {
+        const obj = { text: ch, color: rgbToHex(...lerpColor(c1, c2, idx / len)) };
+        if (motdStyles.bold) obj.bold = true;
+        if (motdStyles.italic) obj.italic = true;
+        if (motdStyles.underlined) obj.underlined = true;
+        return obj;
+      });
+    }
+
+    function buildLegacyLine(text, c1, c2) {
+      const chars = Array.from(text);
+      const len = Math.max(1, chars.length - 1);
+      const stylePrefix =
+        (motdStyles.bold ? "\\u00A7l" : "") +
+        (motdStyles.italic ? "\\u00A7o" : "") +
+        (motdStyles.underlined ? "\\u00A7n" : "");
+      let lastCode = "";
+      return chars
+        .map((ch, idx) => {
+          const code = nearestLegacyCode(...lerpColor(c1, c2, idx / len));
+          if (code === lastCode) return ch;
+          lastCode = code;
+          return `\\u00A7${code}${stylePrefix}${ch}`;
+        })
+        .join("");
+    }
+
+    function renderMotd() {
+      const l1 = motdLine1.value;
+      const l2 = motdLine2.value;
+      const c1 = hexToRgb(gradStart.value);
+      const c2 = hexToRgb(gradEnd.value);
+
+      renderLinePreview(document.getElementById("motd-preview-1"), l1, c1, c2);
+      renderLinePreview(document.getElementById("motd-preview-2"), l2, c1, c2);
+
+      if (motdFormat === "tellraw") {
+        const parts = [""];
+        if (l1) parts.push(...buildTellrawParts(l1, c1, c2));
+        if (l1 && l2) parts.push({ text: "\n" });
+        if (l2) parts.push(...buildTellrawParts(l2, c1, c2));
+        lastMotdOutput = `/tellraw @a ${JSON.stringify(parts)}`;
+      } else if (motdFormat === "minimessage") {
+        const openTags =
+          (motdStyles.bold ? "<bold>" : "") +
+          (motdStyles.italic ? "<italic>" : "") +
+          (motdStyles.underlined ? "<underlined>" : "");
+        const closeTags =
+          (motdStyles.underlined ? "</underlined>" : "") +
+          (motdStyles.italic ? "</italic>" : "") +
+          (motdStyles.bold ? "</bold>" : "");
+        const wrap = (txt) => `<gradient:${gradStart.value}:${gradEnd.value}>${openTags}${txt}${closeTags}</gradient>`;
+        lastMotdOutput = l2 ? `${wrap(l1)}<newline>${wrap(l2)}` : wrap(l1);
+      } else {
+        const p1 = buildLegacyLine(l1, c1, c2);
+        const p2 = l2 ? `\\n${buildLegacyLine(l2, c1, c2)}` : "";
+        lastMotdOutput = `motd=${p1}${p2}`;
+      }
+
+      motdOutputCode.textContent = lastMotdOutput;
+    }
+
+    [motdLine1, motdLine2, gradStart, gradEnd].forEach((el) => el.addEventListener("input", renderMotd));
+
+    document.querySelectorAll("#motd-format-tabs .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        motdFormat = btn.dataset.fmt;
+        document.querySelectorAll("#motd-format-tabs .seg-btn").forEach((b) =>
+          b.classList.toggle("is-on", b.dataset.fmt === motdFormat)
+        );
+        renderMotd();
+      });
+    });
+
+    document.querySelectorAll("[data-grad]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const [a, b] = btn.dataset.grad.split(",");
+        gradStart.value = a;
+        gradEnd.value = b;
+        renderMotd();
+      });
+    });
+
+    document.querySelectorAll("[data-style]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const k = btn.dataset.style;
+        motdStyles[k] = !motdStyles[k];
+        btn.classList.toggle("is-on", motdStyles[k]);
+        renderMotd();
+      });
+    });
+
+    document.getElementById("copy-motd-btn").addEventListener("click", () => {
+      copyText(lastMotdOutput, `${motdFormat} 出力をコピーしました`);
+    });
+
+    /* ============================================================
+       SHARED QUICK LAUNCHER (Ctrl + K)
+       ============================================================ */
+    const isMac = /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent);
+    const kbdLabel = document.getElementById("kbd-shortcut-label");
+    if (kbdLabel && isMac) kbdLabel.textContent = "⌘ K";
+
+    const COMMANDS = [
+      {
+        group: "ページ・作ったもの",
+        title: "ホーム (stone block)",
+        sub: "/ · トップページへ戻る",
+        icon: "home",
+        keywords: "home top ホーム トップ",
+        run: () => { window.location.href = "/"; },
+      },
+      {
+        group: "ページ・作ったもの",
+        title: "NoSlop Fast",
+        sub: "/modpack/ · 私が作ったModpack",
+        icon: "bolt",
+        keywords: "modpack noslop fast minecraft",
+        run: () => { window.location.href = "/modpack/"; },
+      },
+      {
+        group: "ページ・作ったもの",
+        title: "CPU / GPU ボトルネックチェッカー",
+        sub: "/bottleneck-checker/ · PC構成バランス診断",
+        icon: "balance",
+        keywords: "bottleneck cpu gpu ボトルネック",
+        run: () => { window.location.href = "/bottleneck-checker/"; },
+      },
+      {
+        group: "ページ・作ったもの",
+        title: "色違いを探せ",
+        sub: "/color/ · 色覚チャレンジゲーム",
+        icon: "grid_view",
+        keywords: "color 色違い ゲーム",
+        run: () => { window.location.href = "/color/"; },
+      },
+      {
+        group: "ページ・作ったもの",
+        title: "CPS Test",
+        sub: "/cps/ · クリック速度テスト",
+        icon: "touch_app",
+        keywords: "cps click",
+        run: () => { window.location.href = "/cps/"; },
+      },
+      {
+        group: "ページ・作ったもの",
+        title: "ダウンロード統計 (/stats/)",
+        sub: "/stats/ · Modrinth・CurseForge のDL数統計",
+        icon: "bar_chart",
+        keywords: "stats modrinth curseforge 統計",
+        run: () => { window.location.href = "/stats/"; },
+      },
+      {
+        group: "ページ・作ったもの",
+        title: "About (stone blockについて)",
+        sub: "/about/ · プロフィール・PC/スマホ環境",
+        icon: "person",
+        keywords: "about プロフィール pc cachyos",
+        run: () => { window.location.href = "/about/"; },
+      },
+      {
+        group: "ツール操作",
+        title: "保存した座標メモを開く",
+        sub: "ピン留めした拠点・ネザー座標を確認",
+        icon: "push_pin",
+        keywords: "pin coord 座標 メモ ネザー",
+        run: () => { renderPinsDialog(); pinsDialog.show(); },
+      },
+      {
+        group: "カスタマイズ",
+        title: "ライト / ダークモード切替",
+        sub: "画面の配色モードを切り替える",
+        icon: "dark_mode",
+        keywords: "dark light ダーク ライト テーマ",
+        run: () => { toggleDarkMode(); },
+      },
+      {
+        group: "カスタマイズ",
+        title: "テーマカラー: Cobalt",
+        sub: "#2563EB（デフォルト）",
+        icon: "palette",
+        keywords: "color theme cobalt blue 青",
+        run: () => { setThemeColor("#2563EB"); },
+      },
+      {
+        group: "カスタマイズ",
+        title: "テーマカラー: Emerald",
+        sub: "#0F9D58",
+        icon: "palette",
+        keywords: "color theme emerald green 緑",
+        run: () => { setThemeColor("#0F9D58"); },
+      },
+      {
+        group: "カスタマイズ",
+        title: "テーマカラー: Amethyst",
+        sub: "#7C3AED",
+        icon: "palette",
+        keywords: "color theme amethyst purple 紫",
+        run: () => { setThemeColor("#7C3AED"); },
+      },
+      {
+        group: "カスタマイズ",
+        title: "テーマカラー: Terracotta",
+        sub: "#D94E2A",
+        icon: "palette",
+        keywords: "color theme terracotta orange オレンジ",
+        run: () => { setThemeColor("#D94E2A"); },
+      },
+    ];
+
+    let filteredCommands = [...COMMANDS];
+    let activeCmdIndex = 0;
+
+    function esc(str) {
+      return String(str ?? "").replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+      }[ch]));
+    }
+
+    function renderLauncher(query = "") {
+      const q = query.trim().toLowerCase();
+      filteredCommands = q
+        ? COMMANDS.filter((c) => `${c.title} ${c.sub} ${c.keywords}`.toLowerCase().includes(q))
+        : [...COMMANDS];
+      activeCmdIndex = 0;
+
+      if (filteredCommands.length === 0) {
+        launcherList.innerHTML = `<div class="launcher-empty">「${esc(query)}」に一致する項目がありません</div>`;
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      let lastGroup = "";
+      filteredCommands.forEach((cmd, idx) => {
+        if (cmd.group !== lastGroup) {
+          lastGroup = cmd.group;
+          const gl = document.createElement("div");
+          gl.className = "launcher-group-label";
+          gl.textContent = lastGroup;
+          frag.appendChild(gl);
+        }
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `launcher-item${idx === activeCmdIndex ? " is-active" : ""}`;
+        btn.setAttribute("role", "option");
+        btn.innerHTML = `
+          <span class="launcher-item-left">
+            <m3e-icon variant="rounded" name="${cmd.icon}"></m3e-icon>
+            <span>
+              <div class="launcher-item-title"></div>
+              <div class="launcher-item-sub"></div>
+            </span>
+          </span>
+          <m3e-icon variant="rounded" name="arrow_forward" style="font-size:16px;opacity:0.65;"></m3e-icon>
+        `;
+        btn.querySelector(".launcher-item-title").textContent = cmd.title;
+        btn.querySelector(".launcher-item-sub").textContent = cmd.sub;
+        btn.addEventListener("mouseenter", () => setActiveCmd(idx));
+        btn.addEventListener("click", () => runCommand(idx));
+        frag.appendChild(btn);
+      });
+
+      launcherList.innerHTML = "";
+      launcherList.appendChild(frag);
+    }
+
+    function setActiveCmd(idx) {
+      const items = launcherList.querySelectorAll(".launcher-item");
+      if (!items.length) return;
+      activeCmdIndex = (idx + items.length) % items.length;
+      items.forEach((el, i) => el.classList.toggle("is-active", i === activeCmdIndex));
+      items[activeCmdIndex]?.scrollIntoView({ block: "nearest" });
+    }
+
+    async function runCommand(idx) {
+      const cmd = filteredCommands[idx];
+      if (!cmd) return;
+      await launcherDialog.hide();
+      cmd.run();
+    }
+
+    async function openLauncher() {
+      launcherInput.value = "";
+      renderLauncher("");
+      await launcherDialog.show();
+      requestAnimationFrame(() => launcherInput.focus());
+    }
+
+    document.getElementById("open-launcher-btn")?.addEventListener("click", openLauncher);
+    document.getElementById("footer-open-launcher-btn")?.addEventListener("click", openLauncher);
+
+    launcherInput.addEventListener("input", () => renderLauncher(launcherInput.value));
+    launcherInput.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        setActiveCmd(activeCmdIndex + 1);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        setActiveCmd(activeCmdIndex - 1);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        runCommand(activeCmdIndex);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (launcherDialog.open) {
+          launcherDialog.hide();
+        } else {
+          openLauncher();
+        }
+      }
+    });
+
+    // Initial Render
+    syncFromOverworld();
+    persistPins();
+    renderStackFromTotal(true);
+    renderAnvil();
+    renderMotd();
+    renderLauncher("");
+  </script>
+</body>
+</html>
