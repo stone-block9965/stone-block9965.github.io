@@ -1,14 +1,2709 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CPU / GPU ボトルネックチェッカー</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="./assets/index-exV15NQe.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Cx5Q9ieW.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CPU / GPU ボトルネックチェッカー | stone block</title>
+  <meta name="description" content="デスクトップ・ノート PC の CPU と GPU の相性（ボトルネック）を 1080p / 1440p / 4K・6 つの代表ゲーム別にチェック - stone block" />
+
+  <!-- OGP / Social -->
+  <meta property="og:title" content="CPU / GPU ボトルネックチェッカー | stone block" />
+  <meta property="og:description" content="デスクトップ・ノート全379モデルのベンチマーク指数から CPU / GPU ボトルネックを天秤で直感チェック！" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://stone-block9965.github.io/bottleneck-checker/" />
+  <meta property="og:site_name" content="stone block" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Fonts: Expressive Google Sans Flex + Noto Sans JP + Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@6..144,100..1000,0..100&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400..600,0..1,0&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400..600,0..1,0&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Official matraic/m3e (@m3e/web) Material 3 Expressive Web Components -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@m3e/web@2.13.7/dist/all.min.js"></script>
+
+  <style>
+    /* Zero-specificity fallback tokens so <m3e-theme>'s dynamic html{} rules always win */
+    :where(html) {
+      --md-sys-color-primary: #3f5baa;
+      --md-sys-color-on-primary: #ffffff;
+      --md-sys-color-primary-container: #dae2ff;
+      --md-sys-color-on-primary-container: #001849;
+      --md-sys-color-secondary: #535e78;
+      --md-sys-color-on-secondary: #ffffff;
+      --md-sys-color-secondary-container: #d8e2ff;
+      --md-sys-color-on-secondary-container: #101b32;
+      --md-sys-color-tertiary: #006b58;
+      --md-sys-color-on-tertiary: #ffffff;
+      --md-sys-color-tertiary-container: #9ff3dc;
+      --md-sys-color-on-tertiary-container: #002019;
+      --md-sys-color-error: #ba1a1a;
+      --md-sys-color-error-container: #ffdad6;
+      --md-sys-color-on-error-container: #410002;
+      --md-sys-color-surface: #faf8ff;
+      --md-sys-color-surface-container-lowest: #ffffff;
+      --md-sys-color-surface-container-low: #f2f3fc;
+      --md-sys-color-surface-container: #eceef8;
+      --md-sys-color-surface-container-high: #e6e8f2;
+      --md-sys-color-surface-container-highest: #e0e2ec;
+      --md-sys-color-on-surface: #191b23;
+      --md-sys-color-on-surface-variant: #444752;
+      --md-sys-color-outline: #747783;
+      --md-sys-color-outline-variant: #c4c6d3;
+      --md-sys-motion-spring-fast-spatial: cubic-bezier(0.38, 1.21, 0.22, 1);
+      --md-sys-motion-spring-fast-spatial-duration: 350ms;
+      --md-sys-motion-spring-default-spatial: cubic-bezier(0.38, 1.21, 0.22, 1);
+      --md-sys-motion-spring-default-spatial-duration: 500ms;
+      --md-ref-typeface-brand: "Google Sans Flex", "Noto Sans JP", system-ui, sans-serif;
+      --md-ref-typeface-plain: "Google Sans Flex", "Noto Sans JP", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      font-family: "Google Sans Flex", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+      font-variation-settings: "ROND" 50;
+      background-color: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+      transition: background-color 280ms ease, color 280ms ease;
+    }
+
+    m3e-theme {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      width: 100%;
+    }
+
+    body:not(.m3e-ready) main,
+    body:not(.m3e-ready) .topbar-shell,
+    body:not(.m3e-ready) footer {
+      opacity: 0;
+    }
+    body.m3e-ready main,
+    body.m3e-ready .topbar-shell,
+    body.m3e-ready footer {
+      opacity: 1;
+      transition: opacity 220ms ease;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* Semantic accent colors for CPU vs GPU vs Balanced */
+    :root {
+      --bn-cpu: #2563eb;
+      --bn-gpu: #0d9488;
+      --bn-ok: #16a34a;
+      --bn-incident: #dc2626;
+    }
+
+    body.is-dark {
+      --bn-cpu: #93b4ff;
+      --bn-gpu: #5eead4;
+      --bn-ok: #4ade80;
+      --bn-incident: #fb7185;
+    }
+
+    /* ============================================================
+       SHARED TOP APP BAR
+       ============================================================ */
+    .topbar-shell {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: color-mix(in srgb, var(--md-sys-color-surface) 88%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 40%, transparent);
+    }
+
+    .topbar-inner {
+      width: 100%;
+      max-width: 1640px;
+      margin: 0 auto;
+    }
+
+    m3e-app-bar {
+      --m3e-app-bar-container-color: transparent;
+      --m3e-app-bar-padding-left: clamp(14px, 2vw, 28px);
+      --m3e-app-bar-padding-right: clamp(14px, 2vw, 28px);
+      --m3e-app-bar-small-container-height: 60px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--md-sys-color-on-surface);
+      padding: 4px 10px 4px 4px;
+      border-radius: 999px;
+      transition: background-color 180ms ease;
+    }
+
+    .brand-link:hover {
+      background-color: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      flex: none;
+    }
+
+    .brand-mark m3e-shape {
+      --m3e-shape-size: 34px;
+      --m3e-shape-container-color: var(--md-sys-color-primary-container);
+      position: absolute;
+      inset: 0;
+      transition: transform var(--md-sys-motion-spring-fast-spatial-duration) var(--md-sys-motion-spring-fast-spatial);
+    }
+
+    .brand-link:hover .brand-mark m3e-shape {
+      transform: rotate(22deg) scale(1.08);
+    }
+
+    .brand-mark m3e-icon {
+      position: relative;
+      z-index: 1;
+      color: var(--md-sys-color-on-primary-container);
+      font-size: 18px;
+    }
+
+    .brand-text {
+      font-size: 1.04rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      font-variation-settings: "opsz" 24, "wght" 800, "ROND" 100;
+      white-space: nowrap;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-desktop {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-divider {
+      width: 1px;
+      height: 20px;
+      background-color: color-mix(in srgb, var(--md-sys-color-outline-variant) 65%, transparent);
+      margin: 0 4px;
+    }
+
+    .launcher-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 10px 0 12px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 75%, transparent);
+      background-color: var(--md-sys-color-surface-container-low);
+      color: var(--md-sys-color-on-surface-variant);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease,
+        transform var(--md-sys-motion-spring-fast-spatial-duration) var(--md-sys-motion-spring-fast-spatial);
+    }
+
+    .launcher-pill:hover {
+      background-color: var(--md-sys-color-surface-container);
+      border-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .launcher-pill:active {
+      transform: scale(0.97);
+    }
+
+    .launcher-pill m3e-icon {
+      font-size: 17px;
+      color: var(--md-sys-color-primary);
+    }
+
+    .launcher-kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background-color: var(--md-sys-color-surface-container-highest);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .nav-mobile-btn {
+      display: none;
+    }
+
+    /* ============================================================
+       EASTER EGG TOAST (M3E Expressive Floating Pill)
+       ============================================================ */
+    .gag-toast {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      z-index: 60;
+      max-width: min(520px, calc(100vw - 28px));
+      padding: 12px 20px;
+      border-radius: 22px;
+      background-color: var(--md-sys-color-on-surface);
+      color: var(--md-sys-color-surface);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.5;
+      white-space: pre-line;
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateX(-50%) translateY(-10px) scale(0.95);
+      transition:
+        opacity 200ms ease,
+        transform 280ms var(--md-sys-motion-spring-fast-spatial);
+    }
+
+    .gag-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    .gag-toast.bottom-gag {
+      top: auto;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(10px) scale(0.95);
+    }
+
+    .gag-toast.bottom-gag.show {
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    .gag-toast.title-gag-pop {
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+    }
+
+    /* ============================================================
+       MAIN 16:9 WIDESCREEN BENTO LAYOUT
+       ============================================================ */
+    main {
+      width: 100%;
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: clamp(12px, 1.4vw, 20px) clamp(14px, 2vw, 28px) clamp(12px, 1.5vw, 20px);
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .bn-bento {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.28fr) minmax(360px, 0.92fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    /* ── Left Top: Hero Balance Scale Card ────────────────────── */
+    .hero-scale-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px;
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 46%, transparent);
+      padding: clamp(18px, 2vw, 26px) clamp(18px, 2.2vw, 28px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      isolation: isolate;
+    }
+
+    .hero-scale-decor {
+      position: absolute;
+      right: -46px;
+      top: -54px;
+      z-index: -1;
+      pointer-events: none;
+      --m3e-shape-size: 190px;
+      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-primary-container) 55%, transparent);
+    }
+
+    .hero-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .title-icon-badge {
+      width: 42px;
+      height: 42px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .title-icon-badge m3e-shape {
+      position: absolute;
+      inset: 0;
+      --m3e-shape-size: 42px;
+      --m3e-shape-container-color: var(--md-sys-color-primary-container);
+    }
+
+    .title-icon-badge m3e-icon {
+      position: relative;
+      z-index: 1;
+      font-size: 21px;
+      color: var(--md-sys-color-on-primary-container);
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: clamp(1.22rem, 1.8vw, 1.62rem);
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+      font-variation-settings: "opsz" 48, "wght" 900, "ROND" 100;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .page-title .c-cpu {
+      color: var(--md-sys-color-primary);
+    }
+
+    .page-title .c-gpu {
+      color: var(--md-sys-color-tertiary);
+    }
+
+    .ctx-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 48%, transparent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .ctx-pill b {
+      color: var(--md-sys-color-on-surface);
+      font-weight: 800;
+    }
+
+    /* Seesaw Stage */
+    .stage-wrap {
+      position: relative;
+      padding: clamp(36px, 3.8vw, 48px) 10px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .beam {
+      position: relative;
+      width: 100%;
+      max-width: 760px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(16px, 2.8vw, 38px);
+      transform: rotate(var(--tilt, 0deg));
+      transform-origin: center calc(100% + 14px);
+      transition: transform 520ms var(--md-sys-motion-spring-default-spatial);
+      z-index: 2;
+    }
+
+    /* Connecting Balance Bar under the two plates */
+    .beam::after {
+      content: "";
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      bottom: -11px;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(
+        90deg,
+        var(--md-sys-color-primary) 0%,
+        color-mix(in srgb, var(--md-sys-color-outline-variant) 70%, transparent) 50%,
+        var(--md-sys-color-tertiary) 100%
+      );
+    }
+
+    .plate {
+      border-radius: 24px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      border: 1.5px solid transparent;
+    }
+
+    .plate.is-cpu {
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border-color: color-mix(in srgb, var(--md-sys-color-primary) 28%, transparent);
+    }
+
+    .plate.is-gpu {
+      background-color: var(--md-sys-color-tertiary-container);
+      color: var(--md-sys-color-on-tertiary-container);
+      border-color: color-mix(in srgb, var(--md-sys-color-tertiary) 28%, transparent);
+    }
+
+    .plate-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.82;
+    }
+
+    .plate-score {
+      font-size: clamp(2.1rem, 3.2vw, 2.9rem);
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+      font-variant-numeric: tabular-nums;
+      font-variation-settings: "opsz" 72, "wght" 900, "ROND" 100;
+    }
+
+    .plate-model {
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .plate-gen {
+      font-size: 0.74rem;
+      font-weight: 600;
+      opacity: 0.78;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Expressive Fulcrum Pivot */
+    .fulcrum-wrap {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .fulcrum-pivot {
+      width: 22px;
+      height: 22px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .fulcrum-pivot m3e-shape {
+      --m3e-shape-size: 22px;
+      --m3e-shape-container-color: var(--md-sys-color-primary);
+    }
+
+    .fulcrum-base {
+      width: 68px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: color-mix(in srgb, var(--md-sys-color-outline-variant) 75%, transparent);
+    }
+
+    /* Verdict Banner inside Hero Card */
+    .verdict-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 22px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1.5px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 45%, transparent);
+    }
+
+    .verdict-bar.ok-c {
+      border-color: color-mix(in srgb, var(--bn-ok) 48%, transparent);
+    }
+
+    .verdict-bar.cpu-c {
+      border-color: color-mix(in srgb, var(--bn-cpu) 48%, transparent);
+    }
+
+    .verdict-bar.gpu-c {
+      border-color: color-mix(in srgb, var(--bn-gpu) 48%, transparent);
+    }
+
+    .verdict-bar.incident-c {
+      border-color: color-mix(in srgb, var(--bn-incident) 58%, transparent);
+      background-color: color-mix(in srgb, var(--md-sys-color-error-container) 45%, var(--md-sys-color-surface-container-lowest));
+    }
+
+    .verdict-copy {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .verdict-heading {
+      margin: 0;
+      font-size: clamp(1.12rem, 1.55vw, 1.42rem);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+
+    .verdict-heading.ok-c { color: var(--bn-ok); }
+    .verdict-heading.cpu-c { color: var(--bn-cpu); }
+    .verdict-heading.gpu-c { color: var(--bn-gpu); }
+    .verdict-heading.incident-c { color: var(--bn-incident); }
+
+    .verdict-sub {
+      margin: 3px 0 0;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    /* ── Left Bottom: 6-Game Balance Matrix Card ──────────────── */
+    .matrix-card {
+      flex: 1;
+      border-radius: 28px;
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 44%, transparent);
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .matrix-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .section-label m3e-icon {
+      font-size: 17px;
+      color: var(--md-sys-color-primary);
+    }
+
+    .res-segment {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background-color: var(--md-sys-color-surface-container-highest);
+      gap: 2px;
+    }
+
+    .res-btn {
+      padding: 5px 14px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--md-sys-color-on-surface-variant);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .res-btn.is-on {
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+    }
+
+    .matrix-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--md-sys-color-on-surface-variant);
+      padding: 0 12px;
+    }
+
+    .game-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .game-row {
+      display: grid;
+      grid-template-columns: minmax(140px, 190px) minmax(0, 1fr) minmax(88px, 108px);
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 16px;
+      border: 1.5px solid transparent;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+    }
+
+    .game-row:hover {
+      border-color: color-mix(in srgb, var(--md-sys-color-primary) 50%, transparent);
+    }
+
+    .game-row.is-on {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      border-color: var(--md-sys-color-primary);
+    }
+
+    .game-row-name {
+      font-size: 0.86rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .game-track {
+      position: relative;
+      height: 10px;
+      border-radius: 999px;
+      background-color: var(--md-sys-color-surface-container-high);
+      overflow: hidden;
+    }
+
+    .game-track::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      transform: translateX(-50%);
+      background-color: color-mix(in srgb, var(--md-sys-color-outline) 50%, transparent);
+      z-index: 2;
+    }
+
+    .game-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-radius: 999px;
+      transition: all 340ms var(--md-sys-motion-spring-fast-spatial);
+    }
+
+    .game-row-val {
+      font-size: 0.8rem;
+      font-weight: 900;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .game-row-val.ok-c { color: var(--bn-ok); }
+    .game-row-val.cpu-c { color: var(--bn-cpu); }
+    .game-row-val.gpu-c { color: var(--bn-gpu); }
+    .game-row-val.incident-c { color: var(--bn-incident); }
+
+    /* ── Right Column: Configurator + Presets ─────────────────── */
+    .config-card {
+      flex: 1;
+      border-radius: 30px;
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 46%, transparent);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    /* Platform Switch (Desktop / Laptop) */
+    .platform-switch {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      padding: 4px;
+      border-radius: 20px;
+      background-color: var(--md-sys-color-surface-container-highest);
+    }
+
+    .platform-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 16px;
+      background: transparent;
+      color: var(--md-sys-color-on-surface-variant);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .platform-btn m3e-icon {
+      font-size: 19px;
+    }
+
+    .platform-btn.is-on {
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+    }
+
+    /* Individual Hardware Selector Tile (CPU / GPU) */
+    .part-box {
+      border-radius: 22px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 46%, transparent);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .part-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .part-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+
+    .part-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background-color: var(--md-sys-color-primary);
+    }
+
+    .part-dot.is-gpu {
+      background-color: var(--md-sys-color-tertiary);
+    }
+
+    .vendor-toggle {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: 999px;
+      background-color: var(--md-sys-color-surface-container-high);
+      gap: 2px;
+    }
+
+    .vendor-btn {
+      padding: 4px 12px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--md-sys-color-on-surface-variant);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .vendor-btn.is-on {
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+    }
+
+    /* Quick Filter Input + Native Select */
+    .filter-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 12px;
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 50%, transparent);
+    }
+
+    .filter-input-wrap:focus-within {
+      border-color: var(--md-sys-color-primary);
+    }
+
+    .filter-input-wrap m3e-icon {
+      font-size: 17px;
+      color: var(--md-sys-color-on-surface-variant);
+      flex: none;
+    }
+
+    .filter-input-wrap input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .select-wrap {
+      position: relative;
+    }
+
+    .part-select {
+      width: 100%;
+      height: 44px;
+      padding: 0 38px 0 14px;
+      border-radius: 14px;
+      border: 1.5px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 68%, transparent);
+      background-color: var(--md-sys-color-surface-container-low);
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      transition: border-color 150ms ease;
+    }
+
+    .part-select:focus {
+      outline: none;
+      border-color: var(--md-sys-color-primary);
+    }
+
+    .select-chevron {
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      font-size: 20px;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .part-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .meta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .tgp-note {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 12px;
+      background-color: color-mix(in srgb, var(--md-sys-color-tertiary-container) 55%, transparent);
+      color: var(--md-sys-color-on-surface);
+      font-size: 0.73rem;
+      font-weight: 700;
+    }
+
+    .tgp-note.show {
+      display: flex;
+    }
+
+    .tgp-note m3e-icon {
+      font-size: 16px;
+      color: var(--md-sys-color-tertiary);
+      flex: none;
+    }
+
+    /* GPU 3-Resolution Mini Score Bars */
+    .gpu-res-bars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .gpu-res-chip {
+      padding: 6px 8px;
+      border-radius: 12px;
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      color: var(--md-sys-color-on-surface);
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .gpu-res-chip.is-active {
+      background-color: var(--md-sys-color-tertiary-container);
+      color: var(--md-sys-color-on-tertiary-container);
+      border-color: color-mix(in srgb, var(--md-sys-color-tertiary) 36%, transparent);
+    }
+
+    .gpu-res-k {
+      font-size: 0.66rem;
+      font-weight: 800;
+      opacity: 0.78;
+    }
+
+    .gpu-res-v {
+      font-size: 0.92rem;
+      font-weight: 900;
+    }
+
+    /* Quick Presets */
+    .presets-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .preset-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
+      background-color: var(--md-sys-color-surface-container-lowest);
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .preset-pill:hover {
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border-color: var(--md-sys-color-primary);
+    }
+
+    .preset-pill m3e-icon {
+      font-size: 14px;
+      color: var(--md-sys-color-primary);
+    }
+
+    /* ============================================================
+       DARK MODE CONTRAST REFINEMENTS
+       ============================================================ */
+    body.is-dark .plate.is-cpu {
+      background-color: color-mix(in srgb, var(--md-sys-color-primary-container) 28%, var(--md-sys-color-surface-container));
+      color: var(--md-sys-color-on-surface);
+      border-color: color-mix(in srgb, var(--md-sys-color-primary) 38%, transparent);
+    }
+
+    body.is-dark .plate.is-gpu {
+      background-color: color-mix(in srgb, var(--md-sys-color-tertiary-container) 26%, var(--md-sys-color-surface-container));
+      color: var(--md-sys-color-on-surface);
+      border-color: color-mix(in srgb, var(--md-sys-color-tertiary) 38%, transparent);
+    }
+
+    body.is-dark .hero-scale-decor {
+      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent);
+    }
+
+    body.is-dark .gpu-res-chip.is-active {
+      background-color: color-mix(in srgb, var(--md-sys-color-tertiary-container) 30%, var(--md-sys-color-surface-container));
+      color: var(--md-sys-color-on-surface);
+    }
+
+    /* ============================================================
+       SHARED QUICK LAUNCHER DIALOG (Ctrl + K)
+       ============================================================ */
+    #launcher-dialog {
+      --m3e-dialog-min-width: min(560px, calc(100vw - 32px));
+      --m3e-dialog-max-width: min(580px, calc(100vw - 32px));
+      --m3e-dialog-max-height: min(620px, calc(100dvh - 48px));
+      --m3e-dialog-shape: 28px;
+    }
+
+    .launcher-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .launcher-header m3e-icon {
+      color: var(--md-sys-color-primary);
+    }
+
+    .launcher-search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 14px;
+      height: 48px;
+      border-radius: 16px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 2px solid color-mix(in srgb, var(--md-sys-color-primary) 55%, transparent);
+      margin-bottom: 14px;
+    }
+
+    .launcher-search-box m3e-icon {
+      font-size: 20px;
+      color: var(--md-sys-color-primary);
+      flex: none;
+    }
+
+    .launcher-search-box input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 500;
+    }
+
+    .launcher-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .launcher-group-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--md-sys-color-primary);
+      padding: 8px 10px 4px;
+    }
+
+    .launcher-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 14px;
+      background: transparent;
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 140ms ease;
+    }
+
+    .launcher-item:hover,
+    .launcher-item.is-active {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    .launcher-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .launcher-item-left m3e-icon {
+      font-size: 20px;
+      flex: none;
+      color: var(--md-sys-color-primary);
+    }
+
+    .launcher-item-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .launcher-item-sub {
+      font-size: 0.76rem;
+      opacity: 0.76;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .launcher-empty {
+      text-align: center;
+      padding: 28px 12px;
+      font-size: 0.9rem;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    /* ============================================================
+       SHARED FOOTER
+       ============================================================ */
+    footer {
+      width: 100%;
+      border-top: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
+    }
+
+    .footer-inner {
+      width: 100%;
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: 12px clamp(14px, 2vw, 28px) 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--md-sys-color-primary);
+    }
+
+    /* ============================================================
+       RESPONSIVE BREAKPOINTS
+       ============================================================ */
+    @media (max-width: 1120px) {
+      main {
+        align-items: flex-start;
+      }
+
+      .bn-bento {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .nav-desktop,
+      .nav-divider,
+      .launcher-pill .launcher-label,
+      .launcher-pill .launcher-kbd {
+        display: none;
+      }
+
+      .launcher-pill {
+        padding: 0;
+        width: 36px;
+        justify-content: center;
+      }
+
+      .nav-mobile-btn {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero-scale-card,
+      .matrix-card,
+      .config-card {
+        border-radius: 24px;
+        padding: 16px;
+      }
+
+      .beam {
+        gap: 10px;
+      }
+
+      .stage-wrap {
+        padding: 34px 4px 12px;
+      }
+
+      .plate {
+        padding: 12px;
+        border-radius: 18px;
+      }
+
+      .plate-top {
+        font-size: 0.64rem;
+        white-space: nowrap;
+      }
+
+      .verdict-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .game-row {
+        grid-template-columns: minmax(112px, 130px) minmax(0, 1fr) minmax(76px, 88px);
+        gap: 8px;
+        padding: 8px 10px;
+      }
+
+      .game-row-name {
+        font-size: 0.78rem;
+      }
+
+      .game-row-val {
+        font-size: 0.74rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
-<body><div id="root"></div></body>
+<body>
+  <!-- Official <m3e-theme> directly under <body> so tokens inject onto <html> -->
+  <m3e-theme id="app-theme" color="#2563EB" variant="expressive" motion="expressive" scheme="auto" strong-focus>
+
+    <!-- Easter Egg Floating Toast -->
+    <div id="gag-toast" class="gag-toast" aria-live="polite">
+      <span id="gag-toast-msg"></span>
+    </div>
+
+    <!-- SHARED TOP APP BAR -->
+    <div class="topbar-shell">
+      <div class="topbar-inner">
+        <m3e-app-bar size="small">
+          <a slot="title" class="brand-link" href="/" aria-label="stone block ホーム">
+            <span class="brand-mark" aria-hidden="true">
+              <m3e-shape name="12-sided-cookie"></m3e-shape>
+              <m3e-icon variant="rounded" name="deployed_code" filled></m3e-icon>
+            </span>
+            <span class="brand-text">stone block</span>
+          </a>
+
+          <div slot="trailing-icon" class="topbar-actions">
+            <!-- Quick Launcher Trigger -->
+            <button
+              type="button"
+              class="launcher-pill"
+              id="open-launcher-btn"
+              aria-label="クイックランチャーを開く (Ctrl+K)"
+            >
+              <m3e-icon variant="rounded" name="search"></m3e-icon>
+              <span class="launcher-label">クイック移動</span>
+              <span class="launcher-kbd" id="kbd-shortcut-label">Ctrl K</span>
+            </button>
+
+            <!-- Desktop Navigation -->
+            <nav class="nav-desktop" aria-label="メインナビゲーション">
+              <m3e-button variant="tonal" size="small" href="/#works">作ったもの</m3e-button>
+              <m3e-button variant="text" size="small" href="/#all-links">リンク</m3e-button>
+              <m3e-button variant="text" size="small" href="/stats/">Stats</m3e-button>
+              <m3e-button variant="text" size="small" href="/about/">About</m3e-button>
+            </nav>
+
+            <span class="nav-divider" aria-hidden="true"></span>
+
+            <!-- Theme Color Palette -->
+            <m3e-icon-button id="palette-btn" aria-label="テーマカラーを変更">
+              <m3e-icon variant="rounded" name="palette"></m3e-icon>
+              <m3e-menu-trigger for="palette-menu"></m3e-menu-trigger>
+            </m3e-icon-button>
+            <m3e-tooltip for="palette-btn">テーマカラー</m3e-tooltip>
+
+            <!-- Color Scheme Toggle -->
+            <m3e-icon-button id="scheme-btn" variant="tonal" toggle aria-label="ライト／ダークモード切替">
+              <m3e-icon variant="rounded" name="dark_mode"></m3e-icon>
+              <m3e-icon slot="selected" variant="rounded" name="light_mode" filled></m3e-icon>
+            </m3e-icon-button>
+            <m3e-tooltip for="scheme-btn">外観モード</m3e-tooltip>
+
+            <!-- Mobile Menu -->
+            <m3e-icon-button class="nav-mobile-btn" id="mobile-nav-btn" aria-label="メニューを開く">
+              <m3e-icon variant="rounded" name="menu"></m3e-icon>
+              <m3e-menu-trigger for="mobile-nav-menu"></m3e-menu-trigger>
+            </m3e-icon-button>
+          </div>
+        </m3e-app-bar>
+      </div>
+    </div>
+
+    <!-- Palette Menu -->
+    <m3e-menu id="palette-menu">
+      <m3e-menu-item data-seed="#2563EB">
+        <m3e-theme-icon slot="icon" color="#2563EB"></m3e-theme-icon>
+        Cobalt（デフォルト）
+      </m3e-menu-item>
+      <m3e-menu-item data-seed="#0F9D58">
+        <m3e-theme-icon slot="icon" color="#0F9D58"></m3e-theme-icon>
+        Emerald
+      </m3e-menu-item>
+      <m3e-menu-item data-seed="#7C3AED">
+        <m3e-theme-icon slot="icon" color="#7C3AED"></m3e-theme-icon>
+        Amethyst
+      </m3e-menu-item>
+      <m3e-menu-item data-seed="#D94E2A">
+        <m3e-theme-icon slot="icon" color="#D94E2A"></m3e-theme-icon>
+        Terracotta
+      </m3e-menu-item>
+    </m3e-menu>
+
+    <!-- Mobile Navigation Menu -->
+    <m3e-menu id="mobile-nav-menu">
+      <m3e-menu-item href="/">
+        <m3e-icon slot="icon" variant="rounded" name="home"></m3e-icon>
+        ホーム
+      </m3e-menu-item>
+      <m3e-menu-item href="/#works">
+        <m3e-icon slot="icon" variant="rounded" name="apps"></m3e-icon>
+        作ったもの
+      </m3e-menu-item>
+      <m3e-menu-item href="/stats/">
+        <m3e-icon slot="icon" variant="rounded" name="bar_chart"></m3e-icon>
+        Stats
+      </m3e-menu-item>
+      <m3e-menu-item href="/about/">
+        <m3e-icon slot="icon" variant="rounded" name="person"></m3e-icon>
+        About
+      </m3e-menu-item>
+      <m3e-divider></m3e-divider>
+      <m3e-menu-item href="https://x.com/stone_block9965" target="_blank" rel="noopener noreferrer">
+        <m3e-icon slot="icon" variant="rounded" name="open_in_new"></m3e-icon>
+        X垢 (@stone_block9965)
+      </m3e-menu-item>
+    </m3e-menu>
+
+    <!-- MAIN 16:9 WIDESCREEN BENTO -->
+    <main>
+      <div class="bn-bento">
+
+        <!-- LEFT COLUMN: Balance Seesaw Hero + All 6 Games Matrix -->
+        <div class="col-stack">
+          <!-- Balance Seesaw Hero Card -->
+          <section class="hero-scale-card" aria-label="ボトルネック診断結果">
+            <m3e-shape class="hero-scale-decor" name="12-sided-cookie" aria-hidden="true"></m3e-shape>
+
+            <div class="hero-head-row">
+              <div class="hero-title-group">
+                <span class="title-icon-badge" aria-hidden="true">
+                  <m3e-shape name="8-leaf-clover"></m3e-shape>
+                  <m3e-icon variant="rounded" name="balance"></m3e-icon>
+                </span>
+                <h1 class="page-title" id="page-title" title="？">
+                  <span class="c-cpu">CPU</span> / <span class="c-gpu">GPU</span> ボトルネックチェッカー
+                </h1>
+              </div>
+
+              <span class="ctx-pill" id="ctx-pill">
+                <b id="ctx-game">Minecraft (Java版)</b> を <b id="ctx-res">1440p</b> で遊ぶ場合
+              </span>
+            </div>
+
+            <!-- Balance Beam Stage -->
+            <div class="stage-wrap">
+              <div class="beam" id="balance-beam" style="--tilt: 0deg;">
+                <div class="plate is-cpu">
+                  <div class="plate-top">
+                    <span>CPU の強さ</span>
+                    <span id="plate-cpu-vendor">AMD</span>
+                  </div>
+                  <div class="plate-score" id="plate-cpu-score">97.0</div>
+                  <div class="plate-model" id="plate-cpu-name">Ryzen 7 9800X3D</div>
+                  <div class="plate-gen" id="plate-cpu-gen">Zen 5 (2024-26)</div>
+                </div>
+
+                <div class="plate is-gpu">
+                  <div class="plate-top">
+                    <span>GPU の強さ</span>
+                    <span id="plate-gpu-vram">VRAM 12GB</span>
+                  </div>
+                  <div class="plate-score" id="plate-gpu-score">57.6</div>
+                  <div class="plate-model" id="plate-gpu-name">RTX 5070</div>
+                  <div class="plate-gen" id="plate-gpu-gen">GeForce RTX 50 (2025)</div>
+                </div>
+              </div>
+
+              <div class="fulcrum-wrap" aria-hidden="true">
+                <span class="fulcrum-pivot">
+                  <m3e-shape name="4-sided-cookie"></m3e-shape>
+                </span>
+                <span class="fulcrum-base"></span>
+              </div>
+            </div>
+
+            <!-- Verdict Bar -->
+            <div class="verdict-bar" id="verdict-bar">
+              <div class="verdict-copy">
+                <h2 class="verdict-heading" id="verdict-title">計算中...</h2>
+                <p class="verdict-sub" id="verdict-desc"></p>
+              </div>
+              <m3e-button variant="tonal" size="small" id="copy-verdict-btn">
+                <m3e-icon slot="icon" variant="rounded" name="content_copy" id="copy-verdict-icon"></m3e-icon>
+                <span id="copy-verdict-label">結果をコピー</span>
+              </m3e-button>
+            </div>
+          </section>
+
+          <!-- 6-Game Balance Matrix Card -->
+          <section class="matrix-card" aria-label="ゲーム別ボトルネック一覧">
+            <div class="matrix-head">
+              <span class="section-label">
+                <m3e-icon variant="rounded" name="sports_esports"></m3e-icon>
+                ゲーム別バランス（クリックで選択）
+              </span>
+
+              <div class="res-segment" role="group" aria-label="解像度選択">
+                <button type="button" class="res-btn" data-res="0">1080p</button>
+                <button type="button" class="res-btn is-on" data-res="1">1440p</button>
+                <button type="button" class="res-btn" data-res="2">4K</button>
+              </div>
+            </div>
+
+            <div class="matrix-legend" aria-hidden="true">
+              <span>← CPU ボトルネック</span>
+              <span>バランス</span>
+              <span>GPU ボトルネック →</span>
+            </div>
+
+            <div class="game-rows" id="game-rows"></div>
+          </section>
+        </div>
+
+        <!-- RIGHT COLUMN: Platform + CPU/GPU Selectors + Presets -->
+        <aside class="col-stack" aria-label="パーツ構成選択">
+          <section class="config-card">
+            <!-- Platform Switch: Desktop / Laptop -->
+            <div class="platform-switch" role="group" aria-label="PCタイプ">
+              <button type="button" class="platform-btn is-on" data-platform="desktop" aria-pressed="true">
+                <m3e-icon variant="rounded" name="desktop_windows"></m3e-icon>
+                デスクトップ
+              </button>
+              <button type="button" class="platform-btn" data-platform="laptop" aria-pressed="false">
+                <m3e-icon variant="rounded" name="laptop_mac"></m3e-icon>
+                ノート
+              </button>
+            </div>
+
+            <!-- CPU Selector Box -->
+            <div class="part-box">
+              <div class="part-head">
+                <label class="part-title" for="cpu-select">
+                  <span class="part-dot" aria-hidden="true"></span>
+                  CPU
+                </label>
+
+                <div class="vendor-toggle" role="group" aria-label="CPUメーカー">
+                  <button type="button" class="vendor-btn is-on" data-vendor="AMD" aria-pressed="true">AMD</button>
+                  <button type="button" class="vendor-btn" data-vendor="Intel" aria-pressed="false">Intel</button>
+                </div>
+              </div>
+
+              <div class="filter-input-wrap">
+                <m3e-icon variant="rounded" name="search"></m3e-icon>
+                <input
+                  id="cpu-search"
+                  type="search"
+                  placeholder="CPU型番で絞り込み（例: 9800X3D, 12600）"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+              </div>
+
+              <div class="select-wrap">
+                <select id="cpu-select" class="part-select" aria-label="CPUモデル選択"></select>
+                <m3e-icon class="select-chevron" variant="rounded" name="expand_more"></m3e-icon>
+              </div>
+
+              <div class="part-meta-row">
+                <span id="cpu-meta-gen">Zen 5 (2024-26)</span>
+                <span class="meta-badge" id="cpu-est-badge" style="display:none;">推定値</span>
+              </div>
+            </div>
+
+            <!-- GPU Selector Box -->
+            <div class="part-box">
+              <div class="part-head">
+                <label class="part-title" for="gpu-select">
+                  <span class="part-dot is-gpu" aria-hidden="true"></span>
+                  GPU
+                </label>
+                <span class="meta-badge" id="gpu-vram-badge">VRAM 12GB</span>
+              </div>
+
+              <div class="filter-input-wrap">
+                <m3e-icon variant="rounded" name="search"></m3e-icon>
+                <input
+                  id="gpu-search"
+                  type="search"
+                  placeholder="GPU型番で絞り込み（例: 5070, 9070, 1080）"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+              </div>
+
+              <div class="select-wrap">
+                <select id="gpu-select" class="part-select" aria-label="GPUモデル選択"></select>
+                <m3e-icon class="select-chevron" variant="rounded" name="expand_more"></m3e-icon>
+              </div>
+
+              <div class="gpu-res-bars" id="gpu-res-bars" aria-label="解像度別GPU指数">
+                <button type="button" class="gpu-res-chip" data-res="0">
+                  <span class="gpu-res-k">1080p 指数</span>
+                  <span class="gpu-res-v" id="gpu-s-0">65.1</span>
+                </button>
+                <button type="button" class="gpu-res-chip is-active" data-res="1">
+                  <span class="gpu-res-k">1440p 指数</span>
+                  <span class="gpu-res-v" id="gpu-s-1">57.6</span>
+                </button>
+                <button type="button" class="gpu-res-chip" data-res="2">
+                  <span class="gpu-res-k">4K 指数</span>
+                  <span class="gpu-res-v" id="gpu-s-2">49.0</span>
+                </button>
+              </div>
+
+              <div class="part-meta-row">
+                <span id="gpu-meta-gen">GeForce RTX 50 (2025)</span>
+              </div>
+
+              <div class="tgp-note" id="gpu-tgp-note" aria-live="polite">
+                <m3e-icon variant="rounded" name="info"></m3e-icon>
+                <span id="gpu-tgp-text"></span>
+              </div>
+            </div>
+
+            <!-- Quick Presets -->
+            <div class="presets-box">
+              <span class="section-label">
+                <m3e-icon variant="rounded" name="auto_awesome"></m3e-icon>
+                クイックプリセット
+              </span>
+              <div class="preset-pills" id="preset-pills"></div>
+            </div>
+          </section>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- SHARED FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <span>&copy; stone block 2026 &middot; Version 3.0.0</span>
+        <div class="footer-links">
+          <a href="/">ホーム</a>
+          <a href="/about/">About</a>
+          <a href="/stats/">Stats</a>
+          <a href="/#all-links">リンク一覧</a>
+          <button type="button" id="footer-open-launcher-btn">クイック移動 (Ctrl+K)</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- SHARED QUICK LAUNCHER DIALOG (Ctrl + K) -->
+    <m3e-dialog id="launcher-dialog" aria-label="クイック移動ランチャー">
+      <div slot="header" class="launcher-header">
+        <m3e-icon variant="rounded" name="bolt" filled></m3e-icon>
+        <span>クイック移動</span>
+      </div>
+
+      <div>
+        <div class="launcher-search-box">
+          <m3e-icon variant="rounded" name="search"></m3e-icon>
+          <input
+            id="launcher-input"
+            type="search"
+            placeholder="ページ・作品・SNS・テーマを検索..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+        <div class="launcher-list" id="launcher-list" role="listbox" aria-label="移動先候補"></div>
+      </div>
+
+      <div slot="actions">
+        <m3e-button variant="text" size="small">
+          <m3e-dialog-action>閉じる</m3e-dialog-action>
+        </m3e-button>
+      </div>
+    </m3e-dialog>
+
+  </m3e-theme>
+
+  <script>
+    /* ============================================================
+       SHARED THEME & LAUNCHER
+       ============================================================ */
+    const themeEl = document.getElementById("app-theme");
+    const schemeBtn = document.getElementById("scheme-btn");
+    const paletteMenu = document.getElementById("palette-menu");
+    const launcherDialog = document.getElementById("launcher-dialog");
+    const launcherInput = document.getElementById("launcher-input");
+    const launcherList = document.getElementById("launcher-list");
+
+    const THEME_SEED_KEY = "stoneblock-m3e-seed";
+    const THEME_SCHEME_KEY = "stoneblock-m3e-scheme";
+
+    function syncThemeUI() {
+      if (!themeEl) return;
+      const dark = Boolean(themeEl.isDark);
+      document.body.classList.toggle("is-dark", dark);
+      if (schemeBtn) schemeBtn.selected = dark;
+    }
+
+    function setThemeColor(hex) {
+      if (!themeEl) return;
+      themeEl.setAttribute("color", hex);
+      try { localStorage.setItem(THEME_SEED_KEY, hex); } catch {}
+    }
+
+    function toggleDarkMode() {
+      if (!themeEl) return;
+      const next = themeEl.isDark ? "light" : "dark";
+      themeEl.setAttribute("scheme", next);
+      try { localStorage.setItem(THEME_SCHEME_KEY, next); } catch {}
+      requestAnimationFrame(syncThemeUI);
+    }
+
+    try {
+      const savedSeed = localStorage.getItem(THEME_SEED_KEY);
+      if (savedSeed) themeEl.setAttribute("color", savedSeed);
+      const savedScheme = localStorage.getItem(THEME_SCHEME_KEY);
+      if (savedScheme === "light" || savedScheme === "dark") {
+        themeEl.setAttribute("scheme", savedScheme);
+      }
+    } catch {}
+
+    customElements.whenDefined("m3e-theme").then(() => {
+      document.body.classList.add("m3e-ready");
+      syncThemeUI();
+    });
+    setTimeout(() => document.body.classList.add("m3e-ready"), 900);
+
+    themeEl?.addEventListener("change", syncThemeUI);
+    schemeBtn?.addEventListener("click", toggleDarkMode);
+
+    paletteMenu?.addEventListener("click", (e) => {
+      const item = e.target.closest("m3e-menu-item[data-seed]");
+      if (item) setThemeColor(item.getAttribute("data-seed"));
+    });
+
+    /* ============================================================
+       COMPLETE HARDWARE & GAME DATASET (Exact 379-model dataset)
+       ============================================================ */
+    /*__DATA_BLOCK__*/
+
+    const RESOLUTIONS = ["1080p", "1440p", "4K"];
+    const BALANCE_MARGIN = 15;
+
+    const getGroupVendor = (group) => {
+      const firstName = group?.[1]?.[0]?.[0] || "";
+      return /^(Ryzen|Threadripper|Athlon)\b/i.test(firstName) ? "AMD" : "Intel";
+    };
+
+    const filterCpuGroupsByVendor = (groups, vendor) =>
+      groups.filter((g) => getGroupVendor(g) === vendor);
+
+    const flattenParts = (groups, isGpu) =>
+      groups.flatMap(([gen, items]) =>
+        items.map((item) =>
+          isGpu
+            ? { g: gen, n: item[0], v: item[1], s: item.slice(2) }
+            : { g: gen, n: item[0], v: "", s: [item[1]], e: item[2] }
+        )
+      );
+
+    const PLATFORMS = {
+      desktop: {
+        label: "デスクトップ",
+        cpu: DESKTOP_CPUS,
+        gpu: DESKTOP_GPUS,
+        defaults: {
+          cpuVendor: "AMD",
+          cpuByVendor: { AMD: "Ryzen 7 9800X3D", Intel: "Core Ultra 7 270K Plus" },
+          g: "RTX 5070",
+        },
+        presets: [
+          { label: "作者のPC (12600K + GTX 1080)", vendor: "Intel", cpu: "Core i5-12600K/KF", gpu: "GTX 1080", res: 0, icon: "person" },
+          { label: "王道WQHD (9800X3D + 5070 Ti)", vendor: "AMD", cpu: "Ryzen 7 9800X3D", gpu: "RTX 5070 Ti", res: 1, icon: "stars" },
+          { label: "最強4K (9950X3D + RTX 5090)", vendor: "AMD", cpu: "Ryzen 9 9950X3D", gpu: "RTX 5090", res: 2, icon: "bolt" },
+          { label: "事件構成 (i3-6100 + RTX 5090)", vendor: "Intel", cpu: "Core i3-6100", gpu: "RTX 5090", res: 0, icon: "warning" },
+        ],
+      },
+      laptop: {
+        label: "ノート",
+        cpu: LAPTOP_CPUS,
+        gpu: LAPTOP_GPUS,
+        defaults: {
+          cpuVendor: "AMD",
+          cpuByVendor: { AMD: "Ryzen 9 9955HX3D", Intel: "Core Ultra X9 388H" },
+          g: "GeForce RTX 5070 Ti Laptop GPU",
+        },
+        presets: [
+          { label: "最強ノート (9955HX3D + 5090M)", vendor: "AMD", cpu: "Ryzen 9 9955HX3D", gpu: "GeForce RTX 5090 Laptop GPU", res: 1, icon: "bolt" },
+          { label: "Panther Lake + 5070 Ti", vendor: "Intel", cpu: "Core Ultra X9 388H", gpu: "GeForce RTX 5070 Ti Laptop GPU", res: 1, icon: "stars" },
+          { label: "ミドル (8845HS + RTX 4060M)", vendor: "AMD", cpu: "Ryzen 7 8845HS", gpu: "GeForce RTX 4060 Laptop GPU", res: 0, icon: "laptop_mac" },
+        ],
+      },
+    };
+
+    /* Exact original bottleneck calculation formula */
+    function calcBottleneck(cpuItem, gpuItem, weight, resIndex) {
+      const cpuScore = cpuItem.s[0];
+      const gpuScore = gpuItem.s[resIndex];
+      if (!Number.isFinite(gpuScore)) return { missing: true };
+      const diff = Math.abs(cpuScore - gpuScore);
+      const ratioTarget = Math.sqrt(weight / (1 - weight));
+      const balanceRatio = cpuScore / gpuScore / ratioTarget;
+      const side = balanceRatio < 1 ? "c" : "g";
+      const rawGap = (balanceRatio < 1 ? 1 - balanceRatio : 1 - 1 / balanceRatio) * 100;
+      if (diff <= BALANCE_MARGIN) {
+        return { side, gap: 0, bal: true, d: diff };
+      }
+      return {
+        side,
+        gap: rawGap * Math.min(1, (diff - BALANCE_MARGIN) / BALANCE_MARGIN),
+        bal: false,
+        d: diff,
+      };
+    }
+
+    function getVerdict(res) {
+      if (res.bal) return { t: "ほぼ完璧なバランス", k: "ok-c" };
+      const sideLabel = res.side === "c" ? "CPU" : "GPU";
+      const colorClass = res.side === "c" ? "cpu-c" : "gpu-c";
+      if (res.gap >= 70) {
+        return { t: "これはボトルネックというより事件です", k: "incident-c" };
+      }
+      return {
+        t: sideLabel + (res.gap <= 20 ? "がわずかにボトルネック" : res.gap <= 40 ? "がボトルネック気味" : "が強くボトルネック"),
+        k: colorClass,
+      };
+    }
+
+    /* ============================================================
+       EASTER EGG TOAST SYSTEM (All original gags preserved!)
+       ============================================================ */
+    const gagToastEl = document.getElementById("gag-toast");
+    const gagToastMsgEl = document.getElementById("gag-toast-msg");
+    let gagTimer = null;
+
+    const toastApi = {
+      _clearClasses() {
+        gagToastEl?.classList.remove("title-gag-pop", "bottom-gag");
+      },
+      _open(text, classes, duration, restartAnim) {
+        if (!gagToastEl || !gagToastMsgEl) return;
+        gagToastMsgEl.textContent = text;
+        this._clearClasses();
+        if (restartAnim) {
+          gagToastEl.classList.remove("show");
+          void gagToastEl.offsetWidth;
+        }
+        gagToastEl.classList.add(...classes);
+        clearTimeout(gagTimer);
+        if (duration > 0) {
+          gagTimer = setTimeout(() => {
+            gagToastEl.classList.remove("show");
+            this._clearClasses();
+          }, duration);
+        }
+      },
+      show(text, dur = 1400) { this._open(text, ["show"], dur, false); },
+      bottom(text, dur = 3000) { this._open(text, ["bottom-gag", "show"], dur, true); },
+      title(text, dur = 1800) { this._open(text, ["show", "title-gag-pop"], dur, true); },
+      hide() {
+        clearTimeout(gagTimer);
+        gagToastEl?.classList.remove("show");
+        this._clearClasses();
+      },
+    };
+
+    function formatAwayDuration(ms) {
+      const secTotal = Math.floor(ms / 1000);
+      const minTotal = Math.floor(secTotal / 60);
+      const hr = Math.floor(minTotal / 60);
+      const min = minTotal % 60;
+      const sec = secTotal % 60;
+      if (hr > 0) return sec > 0 ? `${hr}時間${min}分${sec}秒` : min > 0 ? `${hr}時間${min}分` : `${hr}時間`;
+      if (minTotal > 0) return sec > 0 ? `${minTotal}分${sec}秒` : `${minTotal}分`;
+      return `${Math.max(1, secTotal)}秒`;
+    }
+
+    // Idle / Away / Ctrl / Orientation Easter Eggs
+    (() => {
+      let idleTimer = null;
+      let hiddenAt = null;
+      let idleShown = false;
+
+      const isVisible = () => document.visibilityState === "visible";
+      const clearIdle = () => { clearTimeout(idleTimer); idleTimer = null; };
+      const armIdle = () => {
+        clearIdle();
+        if (idleShown || !isVisible()) return;
+        idleTimer = setTimeout(() => {
+          if (!idleShown && isVisible()) {
+            toastApi.show("何してん、放置？それとも悩んでる？\n画面の前にいますかー？", 4200);
+            idleShown = true;
+          }
+        }, 5 * 60 * 1000);
+      };
+
+      const onHide = () => {
+        if (hiddenAt === null) hiddenAt = Date.now();
+        clearIdle();
+      };
+
+      const onReturn = () => {
+        if (isVisible()) {
+          if (hiddenAt !== null) {
+            const away = Date.now() - hiddenAt;
+            if (away >= 10 * 60 * 1000) {
+              toastApi.bottom(`${formatAwayDuration(away)}ぶりに戻ってきた、久しぶり(？)`, 3000);
+            }
+            hiddenAt = null;
+          }
+          armIdle();
+        }
+      };
+
+      document.addEventListener("visibilitychange", () => (document.visibilityState === "hidden" ? onHide() : onReturn()));
+      window.addEventListener("blur", () => { onHide(); toastApi.hide(); });
+      window.addEventListener("focus", onReturn);
+
+      document.addEventListener("keydown", (e) => {
+        if (launcherDialog.open) return;
+        if (e.key === "Control" && !e.repeat) {
+          toastApi.show("タブ消したりしないよね…？", 0);
+          return;
+        }
+        if (e.ctrlKey && !e.altKey && !e.metaKey && e.key.toLowerCase() === "t") {
+          document.title = "新しいタブ開くな！！";
+          toastApi.show("新しいタブ開くな！！");
+        }
+      });
+
+      document.addEventListener("keyup", (e) => {
+        if (e.key === "Control") toastApi.hide();
+      });
+
+      const landscapeMq = window.matchMedia("(orientation: landscape)");
+      const onOrient = () => {
+        if (landscapeMq.matches && window.innerHeight <= 560) {
+          toastApi.show("横画面にしたな？\nPCになったわけではありません", 2400);
+        }
+      };
+      landscapeMq.addEventListener?.("change", onOrient);
+      window.addEventListener("orientationchange", onOrient);
+      armIdle();
+    })();
+
+    // Title 20-click Easter Egg
+    (() => {
+      let clickCount = 0;
+      let resetTimer = null;
+      const msgs = {
+        5: ["そこを押しても何も起こらんよ", 1800],
+        10: ["何回押してん()\n何回押してもバランス良くならんよ？", 2600],
+        15: ["あと5回押したらバランス良くなる", 2000],
+        20: ["わけないw", 1600],
+      };
+      document.getElementById("page-title")?.addEventListener("click", () => {
+        if (clickCount >= 20) return;
+        clickCount += 1;
+        clearTimeout(resetTimer);
+        if (msgs[clickCount]) toastApi.title(...msgs[clickCount]);
+        if (clickCount !== 20) {
+          resetTimer = setTimeout(() => {
+            if (clickCount < 20) clickCount = 0;
+          }, 2800);
+        }
+      });
+    })();
+
+    /* ============================================================
+       STATE & RENDER ENGINE
+       ============================================================ */
+    const remembered = Object.fromEntries(
+      Object.entries(PLATFORMS).map(([k, cfg]) => [
+        k,
+        { cpuVendor: cfg.defaults.cpuVendor, cpu: { ...cfg.defaults.cpuByVendor }, g: cfg.defaults.g },
+      ])
+    );
+
+    const state = {
+      platform: "desktop",
+      vendor: PLATFORMS.desktop.defaults.cpuVendor,
+      cpu: PLATFORMS.desktop.defaults.cpuByVendor[PLATFORMS.desktop.defaults.cpuVendor],
+      gpu: PLATFORMS.desktop.defaults.g,
+      res: 1, // 0:1080p, 1:1440p, 2:4K
+      gameIdx: 0,
+      cpuQuery: "",
+      gpuQuery: "",
+    };
+
+    const gagTracker = { hi: null, lo: false, res: state.res };
+
+    const cpuSelectEl = document.getElementById("cpu-select");
+    const gpuSelectEl = document.getElementById("gpu-select");
+    const cpuSearchEl = document.getElementById("cpu-search");
+    const gpuSearchEl = document.getElementById("gpu-search");
+    const gameRowsEl = document.getElementById("game-rows");
+    const presetPillsEl = document.getElementById("preset-pills");
+
+    function resolveCpuFor(platform, vendor) {
+      const list = flattenParts(filterCpuGroupsByVendor(PLATFORMS[platform].cpu, vendor), false);
+      const mem = remembered[platform].cpu[vendor];
+      const def = PLATFORMS[platform].defaults.cpuByVendor[vendor];
+      if (list.some((x) => x.n === mem)) return mem;
+      if (list.some((x) => x.n === def)) return def;
+      return list[0]?.n || "";
+    }
+
+    function populateCpuSelect() {
+      const groups = filterCpuGroupsByVendor(PLATFORMS[state.platform].cpu, state.vendor);
+      const q = state.cpuQuery.trim().toLowerCase();
+      cpuSelectEl.innerHTML = "";
+      let firstMatch = null;
+      let hasSelected = false;
+
+      groups.forEach(([gen, items]) => {
+        const filtered = q
+          ? items.filter((item) => `${item[0]} ${gen}`.toLowerCase().includes(q))
+          : items;
+        if (!filtered.length) return;
+        const og = document.createElement("optgroup");
+        og.label = gen;
+        filtered.forEach((item) => {
+          const opt = document.createElement("option");
+          opt.value = item[0];
+          opt.textContent = item[0];
+          if (!firstMatch) firstMatch = item[0];
+          if (item[0] === state.cpu) hasSelected = true;
+          og.appendChild(opt);
+        });
+        cpuSelectEl.appendChild(og);
+      });
+
+      if (!cpuSelectEl.options.length) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "一致するCPUがありません";
+        cpuSelectEl.appendChild(opt);
+        return;
+      }
+
+      if (!hasSelected && firstMatch) {
+        state.cpu = firstMatch;
+        remembered[state.platform].cpu[state.vendor] = firstMatch;
+      }
+      cpuSelectEl.value = state.cpu;
+    }
+
+    function populateGpuSelect() {
+      const groups = PLATFORMS[state.platform].gpu;
+      const q = state.gpuQuery.trim().toLowerCase();
+      gpuSelectEl.innerHTML = "";
+      let firstMatch = null;
+      let hasSelected = false;
+
+      groups.forEach(([gen, items]) => {
+        const filtered = q
+          ? items.filter((item) => `${item[0]} ${item[1]} ${gen}`.toLowerCase().includes(q))
+          : items;
+        if (!filtered.length) return;
+        const og = document.createElement("optgroup");
+        og.label = gen;
+        filtered.forEach((item) => {
+          const opt = document.createElement("option");
+          opt.value = item[0];
+          opt.textContent = `${item[0]} (${item[1]})`;
+          if (!firstMatch) firstMatch = item[0];
+          if (item[0] === state.gpu) hasSelected = true;
+          og.appendChild(opt);
+        });
+        gpuSelectEl.appendChild(og);
+      });
+
+      if (!gpuSelectEl.options.length) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "一致するGPUがありません";
+        gpuSelectEl.appendChild(opt);
+        return;
+      }
+
+      if (!hasSelected && firstMatch) {
+        state.gpu = firstMatch;
+        remembered[state.platform].g = firstMatch;
+      }
+      gpuSelectEl.value = state.gpu;
+    }
+
+    function renderPresets() {
+      const presets = PLATFORMS[state.platform].presets;
+      presetPillsEl.innerHTML = "";
+      presets.forEach((p) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "preset-pill";
+        btn.innerHTML = `<m3e-icon variant="rounded" name="${p.icon}"></m3e-icon><span></span>`;
+        btn.querySelector("span").textContent = p.label;
+        btn.addEventListener("click", () => {
+          state.vendor = p.vendor;
+          state.cpu = p.cpu;
+          state.gpu = p.gpu;
+          state.res = p.res;
+          state.cpuQuery = "";
+          state.gpuQuery = "";
+          cpuSearchEl.value = "";
+          gpuSearchEl.value = "";
+          remembered[state.platform].cpuVendor = p.vendor;
+          remembered[state.platform].cpu[p.vendor] = p.cpu;
+          remembered[state.platform].g = p.gpu;
+          syncAllUI(true);
+        });
+        presetPillsEl.appendChild(btn);
+      });
+    }
+
+    let lastCopySummary = "";
+
+    function renderResults() {
+      const cpuList = flattenParts(filterCpuGroupsByVendor(PLATFORMS[state.platform].cpu, state.vendor), false);
+      const gpuList = flattenParts(PLATFORMS[state.platform].gpu, true);
+      const cpuItem = cpuList.find((x) => x.n === state.cpu) || cpuList[0];
+      const gpuItem = gpuList.find((x) => x.n === state.gpu) || gpuList[0];
+      if (!cpuItem || !gpuItem) return;
+
+      // Spec & Resolution Easter Eggs (exact original thresholds & lines)
+      const cpuBase = Number(cpuItem.s[0]);
+      const gpu1080 = Number(gpuItem.s[0]);
+      const isHiFhd = state.res === 0 && (cpuBase >= 90 || gpu1080 >= 65);
+      if (gagTracker.hi !== null && !gagTracker.hi && isHiFhd) {
+        toastApi.bottom("そのスペックでFHDなのもったいなくね？WQHDにしたほうがいいよ", 3200);
+      }
+      gagTracker.hi = isHiFhd;
+
+      const isLo4k = state.res === 2 && (cpuBase <= 40 || gpu1080 <= 37.5);
+      if (!gagTracker.lo && isLo4k) {
+        toastApi.bottom("それで4K…？", 2200);
+      }
+      gagTracker.lo = isLo4k;
+
+      if (gagTracker.res !== state.res && state.res === 2 && state.platform === "laptop") {
+        toastApi.bottom(
+          "ノートなのに4Kのやつ持ってんの…？金持ってんなー、もし持ってなかったらできるわけねーだろ\nえ、外部モニター？知らんよ(？)",
+          4200
+        );
+      }
+      gagTracker.res = state.res;
+
+      const activeGame = GAMES[state.gameIdx];
+      const resName = RESOLUTIONS[state.res];
+      const calc = calcBottleneck(cpuItem, gpuItem, activeGame[1][state.res], state.res);
+
+      // Context & Plates
+      document.getElementById("ctx-game").textContent = activeGame[0];
+      document.getElementById("ctx-res").textContent = resName;
+
+      document.getElementById("plate-cpu-vendor").textContent = state.vendor;
+      document.getElementById("plate-cpu-score").textContent = cpuItem.s[0].toFixed(1);
+      document.getElementById("plate-cpu-name").textContent = cpuItem.n;
+      document.getElementById("plate-cpu-gen").textContent = cpuItem.g + (cpuItem.e ? " · 推定値" : "");
+
+      document.getElementById("plate-gpu-vram").textContent = `VRAM ${gpuItem.v}`;
+      document.getElementById("plate-gpu-score").textContent = Number.isFinite(gpuItem.s[state.res])
+        ? gpuItem.s[state.res].toFixed(1)
+        : "—";
+      document.getElementById("plate-gpu-name").textContent = gpuItem.n;
+      document.getElementById("plate-gpu-gen").textContent = gpuItem.g;
+
+      // Right Panel Metadata & GPU 3-Resolution Scores
+      document.getElementById("cpu-meta-gen").textContent = cpuItem.g;
+      document.getElementById("cpu-est-badge").style.display = cpuItem.e ? "inline-flex" : "none";
+      document.getElementById("gpu-vram-badge").textContent = `VRAM ${gpuItem.v}`;
+      document.getElementById("gpu-meta-gen").textContent = gpuItem.g;
+
+      for (let r = 0; r < 3; r++) {
+        const val = gpuItem.s[r];
+        document.getElementById(`gpu-s-${r}`).textContent = Number.isFinite(val) ? val.toFixed(1) : "—";
+        const chip = document.querySelector(`.gpu-res-chip[data-res="${r}"]`);
+        chip?.classList.toggle("is-active", state.res === r);
+      }
+
+      const tgpNote = document.getElementById("gpu-tgp-note");
+      const tgpText = document.getElementById("gpu-tgp-text");
+      if (state.platform === "laptop") {
+        tgpText.textContent = `同じ ${gpuItem.n} でも TGP により性能が変わります`;
+        tgpNote.classList.add("show");
+      } else {
+        tgpNote.classList.remove("show");
+      }
+
+      // Seesaw Tilt & Verdict
+      let tilt = "0deg";
+      let verdictTitle = "実測データなし";
+      let verdictClass = "";
+      let verdictDesc = `${gpuItem.n} の ${resName} 実測値をこのデータセットでは掲載していません`;
+
+      if (!calc.missing) {
+        const v = getVerdict(calc);
+        const angle = calc.bal ? Math.min(calc.d / BALANCE_MARGIN, 1) * 0.8 : Math.min(calc.gap / 50, 1) * 10;
+        tilt = `${(calc.side === "g" ? angle : -angle).toFixed(1)}deg`;
+        verdictTitle = v.t;
+        verdictClass = v.k;
+        verdictDesc = calc.bal
+          ? `CPUとGPUの指数差は ${calc.d.toFixed(1)}（誤差 15 以内）`
+          : `${calc.side === "c" ? "CPU" : "GPU"}の余力が相手より約 ${calc.gap.toFixed(0)}% 少ない状態`;
+      }
+
+      document.getElementById("balance-beam").style.setProperty("--tilt", tilt);
+      const vBar = document.getElementById("verdict-bar");
+      const vTitleEl = document.getElementById("verdict-title");
+      const vDescEl = document.getElementById("verdict-desc");
+      vBar.className = `verdict-bar ${verdictClass}`.trim();
+      vTitleEl.className = `verdict-heading ${verdictClass}`.trim();
+      vTitleEl.textContent = verdictTitle;
+      vDescEl.textContent = verdictDesc;
+
+      // 6-Game Matrix
+      gameRowsEl.innerHTML = "";
+      const summaryLines = [
+        `CPU / GPU ボトルネックチェック [${PLATFORMS[state.platform].label} · ${resName}]`,
+        `CPU: ${cpuItem.n} (${cpuItem.s[0].toFixed(1)})`,
+        `GPU: ${gpuItem.n} (${Number.isFinite(gpuItem.s[state.res]) ? gpuItem.s[state.res].toFixed(1) : "実測なし"} / VRAM ${gpuItem.v})`,
+        `判定 (${activeGame[0]}): ${verdictTitle} — ${verdictDesc}`,
+      ];
+
+      const frag = document.createDocumentFragment();
+      GAMES.forEach((game, idx) => {
+        const gCalc = calcBottleneck(cpuItem, gpuItem, game[1][state.res], state.res);
+        const row = document.createElement("button");
+        row.type = "button";
+        row.className = `game-row${idx === state.gameIdx ? " is-on" : ""}`;
+        row.addEventListener("click", () => {
+          state.gameIdx = idx;
+          renderResults();
+        });
+
+        const nameEl = document.createElement("span");
+        nameEl.className = "game-row-name";
+        nameEl.textContent = game[0];
+
+        const trackEl = document.createElement("span");
+        trackEl.className = "game-track";
+
+        const valEl = document.createElement("span");
+        valEl.className = "game-row-val";
+
+        if (gCalc.missing) {
+          valEl.textContent = "データなし";
+        } else {
+          const gv = getVerdict(gCalc);
+          const pct = (Math.min(gCalc.gap, 60) / 60) * 50;
+          const fill = document.createElement("span");
+          fill.className = "game-fill";
+          if (gCalc.bal) {
+            fill.style.left = "calc(50% - 4px)";
+            fill.style.width = "8px";
+            fill.style.backgroundColor = "var(--bn-ok)";
+          } else if (gCalc.side === "c") {
+            fill.style.right = "50%";
+            fill.style.width = `${pct}%`;
+            fill.style.backgroundColor = "var(--bn-cpu)";
+          } else {
+            fill.style.left = "50%";
+            fill.style.width = `${pct}%`;
+            fill.style.backgroundColor = "var(--bn-gpu)";
+          }
+          trackEl.appendChild(fill);
+          valEl.classList.add(gv.k);
+          valEl.textContent = gCalc.bal ? "バランス" : `${gCalc.side === "c" ? "CPU" : "GPU"} ${gCalc.gap.toFixed(0)}%`;
+        }
+
+        row.append(nameEl, trackEl, valEl);
+        frag.appendChild(row);
+      });
+      gameRowsEl.appendChild(frag);
+
+      lastCopySummary = summaryLines.join("\n");
+    }
+
+    function syncAllUI(rebuildSelects = true) {
+      document.querySelectorAll(".platform-btn").forEach((b) => {
+        const active = b.dataset.platform === state.platform;
+        b.classList.toggle("is-on", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      document.querySelectorAll(".vendor-btn").forEach((b) => {
+        const active = b.dataset.vendor === state.vendor;
+        b.classList.toggle("is-on", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      document.querySelectorAll(".res-btn").forEach((b) => {
+        b.classList.toggle("is-on", Number(b.dataset.res) === state.res);
+      });
+
+      if (rebuildSelects) {
+        populateCpuSelect();
+        populateGpuSelect();
+        renderPresets();
+      }
+      renderResults();
+    }
+
+    // Event Wiring
+    document.querySelectorAll(".platform-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextP = btn.dataset.platform;
+        if (nextP === state.platform) return;
+        remembered[state.platform].cpu[state.vendor] = state.cpu;
+        remembered[state.platform].cpuVendor = state.vendor;
+        remembered[state.platform].g = state.gpu;
+
+        state.platform = nextP;
+        state.vendor = remembered[nextP].cpuVendor;
+        state.cpu = resolveCpuFor(nextP, state.vendor);
+        const gpuList = flattenParts(PLATFORMS[nextP].gpu, true);
+        state.gpu = gpuList.some((x) => x.n === remembered[nextP].g)
+          ? remembered[nextP].g
+          : PLATFORMS[nextP].defaults.g;
+        state.cpuQuery = "";
+        state.gpuQuery = "";
+        cpuSearchEl.value = "";
+        gpuSearchEl.value = "";
+        syncAllUI(true);
+      });
+    });
+
+    document.querySelectorAll(".vendor-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextV = btn.dataset.vendor;
+        if (nextV === state.vendor) return;
+        remembered[state.platform].cpu[state.vendor] = state.cpu;
+        state.vendor = nextV;
+        state.cpu = resolveCpuFor(state.platform, nextV);
+        remembered[state.platform].cpuVendor = nextV;
+        remembered[state.platform].cpu[nextV] = state.cpu;
+        state.cpuQuery = "";
+        cpuSearchEl.value = "";
+        syncAllUI(true);
+      });
+    });
+
+    cpuSelectEl.addEventListener("change", () => {
+      state.cpu = cpuSelectEl.value;
+      remembered[state.platform].cpu[state.vendor] = state.cpu;
+      renderResults();
+    });
+
+    gpuSelectEl.addEventListener("change", () => {
+      state.gpu = gpuSelectEl.value;
+      remembered[state.platform].g = state.gpu;
+      renderResults();
+    });
+
+    cpuSearchEl.addEventListener("input", () => {
+      state.cpuQuery = cpuSearchEl.value;
+      const q = state.cpuQuery.trim().toLowerCase();
+      if (q) {
+        const curHasMatch = filterCpuGroupsByVendor(PLATFORMS[state.platform].cpu, state.vendor)
+          .some(([gen, items]) => items.some((item) => `${item[0]} ${gen}`.toLowerCase().includes(q)));
+        if (!curHasMatch) {
+          const otherVendor = state.vendor === "AMD" ? "Intel" : "AMD";
+          const otherHasMatch = filterCpuGroupsByVendor(PLATFORMS[state.platform].cpu, otherVendor)
+            .some(([gen, items]) => items.some((item) => `${item[0]} ${gen}`.toLowerCase().includes(q)));
+          if (otherHasMatch) {
+            state.vendor = otherVendor;
+            remembered[state.platform].cpuVendor = otherVendor;
+            document.querySelectorAll(".vendor-btn").forEach((b) => {
+              const active = b.dataset.vendor === state.vendor;
+              b.classList.toggle("is-on", active);
+              b.setAttribute("aria-pressed", String(active));
+            });
+          }
+        }
+      }
+      populateCpuSelect();
+      renderResults();
+    });
+
+    gpuSearchEl.addEventListener("input", () => {
+      state.gpuQuery = gpuSearchEl.value;
+      populateGpuSelect();
+      renderResults();
+    });
+
+    document.querySelectorAll(".res-btn, .gpu-res-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.res = Number(btn.dataset.res);
+        syncAllUI(false);
+      });
+    });
+
+    // Copy Verdict Button
+    document.getElementById("copy-verdict-btn")?.addEventListener("click", async () => {
+      if (!lastCopySummary) return;
+      try {
+        await navigator.clipboard.writeText(lastCopySummary);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = lastCopySummary;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      const icon = document.getElementById("copy-verdict-icon");
+      const label = document.getElementById("copy-verdict-label");
+      icon?.setAttribute("name", "check");
+      if (label) label.textContent = "コピーしました";
+      setTimeout(() => {
+        icon?.setAttribute("name", "content_copy");
+        if (label) label.textContent = "結果をコピー";
+      }, 1800);
+    });
+
+    /* ============================================================
+       SHARED QUICK LAUNCHER (Ctrl + K)
+       ============================================================ */
+    const isMac = /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent);
+    const kbdLabel = document.getElementById("kbd-shortcut-label");
+    if (kbdLabel && isMac) kbdLabel.textContent = "⌘ K";
+
+    const COMMANDS = [
+      {
+        group: "ページ・作ったもの",
+        title: "ホーム (stone block)",
+        sub: "/ · トップページへ戻る",
+        icon: "home",
+        keywords: "home top ホーム トップ",
+        run: () => { window.location.href = "/"; },
+      },
+      {
+        group: "ページ・作ったもの",
+        title: "About (stone blockについて)",
+        sub: "/about/ · プロフィール・PC/スマホ環境",
+        icon: "person",
+        keywords: "about プロフィール pc cachyos",
+        run: () => { window.location.href = "/about/"; },
+      },
+      {
+        group: "ページ・作ったもの",
+        title: "ダウンロード統計 (/stats/)",
+        sub: "/stats/ · Modrinth・CurseForge のDL数統計",
+        icon: "bar_chart",
+        keywords: "stats modrinth curseforge 統計",
+        run: () => { window.location.href = "/stats/"; },
+      },
+      {
+        group: "ページ・作ったもの",
+        title: "NoSlop Fast",
+        sub: "/modpack/ · 私が作ったModpack",
+        icon: "bolt",
+        keywords: "modpack noslop fast minecraft",
+        run: () => { window.location.href = "/modpack/"; },
+      },
+      {
+        group: "ページ・作ったもの",
+        title: "色違いを探せ",
+        sub: "/color/ · 色覚チャレンジゲーム",
+        icon: "grid_view",
+        keywords: "color 色違い ゲーム",
+        run: () => { window.location.href = "/color/"; },
+      },
+      {
+        group: "ページ・作ったもの",
+        title: "CPS Test",
+        sub: "/cps/ · クリック速度テスト",
+        icon: "touch_app",
+        keywords: "cps click",
+        run: () => { window.location.href = "/cps/"; },
+      },
+      {
+        group: "操作・カスタマイズ",
+        title: "デスクトップ / ノート切替",
+        sub: "PCプラットフォームを切り替える",
+        icon: "devices",
+        keywords: "desktop laptop ノート デスクトップ",
+        run: () => {
+          const next = state.platform === "desktop" ? "laptop" : "desktop";
+          document.querySelector(`.platform-btn[data-platform="${next}"]`)?.click();
+        },
+      },
+      {
+        group: "操作・カスタマイズ",
+        title: "ライト / ダークモード切替",
+        sub: "画面の配色モードを切り替える",
+        icon: "dark_mode",
+        keywords: "dark light ダーク ライト テーマ",
+        run: () => { toggleDarkMode(); },
+      },
+      {
+        group: "操作・カスタマイズ",
+        title: "テーマカラー: Cobalt",
+        sub: "#2563EB（デフォルト）",
+        icon: "palette",
+        keywords: "color theme cobalt blue 青",
+        run: () => { setThemeColor("#2563EB"); },
+      },
+      {
+        group: "操作・カスタマイズ",
+        title: "テーマカラー: Emerald",
+        sub: "#0F9D58",
+        icon: "palette",
+        keywords: "color theme emerald green 緑",
+        run: () => { setThemeColor("#0F9D58"); },
+      },
+      {
+        group: "操作・カスタマイズ",
+        title: "テーマカラー: Amethyst",
+        sub: "#7C3AED",
+        icon: "palette",
+        keywords: "color theme amethyst purple 紫",
+        run: () => { setThemeColor("#7C3AED"); },
+      },
+      {
+        group: "操作・カスタマイズ",
+        title: "テーマカラー: Terracotta",
+        sub: "#D94E2A",
+        icon: "palette",
+        keywords: "color theme terracotta orange オレンジ",
+        run: () => { setThemeColor("#D94E2A"); },
+      },
+    ];
+
+    let filteredCommands = [...COMMANDS];
+    let activeCmdIndex = 0;
+
+    function esc(str) {
+      return String(str ?? "").replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+      }[ch]));
+    }
+
+    function renderLauncher(query = "") {
+      const q = query.trim().toLowerCase();
+      filteredCommands = q
+        ? COMMANDS.filter((c) => `${c.title} ${c.sub} ${c.keywords}`.toLowerCase().includes(q))
+        : [...COMMANDS];
+      activeCmdIndex = 0;
+
+      if (filteredCommands.length === 0) {
+        launcherList.innerHTML = `<div class="launcher-empty">「${esc(query)}」に一致する項目がありません</div>`;
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      let lastGroup = "";
+      filteredCommands.forEach((cmd, idx) => {
+        if (cmd.group !== lastGroup) {
+          lastGroup = cmd.group;
+          const gl = document.createElement("div");
+          gl.className = "launcher-group-label";
+          gl.textContent = lastGroup;
+          frag.appendChild(gl);
+        }
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `launcher-item${idx === activeCmdIndex ? " is-active" : ""}`;
+        btn.setAttribute("role", "option");
+        btn.innerHTML = `
+          <span class="launcher-item-left">
+            <m3e-icon variant="rounded" name="${cmd.icon}"></m3e-icon>
+            <span>
+              <div class="launcher-item-title"></div>
+              <div class="launcher-item-sub"></div>
+            </span>
+          </span>
+          <m3e-icon variant="rounded" name="arrow_forward" style="font-size:16px;opacity:0.65;"></m3e-icon>
+        `;
+        btn.querySelector(".launcher-item-title").textContent = cmd.title;
+        btn.querySelector(".launcher-item-sub").textContent = cmd.sub;
+        btn.addEventListener("mouseenter", () => setActiveCmd(idx));
+        btn.addEventListener("click", () => runCommand(idx));
+        frag.appendChild(btn);
+      });
+
+      launcherList.innerHTML = "";
+      launcherList.appendChild(frag);
+    }
+
+    function setActiveCmd(idx) {
+      const items = launcherList.querySelectorAll(".launcher-item");
+      if (!items.length) return;
+      activeCmdIndex = (idx + items.length) % items.length;
+      items.forEach((el, i) => el.classList.toggle("is-active", i === activeCmdIndex));
+      items[activeCmdIndex]?.scrollIntoView({ block: "nearest" });
+    }
+
+    async function runCommand(idx) {
+      const cmd = filteredCommands[idx];
+      if (!cmd) return;
+      await launcherDialog.hide();
+      cmd.run();
+    }
+
+    async function openLauncher() {
+      toastApi.hide();
+      launcherInput.value = "";
+      renderLauncher("");
+      await launcherDialog.show();
+      requestAnimationFrame(() => launcherInput.focus());
+    }
+
+    document.getElementById("open-launcher-btn")?.addEventListener("click", openLauncher);
+    document.getElementById("footer-open-launcher-btn")?.addEventListener("click", openLauncher);
+
+    launcherInput.addEventListener("input", () => renderLauncher(launcherInput.value));
+    launcherInput.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        setActiveCmd(activeCmdIndex + 1);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        setActiveCmd(activeCmdIndex - 1);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        runCommand(activeCmdIndex);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        toastApi.hide();
+        if (launcherDialog.open) {
+          launcherDialog.hide();
+        } else {
+          openLauncher();
+        }
+      }
+    });
+
+    renderLauncher("");
+    syncAllUI(true);
+  </script>
+</body>
 </html>
