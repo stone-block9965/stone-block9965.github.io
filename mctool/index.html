@@ -1139,6 +1139,123 @@
     }
 
     /* ============================================================
+       CARD 5: MINECRAFT SERVER STATUS CHECKER
+       ============================================================ */
+    .status-card {
+      grid-column: 1 / -1;
+    }
+
+    .status-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .status-edition-group {
+      display: flex;
+      gap: 4px;
+      border-radius: 999px;
+      background-color: var(--md-sys-color-surface-container-highest);
+      padding: 2px;
+      flex: none;
+    }
+
+    .status-result {
+      border-radius: 16px;
+      padding: 12px 14px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
+      margin-top: 10px;
+      display: none;
+    }
+
+    .status-result.is-visible {
+      display: block;
+    }
+
+    .status-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--md-sys-color-on-surface-variant);
+      display: inline-block;
+      flex: none;
+    }
+
+    .status-dot.is-online {
+      background-color: var(--mc-overworld);
+      box-shadow: 0 0 10px color-mix(in srgb, var(--mc-overworld) 60%, transparent);
+    }
+
+    .status-dot.is-offline {
+      background-color: var(--md-sys-color-error);
+      box-shadow: 0 0 10px color-mix(in srgb, var(--md-sys-color-error) 60%, transparent);
+    }
+
+    .status-text {
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .status-text.is-online {
+      color: var(--mc-overworld);
+    }
+
+    .status-text.is-offline {
+      color: var(--md-sys-color-error);
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+    }
+
+    .status-tile {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .status-k {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .status-v {
+      font-size: 0.9rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status-motd {
+      margin-top: 8px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background-color: color-mix(in srgb, var(--md-sys-color-surface-container) 50%, transparent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      opacity: 0.9;
+      word-break: break-word;
+    }
+
+    .status-error {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--md-sys-color-error);
+    }
+
+    /* ============================================================
        DARK MODE CONTRAST REFINEMENTS
        ============================================================ */
     body.is-dark .total-input-box {
@@ -1894,6 +2011,67 @@
               <m3e-icon slot="icon" variant="rounded" name="content_copy"></m3e-icon>
               コピー
             </m3e-button>
+          </div>
+        </section>
+
+        <!-- ======================================================
+             CARD 5: MINECRAFT SERVER STATUS CHECKER
+             ====================================================== -->
+        <section class="tool-card status-card" aria-label="Minecraftサーバー状態確認">
+          <div class="card-head">
+            <div class="card-title-group">
+              <span class="card-icon" aria-hidden="true">
+                <m3e-shape name="8-leaf-clover"></m3e-shape>
+                <m3e-icon variant="rounded" name="wifi"></m3e-icon>
+              </span>
+              <h2 class="card-title">Minecraft サーバー状態確認</h2>
+            </div>
+            <span class="card-tag">Java / Bedrock 対応</span>
+          </div>
+
+          <div class="status-input-row">
+            <input
+              id="server-ip"
+              class="text-input"
+              type="text"
+              placeholder="例: hypixel.net または 1.2.3.4:25565"
+              maxlength="100"
+            />
+            <div class="status-edition-group" role="group" aria-label="エディション">
+              <button type="button" class="seg-btn is-on" data-edition="java">Java</button>
+              <button type="button" class="seg-btn" data-edition="bedrock">Bedrock</button>
+            </div>
+            <m3e-button variant="filled" size="small" id="check-server-btn">
+              <m3e-icon slot="icon" variant="rounded" name="refresh"></m3e-icon>
+              状態を確認
+            </m3e-button>
+          </div>
+
+          <div id="server-status-result" class="status-result">
+            <div class="status-header">
+              <span id="status-dot" class="status-dot" aria-hidden="true"></span>
+              <span id="status-text" class="status-text">サーバーアドレスを入力して確認してください</span>
+            </div>
+            <div class="status-grid">
+              <div class="status-tile">
+                <span class="status-k">プレイヤー</span>
+                <span class="status-v" id="status-players">-- / --</span>
+              </div>
+              <div class="status-tile">
+                <span class="status-k">バージョン</span>
+                <span class="status-v" id="status-version">--</span>
+              </div>
+              <div class="status-tile">
+                <span class="status-k">応答速度</span>
+                <span class="status-v" id="status-ping">-- ms</span>
+              </div>
+              <div class="status-tile">
+                <span class="status-k">ポート</span>
+                <span class="status-v" id="status-port">--</span>
+              </div>
+            </div>
+            <div id="status-motd" class="status-motd"></div>
+            <div id="status-error" class="status-error" style="display:none;"></div>
           </div>
         </section>
 
@@ -2789,6 +2967,143 @@
     });
 
     /* ============================================================
+       MODULE 5: MINECRAFT SERVER STATUS CHECKER (Java / Bedrock)
+       ============================================================ */
+    const serverIpInput = document.getElementById("server-ip");
+    const checkServerBtn = document.getElementById("check-server-btn");
+    const statusResult = document.getElementById("server-status-result");
+    const statusError = document.getElementById("status-error");
+    const statusDot = document.getElementById("status-dot");
+    const statusText = document.getElementById("status-text");
+    const statusPlayers = document.getElementById("status-players");
+    const statusVersion = document.getElementById("status-version");
+    const statusPing = document.getElementById("status-ping");
+    const statusPort = document.getElementById("status-port");
+    const statusMotd = document.getElementById("status-motd");
+
+    let serverEdition = "java";
+
+    function parseServerAddress(input) {
+      const trimmed = input.trim();
+      if (!trimmed) return null;
+      const [host, port] = trimmed.split(":");
+      return { host: host, port: port ? parseInt(port, 10) : undefined };
+    }
+
+    function serverEndpoint(address, edition) {
+      const encoded = encodeURIComponent(address);
+      return edition === "bedrock"
+        ? `https://api.mcsrvstat.us/bedrock/2/${encoded}`
+        : `https://api.mcsrvstat.us/2/${encoded}`;
+    }
+
+    async function checkServerStatus() {
+      const parsed = parseServerAddress(serverIpInput.value);
+      if (!parsed || !parsed.host) {
+        showToast("サーバーアドレスを入力してください");
+        return;
+      }
+
+      const address = parsed.port ? `${parsed.host}:${parsed.port}` : parsed.host;
+      const endpoint = serverEndpoint(address, serverEdition);
+
+      statusResult.classList.remove("is-visible");
+      statusError.style.display = "none";
+      statusDot.className = "status-dot";
+      statusText.textContent = "確認中…";
+      statusText.className = "status-text";
+
+      const startTime = performance.now();
+
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 12000);
+
+        const response = await fetch(endpoint, { signal: controller.signal });
+        clearTimeout(timeoutId);
+
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+        const data = await response.json();
+        const endTime = performance.now();
+        const pingMs = Math.round(endTime - startTime);
+
+        renderServerStatus(data, parsed.port, pingMs);
+      } catch (err) {
+        statusResult.classList.remove("is-visible");
+        statusError.style.display = "block";
+        statusError.textContent = `接続エラー: ${err.message}`;
+      }
+    }
+
+    function renderServerStatus(data, defaultPort, pingMs) {
+      const online = data.online === true;
+
+      statusResult.classList.add("is-visible");
+      statusError.style.display = "none";
+
+      if (online) {
+        statusDot.className = "status-dot is-online";
+        statusText.textContent = "オンライン";
+        statusText.className = "status-text is-online";
+
+        const players = data.players || {};
+        const onlineCount = players.online != null ? String(players.online) : "--";
+        const maxCount = players.max != null ? String(players.max) : "--";
+        statusPlayers.textContent = `${onlineCount} / ${maxCount}`;
+        statusVersion.textContent = data.version || "--";
+        statusPing.textContent = pingMs != null ? `${pingMs} ms` : "-- ms";
+
+        const port = defaultPort
+          ? String(defaultPort)
+          : serverEdition === "java"
+            ? "25565"
+            : "19132";
+        statusPort.textContent = port;
+
+        // MOTD: mcsrvstat.us は motd.clean / motd.raw 配列を返す
+        const motd = data.motd || {};
+        const motdLines = Array.isArray(motd.clean)
+          ? motd.clean
+          : Array.isArray(motd.raw)
+            ? motd.raw
+            : [];
+        const motdClean = motdLines.join(" ");
+        statusMotd.innerHTML = motdClean
+          ? `<div style="font-size:0.82rem; opacity:0.9; word-break:break-word;">${esc(motdClean)}</div>`
+          : "";
+      } else {
+        statusDot.className = "status-dot is-offline";
+        statusText.textContent = "オフライン";
+        statusText.className = "status-text is-offline";
+        statusPlayers.textContent = "-- / --";
+        statusVersion.textContent = "--";
+        statusPing.textContent = "-- ms";
+        statusPort.textContent = defaultPort
+          ? String(defaultPort)
+          : serverEdition === "java"
+            ? "25565"
+            : "19132";
+        statusMotd.innerHTML = "";
+      }
+    }
+
+    document.querySelectorAll("[data-edition]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        serverEdition = btn.dataset.edition;
+        document.querySelectorAll("[data-edition]").forEach((b) =>
+          b.classList.toggle("is-on", b.dataset.edition === serverEdition)
+        );
+      });
+    });
+
+    checkServerBtn.addEventListener("click", checkServerStatus);
+
+    serverIpInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") checkServerStatus();
+    });
+
+    /* ============================================================
        SHARED QUICK LAUNCHER (Ctrl + K)
        ============================================================ */
     const isMac = /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent);
@@ -3016,5 +3331,6 @@
     renderMotd();
     renderLauncher("");
   </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
