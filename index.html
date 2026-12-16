@@ -783,7 +783,7 @@
 
     .works-grid {
       display: grid;
-      grid-template-columns: 1.12fr 1.14fr 1.24fr 0.84fr 0.96fr 0.86fr;
+      grid-template-columns: 1.02fr 1.06fr 1.16fr 0.78fr 0.88fr 0.78fr 1fr;
       gap: 12px;
       align-items: stretch;
     }
@@ -827,7 +827,7 @@
 
     .work-inner {
       width: 100%;
-      padding: 16px 18px;
+      padding: 15px 15px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -932,7 +932,7 @@
 
     .work-title {
       margin: 0;
-      font-size: 1.04rem;
+      font-size: 0.98rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.25;
@@ -941,7 +941,7 @@
 
     .work-desc {
       margin: 4px 0 0;
-      font-size: 0.8rem;
+      font-size: 0.77rem;
       opacity: 0.84;
       line-height: 1.4;
     }
@@ -1621,6 +1621,7 @@
 
             <nav class="nav-desktop" aria-label="メインナビゲーション">
               <m3e-button variant="text" href="#works">作ったもの</m3e-button>
+              <m3e-button variant="text" href="/tool/">ツール</m3e-button>
               <m3e-button variant="text" id="nav-open-links-btn">リンク</m3e-button>
               <m3e-button variant="text" href="/stats/">Stats</m3e-button>
               <m3e-button variant="text" href="/about/">About</m3e-button>
@@ -1681,6 +1682,10 @@
       <m3e-menu-item id="mobile-open-links-item">
         <m3e-icon slot="icon" variant="rounded" name="link"></m3e-icon>
         すべてのリンクを開く
+      </m3e-menu-item>
+      <m3e-menu-item href="/tool/">
+        <m3e-icon slot="icon" variant="rounded" name="deployed_code"></m3e-icon>
+        ツール置き場 (/tool/)
       </m3e-menu-item>
       <m3e-menu-item href="/stats/">
         <m3e-icon slot="icon" variant="rounded" name="bar_chart"></m3e-icon>
@@ -2014,6 +2019,28 @@
               </div>
             </div>
           </m3e-card>
+
+          <!-- 7: ツール置き場 -->
+          <m3e-card class="work-card" data-cat="tool" variant="filled" actionable href="/tool/">
+            <div class="work-inner">
+              <div class="work-top">
+                <span class="work-badge-icon" aria-hidden="true">
+                  <m3e-shape name="9-sided-cookie"></m3e-shape>
+                  <m3e-icon variant="rounded" name="deployed_code"></m3e-icon>
+                </span>
+                <div class="work-meta-right">
+                  <span class="work-tag">ツール</span>
+                  <span class="work-arrow" aria-hidden="true">
+                    <m3e-icon variant="rounded" name="arrow_forward"></m3e-icon>
+                  </span>
+                </div>
+              </div>
+              <div>
+                <h3 class="work-title">ツール置き場</h3>
+                <p class="work-desc">文字数カウント・QR・画像変換など</p>
+              </div>
+            </div>
+          </m3e-card>
         </div>
       </section>
 
@@ -2031,7 +2058,7 @@
                 <span class="exp-sub">Modrinth・CurseForge・ゲーム・ツール・Stats（/stats/）など</span>
               </div>
             </div>
-            <span class="exp-count-pill">12 リンク</span>
+            <span class="exp-count-pill">13 リンク</span>
           </div>
 
           <div class="drawer-columns">
@@ -2118,6 +2145,20 @@
                   <span class="drawer-item-body">
                     <span class="drawer-item-name">超軽量ホームページ</span>
                     <span class="drawer-item-desc">超軽量というか…適当？</span>
+                  </span>
+                  <m3e-icon class="drawer-item-arrow" variant="rounded" name="arrow_forward"></m3e-icon>
+                </a>
+
+                <a class="drawer-link-item" href="/tool/">
+                  <span class="drawer-item-icon" aria-hidden="true">
+                    <m3e-icon variant="rounded" name="deployed_code"></m3e-icon>
+                  </span>
+                  <span class="drawer-item-body">
+                    <span class="drawer-item-name">
+                      ツール置き場
+                      <span class="new-pill">NEW</span>
+                    </span>
+                    <span class="drawer-item-desc">文字数・GIF・QR など 9 ツール</span>
                   </span>
                   <m3e-icon class="drawer-item-arrow" variant="rounded" name="arrow_forward"></m3e-icon>
                 </a>
@@ -2226,6 +2267,7 @@
     <footer>
       <span>&copy; stone block 2026</span>
       <div class="footer-links">
+        <a href="/tool/">ツール</a>
         <a href="/about/">About</a>
         <a href="/stats/">Stats</a>
         <button type="button" id="footer-open-links-btn">リンク一覧</button>
@@ -2460,6 +2502,14 @@
     if (kbdLabel && isMac) kbdLabel.textContent = "⌘ K";
 
     const COMMANDS = [
+      {
+        group: "ページ・作ったもの",
+        title: "ツール置き場 (/tool/)",
+        sub: "/tool/ · 文字数・GIF・QR・画像変換など 9 ツール",
+        icon: "deployed_code",
+        keywords: "tool ツール 道具 文字数 gif ルーレット unicode 年齢 パスワード qr markdown 画像",
+        run: () => { window.location.href = "/tool/"; },
+      },
       {
         group: "ページ・作ったもの",
         title: "NoSlop Fast",
@@ -2722,5 +2772,6 @@
 
     renderLauncher("");
   </script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ac2d770cee25ca',t:'MTc5NzQwODI2OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ac2d770cee25ca',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
