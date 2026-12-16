@@ -1,0 +1,1763 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>文字数・行数・バイト数カウンター | stone block</title>
+  <meta name="description" content="入力するだけで文字数・行数・バイト数・単語数をリアルタイム集計。日本語/英数字の内訳や UTF-8 / Shift_JIS などの文字コード別バイト数も表示 - stone block" />
+
+  <!-- OGP / Social -->
+  <meta property="og:title" content="文字数・行数・バイト数カウンター | stone block" />
+  <meta property="og:description" content="文字数・行数・バイト数・単語数をリアルタイム集計するカウンター。文字種の内訳と文字コード別バイト数つき" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://stone-block9965.github.io/tool/count/" />
+  <meta property="og:site_name" content="stone block" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Fonts: Expressive Google Sans Flex + Noto Sans JP + Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@6..144,100..1000,0..100&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400..600,0..1,0&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400..600,0..1,0&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Official matraic/m3e (@m3e/web) Material 3 Expressive Web Components -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@m3e/web@2.13.7/dist/all.min.js"></script>
+
+  <style>
+    /* Zero-specificity fallback tokens so <m3e-theme>'s dynamic html{} rules always win */
+    :where(html) {
+      --md-sys-color-primary: #3f5baa;
+      --md-sys-color-on-primary: #ffffff;
+      --md-sys-color-primary-container: #dae2ff;
+      --md-sys-color-on-primary-container: #001849;
+      --md-sys-color-secondary: #535e78;
+      --md-sys-color-on-secondary: #ffffff;
+      --md-sys-color-secondary-container: #d8e2ff;
+      --md-sys-color-on-secondary-container: #101b32;
+      --md-sys-color-tertiary: #006b58;
+      --md-sys-color-on-tertiary: #ffffff;
+      --md-sys-color-tertiary-container: #9ff3dc;
+      --md-sys-color-on-tertiary-container: #002019;
+      --md-sys-color-error: #ba1a1a;
+      --md-sys-color-error-container: #ffdad6;
+      --md-sys-color-on-error-container: #410002;
+      --md-sys-color-surface: #faf8ff;
+      --md-sys-color-surface-container-lowest: #ffffff;
+      --md-sys-color-surface-container-low: #f2f3fc;
+      --md-sys-color-surface-container: #eceef8;
+      --md-sys-color-surface-container-high: #e6e8f2;
+      --md-sys-color-surface-container-highest: #e0e2ec;
+      --md-sys-color-on-surface: #191b23;
+      --md-sys-color-on-surface-variant: #444752;
+      --md-sys-color-outline: #747783;
+      --md-sys-color-outline-variant: #c4c6d3;
+      --md-sys-motion-spring-fast-spatial: cubic-bezier(0.38, 1.21, 0.22, 1);
+      --md-sys-motion-spring-fast-spatial-duration: 350ms;
+      --md-sys-motion-spring-default-spatial: cubic-bezier(0.38, 1.21, 0.22, 1);
+      --md-sys-motion-spring-default-spatial-duration: 500ms;
+      --md-ref-typeface-brand: "Google Sans Flex", "Noto Sans JP", system-ui, sans-serif;
+      --md-ref-typeface-plain: "Google Sans Flex", "Noto Sans JP", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      font-family: "Google Sans Flex", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+      font-variation-settings: "ROND" 50;
+      background-color: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+      transition: background-color 280ms ease, color 280ms ease;
+    }
+
+    m3e-theme {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      width: 100%;
+    }
+
+    body:not(.m3e-ready) main,
+    body:not(.m3e-ready) .topbar-shell,
+    body:not(.m3e-ready) footer {
+      opacity: 0;
+    }
+    body.m3e-ready main,
+    body.m3e-ready .topbar-shell,
+    body.m3e-ready footer {
+      opacity: 1;
+      transition: opacity 220ms ease;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* ============================================================
+       SHARED TOP APP BAR
+       ============================================================ */
+    .topbar-shell {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: color-mix(in srgb, var(--md-sys-color-surface) 88%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 40%, transparent);
+    }
+
+    .topbar-inner {
+      width: 100%;
+      max-width: 1640px;
+      margin: 0 auto;
+    }
+
+    m3e-app-bar {
+      --m3e-app-bar-container-color: transparent;
+      --m3e-app-bar-padding-left: clamp(14px, 2vw, 28px);
+      --m3e-app-bar-padding-right: clamp(14px, 2vw, 28px);
+      --m3e-app-bar-small-container-height: 60px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--md-sys-color-on-surface);
+      padding: 4px 10px 4px 4px;
+      border-radius: 999px;
+      transition: background-color 180ms ease;
+    }
+
+    .brand-link:hover {
+      background-color: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      flex: none;
+    }
+
+    .brand-mark m3e-shape {
+      --m3e-shape-size: 34px;
+      --m3e-shape-container-color: var(--md-sys-color-primary-container);
+      position: absolute;
+      inset: 0;
+      transition: transform var(--md-sys-motion-spring-fast-spatial-duration) var(--md-sys-motion-spring-fast-spatial);
+    }
+
+    .brand-link:hover .brand-mark m3e-shape {
+      transform: rotate(22deg) scale(1.08);
+    }
+
+    .brand-mark m3e-icon {
+      position: relative;
+      z-index: 1;
+      color: var(--md-sys-color-on-primary-container);
+      font-size: 18px;
+    }
+
+    .brand-text {
+      font-size: 1.04rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      font-variation-settings: "opsz" 24, "wght" 800, "ROND" 100;
+      white-space: nowrap;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-desktop {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-divider {
+      width: 1px;
+      height: 20px;
+      background-color: color-mix(in srgb, var(--md-sys-color-outline-variant) 65%, transparent);
+      margin: 0 4px;
+    }
+
+    .launcher-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 10px 0 12px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 75%, transparent);
+      background-color: var(--md-sys-color-surface-container-low);
+      color: var(--md-sys-color-on-surface-variant);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease,
+        transform var(--md-sys-motion-spring-fast-spatial-duration) var(--md-sys-motion-spring-fast-spatial);
+    }
+
+    .launcher-pill:hover {
+      background-color: var(--md-sys-color-surface-container);
+      border-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .launcher-pill:active {
+      transform: scale(0.97);
+    }
+
+    .launcher-pill m3e-icon {
+      font-size: 17px;
+      color: var(--md-sys-color-primary);
+    }
+
+    .launcher-kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background-color: var(--md-sys-color-surface-container-highest);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .nav-mobile-btn {
+      display: none;
+    }
+
+    /* ============================================================
+       TEXT COUNTER — 3-COLUMN BENTO LAYOUT
+       ============================================================ */
+    main {
+      width: 100%;
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: clamp(14px, 1.5vw, 22px) clamp(14px, 2vw, 28px) clamp(14px, 1.6vw, 22px);
+      flex: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .tool-bento {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(288px, 344px);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    /* ── Title Hero ─────────────────────────────────────────── */
+    .tool-hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-primary) 22%, transparent);
+      padding: 18px 22px;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hero-decor {
+      position: absolute;
+      right: -32px;
+      top: -34px;
+      z-index: -1;
+      pointer-events: none;
+      --m3e-shape-size: 138px;
+      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 50%, transparent);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 76%, transparent);
+      color: var(--md-sys-color-on-surface);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-eyebrow m3e-icon {
+      font-size: 14px;
+      color: var(--md-sys-color-primary);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(1.5rem, 2.1vw, 2rem);
+      font-weight: 900;
+      letter-spacing: -0.045em;
+      line-height: 1.08;
+      font-variation-settings: "opsz" 48, "wght" 900, "ROND" 100;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0.86;
+    }
+
+    /* ── Generic Panel Card ─────────────────────────────────── */
+    .panel-card {
+      border-radius: 26px;
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel-card.grow {
+      flex: 1;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .section-label-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-label m3e-icon {
+      font-size: 16px;
+      color: var(--md-sys-color-primary);
+    }
+
+    /* ── Editor Card ────────────────────────────────────────── */
+    .editor-card {
+      gap: 10px;
+    }
+
+    .editor-textarea {
+      width: 100%;
+      min-height: clamp(240px, 36vh, 430px);
+      resize: vertical;
+      padding: 14px 16px;
+      border-radius: 18px;
+      border: 1.5px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
+      background-color: var(--md-sys-color-surface-container-lowest);
+      color: var(--md-sys-color-on-surface);
+      font-family: "Noto Sans JP", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.92rem;
+      line-height: 1.7;
+      tab-size: 4;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .editor-textarea::placeholder {
+      color: color-mix(in srgb, var(--md-sys-color-on-surface-variant) 70%, transparent);
+    }
+
+    .editor-textarea:focus {
+      outline: none;
+      border-color: var(--md-sys-color-primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-sys-color-primary) 18%, transparent);
+    }
+
+    .editor-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      justify-content: space-between;
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* ── Compact Stat Tiles ─────────────────────────────────── */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .stat-grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .stat-tile {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 40%, transparent);
+      min-width: 0;
+    }
+
+    .stat-tile.accent {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      border-color: color-mix(in srgb, var(--md-sys-color-primary) 32%, transparent);
+    }
+
+    .stat-k {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--md-sys-color-on-surface-variant);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stat-tile.accent .stat-k {
+      color: color-mix(in srgb, var(--md-sys-color-on-secondary-container) 78%, transparent);
+    }
+
+    .stat-v {
+      font-size: 1.16rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      font-variation-settings: "opsz" 24, "wght" 800, "ROND" 100;
+      line-height: 1.2;
+    }
+
+    .stat-v.is-large {
+      font-size: 1.5rem;
+    }
+
+    .stat-u {
+      font-size: 0.72rem;
+      font-weight: 700;
+      opacity: 0.7;
+      margin-left: 2px;
+    }
+
+    /* ── Big Number Readout ─────────────────────────────────── */
+    .readout-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .readout-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 14px 16px;
+      border-radius: 20px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
+      min-width: 0;
+    }
+
+    .readout-tile.is-primary {
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border-color: color-mix(in srgb, var(--md-sys-color-primary) 30%, transparent);
+    }
+
+    .readout-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .readout-tile.is-primary .readout-label {
+      color: color-mix(in srgb, var(--md-sys-color-on-primary-container) 78%, transparent);
+    }
+
+    .readout-label m3e-icon {
+      font-size: 15px;
+    }
+
+    .readout-value {
+      font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      font-variant-numeric: tabular-nums;
+      font-variation-settings: "opsz" 48, "wght" 900, "ROND" 100;
+    }
+
+    .readout-sub {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .readout-tile.is-primary .readout-sub {
+      color: color-mix(in srgb, var(--md-sys-color-on-primary-container) 74%, transparent);
+    }
+
+    /* ── Detail Table ───────────────────────────────────────── */
+    .detail-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 2px;
+      border-bottom: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 32%, transparent);
+      font-size: 0.84rem;
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+    }
+
+    .detail-k {
+      font-weight: 700;
+      color: var(--md-sys-color-on-surface-variant);
+      white-space: nowrap;
+    }
+
+    .detail-v {
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    /* ── Encoding Selector ──────────────────────────────────── */
+    .enc-select {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 14px;
+      border: 1.5px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
+      background-color: var(--md-sys-color-surface-container-lowest);
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .enc-select:focus {
+      outline: none;
+      border-color: var(--md-sys-color-primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-sys-color-primary) 18%, transparent);
+    }
+
+    /* ── Sampling Tiles ─────────────────────────────────────── */
+    .sample-note {
+      margin: 0;
+      padding: 8px 12px;
+      border-radius: 14px;
+      background-color: color-mix(in srgb, var(--md-sys-color-tertiary-container) 55%, transparent);
+      color: var(--md-sys-color-on-surface);
+      font-size: 0.76rem;
+      font-weight: 600;
+      line-height: 1.55;
+      display: none;
+    }
+
+    .sample-note.is-visible {
+      display: block;
+    }
+
+    /* ── Dark Mode Tuning ───────────────────────────────────── */
+    body.is-dark .tool-hero-card {
+      background-color: color-mix(in srgb, var(--md-sys-color-primary-container) 46%, var(--md-sys-color-surface-container));
+      color: var(--md-sys-color-on-surface);
+    }
+
+    body.is-dark .readout-tile.is-primary {
+      background-color: color-mix(in srgb, var(--md-sys-color-primary-container) 46%, var(--md-sys-color-surface-container));
+      color: var(--md-sys-color-on-surface);
+    }
+
+    body.is-dark .readout-tile.is-primary .readout-label,
+    body.is-dark .readout-tile.is-primary .readout-sub {
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    /* ============================================================
+       SHARED QUICK LAUNCHER DIALOG (Ctrl + K)
+       ============================================================ */
+    #launcher-dialog {
+      --m3e-dialog-min-width: min(560px, calc(100vw - 32px));
+      --m3e-dialog-max-width: min(580px, calc(100vw - 32px));
+      --m3e-dialog-max-height: min(620px, calc(100dvh - 48px));
+      --m3e-dialog-shape: 28px;
+    }
+
+    .launcher-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .launcher-header m3e-icon {
+      color: var(--md-sys-color-primary);
+    }
+
+    .launcher-search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 14px;
+      height: 48px;
+      border-radius: 16px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 2px solid color-mix(in srgb, var(--md-sys-color-primary) 55%, transparent);
+      margin-bottom: 14px;
+    }
+
+    .launcher-search-box m3e-icon {
+      font-size: 20px;
+      color: var(--md-sys-color-primary);
+      flex: none;
+    }
+
+    .launcher-search-box input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 500;
+    }
+
+    .launcher-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .launcher-group-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--md-sys-color-primary);
+      padding: 8px 10px 4px;
+    }
+
+    .launcher-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 14px;
+      background: transparent;
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 140ms ease;
+    }
+
+    .launcher-item:hover,
+    .launcher-item.is-active {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    .launcher-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .launcher-item-left m3e-icon {
+      font-size: 20px;
+      flex: none;
+      color: var(--md-sys-color-primary);
+    }
+
+    .launcher-item-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .launcher-item-sub {
+      font-size: 0.76rem;
+      opacity: 0.76;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .launcher-empty {
+      text-align: center;
+      padding: 28px 12px;
+      font-size: 0.9rem;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    /* ============================================================
+       SHARED FOOTER
+       ============================================================ */
+    footer {
+      width: 100%;
+      border-top: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
+    }
+
+    .footer-inner {
+      width: 100%;
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: 14px clamp(14px, 2vw, 28px) 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--md-sys-color-primary);
+    }
+
+    /* ============================================================
+       RESPONSIVE BREAKPOINTS
+       ============================================================ */
+    @media (max-width: 1100px) {
+      .tool-bento {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .nav-desktop,
+      .nav-divider,
+      .launcher-pill .launcher-label,
+      .launcher-pill .launcher-kbd {
+        display: none;
+      }
+
+      .launcher-pill {
+        padding: 0;
+        width: 36px;
+        justify-content: center;
+      }
+
+      .nav-mobile-btn {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .readout-row {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-grid.cols-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .panel-card {
+        padding: 14px;
+        border-radius: 22px;
+      }
+
+      .editor-textarea {
+        padding: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+</style>
+</head>
+<body>
+  <!-- Official <m3e-theme> directly under <body> so tokens inject onto <html> -->
+  <m3e-theme id="app-theme" color="#2563EB" variant="expressive" motion="expressive" scheme="auto" strong-focus>
+
+    <!-- SHARED TOP APP BAR -->
+    <div class="topbar-shell">
+      <div class="topbar-inner">
+        <m3e-app-bar size="small">
+          <a slot="title" class="brand-link" href="/" aria-label="stone block ホーム">
+            <span class="brand-mark" aria-hidden="true">
+              <m3e-shape name="12-sided-cookie"></m3e-shape>
+              <m3e-icon variant="rounded" name="deployed_code" filled></m3e-icon>
+            </span>
+            <span class="brand-text">stone block</span>
+          </a>
+
+          <div slot="trailing-icon" class="topbar-actions">
+            <!-- Quick Launcher Trigger -->
+            <button
+              type="button"
+              class="launcher-pill"
+              id="open-launcher-btn"
+              aria-label="クイックランチャーを開く (Ctrl+K)"
+            >
+              <m3e-icon variant="rounded" name="search"></m3e-icon>
+              <span class="launcher-label">クイック移動</span>
+              <span class="launcher-kbd" id="kbd-shortcut-label">Ctrl K</span>
+            </button>
+
+            <!-- Desktop Navigation -->
+            <nav class="nav-desktop" aria-label="メインナビゲーション">
+              <m3e-button variant="tonal" size="small" href="/#works">作ったもの</m3e-button>
+              <m3e-button variant="text" size="small" href="/#all-links">リンク</m3e-button>
+              <m3e-button variant="text" size="small" href="/stats/">Stats</m3e-button>
+              <m3e-button variant="text" size="small" href="/about/">About</m3e-button>
+            </nav>
+
+            <span class="nav-divider" aria-hidden="true"></span>
+
+            <!-- Theme Color Palette -->
+            <m3e-icon-button id="palette-btn" aria-label="テーマカラーを変更">
+              <m3e-icon variant="rounded" name="palette"></m3e-icon>
+              <m3e-menu-trigger for="palette-menu"></m3e-menu-trigger>
+            </m3e-icon-button>
+            <m3e-tooltip for="palette-btn">テーマカラー</m3e-tooltip>
+
+            <!-- Color Scheme Toggle -->
+            <m3e-icon-button id="scheme-btn" variant="tonal" toggle aria-label="ライト／ダークモード切替">
+              <m3e-icon variant="rounded" name="dark_mode"></m3e-icon>
+              <m3e-icon slot="selected" variant="rounded" name="light_mode" filled></m3e-icon>
+            </m3e-icon-button>
+            <m3e-tooltip for="scheme-btn">外観モード</m3e-tooltip>
+
+            <!-- Mobile Menu -->
+            <m3e-icon-button class="nav-mobile-btn" id="mobile-nav-btn" aria-label="メニューを開く">
+              <m3e-icon variant="rounded" name="menu"></m3e-icon>
+              <m3e-menu-trigger for="mobile-nav-menu"></m3e-menu-trigger>
+            </m3e-icon-button>
+          </div>
+        </m3e-app-bar>
+      </div>
+    </div>
+
+    <!-- Palette Menu -->
+    <m3e-menu id="palette-menu">
+      <m3e-menu-item data-seed="#2563EB">
+        <m3e-theme-icon slot="icon" color="#2563EB"></m3e-theme-icon>
+        Cobalt（デフォルト）
+      </m3e-menu-item>
+      <m3e-menu-item data-seed="#0F9D58">
+        <m3e-theme-icon slot="icon" color="#0F9D58"></m3e-theme-icon>
+        Emerald
+      </m3e-menu-item>
+      <m3e-menu-item data-seed="#7C3AED">
+        <m3e-theme-icon slot="icon" color="#7C3AED"></m3e-theme-icon>
+        Amethyst
+      </m3e-menu-item>
+      <m3e-menu-item data-seed="#D94E2A">
+        <m3e-theme-icon slot="icon" color="#D94E2A"></m3e-theme-icon>
+        Terracotta
+      </m3e-menu-item>
+    </m3e-menu>
+
+    <!-- Mobile Navigation Menu -->
+    <m3e-menu id="mobile-nav-menu">
+      <m3e-menu-item href="/">
+        <m3e-icon slot="icon" variant="rounded" name="home"></m3e-icon>
+        ホーム
+      </m3e-menu-item>
+      <m3e-menu-item href="/#works">
+        <m3e-icon slot="icon" variant="rounded" name="apps"></m3e-icon>
+        作ったもの
+      </m3e-menu-item>
+      <m3e-menu-item href="/stats/">
+        <m3e-icon slot="icon" variant="rounded" name="bar_chart"></m3e-icon>
+        Stats
+      </m3e-menu-item>
+      <m3e-menu-item href="/about/">
+        <m3e-icon slot="icon" variant="rounded" name="person"></m3e-icon>
+        About
+      </m3e-menu-item>
+      <m3e-divider></m3e-divider>
+      <m3e-menu-item href="https://x.com/stone_block9965" target="_blank" rel="noopener noreferrer">
+        <m3e-icon slot="icon" variant="rounded" name="open_in_new"></m3e-icon>
+        X垢 (@stone_block9965)
+      </m3e-menu-item>
+    </m3e-menu>
+
+    <!-- MAIN TEXT COUNTER BENTO -->
+    <main>
+      <div class="tool-bento">
+
+        <!-- LEFT / CENTER COLUMN: Title + Editor + Readout -->
+        <div class="col-stack">
+          <section class="tool-hero-card" aria-label="ツール紹介">
+            <m3e-shape class="hero-decor" name="12-sided-cookie" aria-hidden="true"></m3e-shape>
+            <span class="hero-eyebrow">
+              <m3e-icon variant="rounded" name="tag" filled></m3e-icon>
+              TOOL · TEXT COUNTER
+            </span>
+            <h1 class="hero-title">文字数・行数・バイト数カウンター</h1>
+            <p class="hero-sub">入力するだけで文字数・行数・バイト数・単語数をリアルタイム集計。改行や空白もお好みで。</p>
+          </section>
+
+          <section class="panel-card editor-card" aria-label="テキスト入力">
+            <div class="section-label">
+              <span class="section-label-left">
+                <m3e-icon variant="rounded" name="edit_note"></m3e-icon>
+                テキスト入力
+              </span>
+              <button type="button" class="clear-history-btn" id="copy-text-btn">コピー</button>
+            </div>
+
+            <textarea
+              id="text-input"
+              class="editor-textarea"
+              placeholder="ここにテキストを入力または貼り付け…"
+              spellcheck="false"
+              aria-label="計測するテキスト"
+            ></textarea>
+
+            <div class="editor-toolbar">
+              <div class="quick-chips">
+                <m3e-button variant="tonal" size="small" id="sample-ja-btn">
+                  <m3e-icon slot="icon" variant="rounded" name="translate"></m3e-icon>
+                  日本語サンプル
+                </m3e-button>
+                <m3e-button variant="tonal" size="small" id="sample-code-btn">
+                  <m3e-icon slot="icon" variant="rounded" name="code"></m3e-icon>
+                  コードサンプル
+                </m3e-button>
+                <m3e-button variant="text" size="small" id="paste-btn">
+                  <m3e-icon slot="icon" variant="rounded" name="content_paste"></m3e-icon>
+                  貼り付け
+                </m3e-button>
+              </div>
+              <m3e-button variant="text" size="small" id="clear-btn">
+                <m3e-icon slot="icon" variant="rounded" name="delete"></m3e-icon>
+                クリア
+              </m3e-button>
+            </div>
+
+            <p class="sample-note" id="sample-note" role="status"></p>
+          </section>
+
+          <section class="panel-card" aria-label="集計結果">
+            <div class="section-label">
+              <span class="section-label-left">
+                <m3e-icon variant="rounded" name="analytics"></m3e-icon>
+                集計結果
+              </span>
+            </div>
+
+            <div class="readout-row">
+              <div class="readout-tile is-primary">
+                <span class="readout-label">
+                  <m3e-icon variant="rounded" name="abc"></m3e-icon>
+                  文字数
+                </span>
+                <span class="readout-value" id="out-chars">0</span>
+                <span class="readout-sub" id="out-chars-sub">空白込み</span>
+              </div>
+              <div class="readout-tile">
+                <span class="readout-label">
+                  <m3e-icon variant="rounded" name="format_list_numbered"></m3e-icon>
+                  行数
+                </span>
+                <span class="readout-value" id="out-lines">0</span>
+                <span class="readout-sub" id="out-lines-sub">改行ベース</span>
+              </div>
+              <div class="readout-tile">
+                <span class="readout-label">
+                  <m3e-icon variant="rounded" name="data_usage"></m3e-icon>
+                  バイト数
+                </span>
+                <span class="readout-value" id="out-bytes">0</span>
+                <span class="readout-sub" id="out-bytes-sub">UTF-8</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- RIGHT COLUMN: Detail Breakdown + Encoding -->
+        <aside class="col-stack" aria-label="詳細情報">
+          <section class="panel-card" aria-label="文字数の内訳">
+            <div class="section-label">
+              <span class="section-label-left">
+                <m3e-icon variant="rounded" name="category"></m3e-icon>
+                文字数の内訳
+              </span>
+            </div>
+
+            <div class="stat-grid">
+              <div class="stat-tile accent">
+                <span class="stat-k">空白を除く</span>
+                <span class="stat-v" id="stat-no-space">0</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-k">空白のみ</span>
+                <span class="stat-v" id="stat-spaces">0</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-k">改行のみ</span>
+                <span class="stat-v" id="stat-newlines">0</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-k">タブのみ</span>
+                <span class="stat-v" id="stat-tabs">0</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-card" aria-label="文字種の内訳">
+            <div class="section-label">
+              <span class="section-label-left">
+                <m3e-icon variant="rounded" name="translate"></m3e-icon>
+                文字種の内訳
+              </span>
+            </div>
+
+            <div class="detail-list">
+              <div class="detail-row">
+                <span class="detail-k">英数字 (半角)</span>
+                <span class="detail-v" id="stat-alnum">0</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-k">ひらがな</span>
+                <span class="detail-v" id="stat-hiragana">0</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-k">カタカナ</span>
+                <span class="detail-v" id="stat-katakana">0</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-k">漢字</span>
+                <span class="detail-v" id="stat-kanji">0</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-k">記号・その他</span>
+                <span class="detail-v" id="stat-other">0</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-card" aria-label="単語・段落・エンコード">
+            <div class="section-label">
+              <span class="section-label-left">
+                <m3e-icon variant="rounded" name="tune"></m3e-icon>
+                単語・段落・エンコード
+              </span>
+            </div>
+
+            <div class="stat-grid cols-3">
+              <div class="stat-tile">
+                <span class="stat-k">単語</span>
+                <span class="stat-v" id="stat-words">0</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-k">段落</span>
+                <span class="stat-v" id="stat-paragraphs">0</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-k">文</span>
+                <span class="stat-v" id="stat-sentences">0</span>
+              </div>
+            </div>
+
+            <label class="section-label" for="encoding-select" style="margin-top:4px;">
+              <span class="section-label-left">
+                <m3e-icon variant="rounded" name="code_blocks"></m3e-icon>
+                バイト数の文字コード
+              </span>
+            </label>
+            <select id="encoding-select" class="enc-select">
+              <option value="utf-8" selected>UTF-8（標準）</option>
+              <option value="utf-16le">UTF-16 LE</option>
+              <option value="shift_jis">Shift_JIS（CP932）</option>
+              <option value="euc-jp">EUC-JP</option>
+            </select>
+
+            <div class="stat-grid">
+              <div class="stat-tile">
+                <span class="stat-k">改行を含む</span>
+                <span class="stat-v" id="stat-bytes-raw">0 <span class="stat-u">B</span></span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-k">改行を LF に統一</span>
+                <span class="stat-v" id="stat-bytes-lf">0 <span class="stat-u">B</span></span>
+              </div>
+            </div>
+
+            <p class="sample-note" id="enc-note" role="status"></p>
+          </section>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- SHARED FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <span>&copy; stone block 2026</span>
+        <div class="footer-links">
+          <a href="/">ホーム</a>
+          <a href="/about/">About</a>
+          <a href="/stats/">Stats</a>
+          <a href="/#all-links">リンク一覧</a>
+          <button type="button" id="footer-open-launcher-btn">クイック移動 (Ctrl+K)</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- SHARED QUICK LAUNCHER DIALOG (Ctrl + K) -->
+    <m3e-dialog id="launcher-dialog" aria-label="クイック移動ランチャー">
+      <div slot="header" class="launcher-header">
+        <m3e-icon variant="rounded" name="bolt" filled></m3e-icon>
+        <span>クイック移動</span>
+      </div>
+
+      <div>
+        <div class="launcher-search-box">
+          <m3e-icon variant="rounded" name="search"></m3e-icon>
+          <input
+            id="launcher-input"
+            type="search"
+            placeholder="ページ・作品・SNS・テーマを検索..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+        <div class="launcher-list" id="launcher-list" role="listbox" aria-label="移動先候補"></div>
+      </div>
+
+      <div slot="actions">
+        <m3e-button variant="text" size="small">
+          <m3e-dialog-action>閉じる</m3e-dialog-action>
+        </m3e-button>
+      </div>
+    </m3e-dialog>
+
+  </m3e-theme>
+
+  <script>
+
+    /* ============================================================
+       SHARED THEME & LAUNCHER
+       ============================================================ */
+    const themeEl = document.getElementById("app-theme");
+    const schemeBtn = document.getElementById("scheme-btn");
+    const paletteMenu = document.getElementById("palette-menu");
+    const launcherDialog = document.getElementById("launcher-dialog");
+    const launcherInput = document.getElementById("launcher-input");
+    const launcherList = document.getElementById("launcher-list");
+
+    const THEME_SEED_KEY = "stoneblock-m3e-seed";
+    const THEME_SCHEME_KEY = "stoneblock-m3e-scheme";
+
+    function syncThemeUI() {
+      if (!themeEl) return;
+      const dark = Boolean(themeEl.isDark);
+      document.body.classList.toggle("is-dark", dark);
+      if (schemeBtn) schemeBtn.selected = dark;
+    }
+
+    function setThemeColor(hex) {
+      if (!themeEl) return;
+      themeEl.setAttribute("color", hex);
+      try { localStorage.setItem(THEME_SEED_KEY, hex); } catch {}
+    }
+
+    function toggleDarkMode() {
+      if (!themeEl) return;
+      const next = themeEl.isDark ? "light" : "dark";
+      themeEl.setAttribute("scheme", next);
+      try { localStorage.setItem(THEME_SCHEME_KEY, next); } catch {}
+      requestAnimationFrame(syncThemeUI);
+    }
+
+    try {
+      const savedSeed = localStorage.getItem(THEME_SEED_KEY);
+      if (savedSeed) themeEl.setAttribute("color", savedSeed);
+      const savedScheme = localStorage.getItem(THEME_SCHEME_KEY);
+      if (savedScheme === "light" || savedScheme === "dark") {
+        themeEl.setAttribute("scheme", savedScheme);
+      }
+    } catch {}
+
+    customElements.whenDefined("m3e-theme").then(() => {
+      document.body.classList.add("m3e-ready");
+      syncThemeUI();
+    });
+    setTimeout(() => document.body.classList.add("m3e-ready"), 900);
+
+    themeEl?.addEventListener("change", syncThemeUI);
+    schemeBtn?.addEventListener("click", toggleDarkMode);
+
+    paletteMenu?.addEventListener("click", (e) => {
+      const item = e.target.closest("m3e-menu-item[data-seed]");
+      if (item) setThemeColor(item.getAttribute("data-seed"));
+    });
+
+/* ============================================================
+       TEXT COUNTER ENGINE
+       ============================================================ */
+    const textInput = document.getElementById("text-input");
+    const outChars = document.getElementById("out-chars");
+    const outCharsSub = document.getElementById("out-chars-sub");
+    const outLines = document.getElementById("out-lines");
+    const outLinesSub = document.getElementById("out-lines-sub");
+    const outBytes = document.getElementById("out-bytes");
+    const outBytesSub = document.getElementById("out-bytes-sub");
+    const statNoSpace = document.getElementById("stat-no-space");
+    const statSpaces = document.getElementById("stat-spaces");
+    const statNewlines = document.getElementById("stat-newlines");
+    const statTabs = document.getElementById("stat-tabs");
+    const statAlnum = document.getElementById("stat-alnum");
+    const statHiragana = document.getElementById("stat-hiragana");
+    const statKatakana = document.getElementById("stat-katakana");
+    const statKanji = document.getElementById("stat-kanji");
+    const statOther = document.getElementById("stat-other");
+    const statWords = document.getElementById("stat-words");
+    const statParagraphs = document.getElementById("stat-paragraphs");
+    const statSentences = document.getElementById("stat-sentences");
+    const statBytesRaw = document.getElementById("stat-bytes-raw");
+    const statBytesLf = document.getElementById("stat-bytes-lf");
+    const encodingSelect = document.getElementById("encoding-select");
+    const encNote = document.getElementById("enc-note");
+    const sampleNote = document.getElementById("sample-note");
+    const copyTextBtn = document.getElementById("copy-text-btn");
+
+    const SAMPLE_JA = `文字数カウンターは、入力したテキストの文字数・行数・バイト数をリアルタイムで数えるツールです。
+
+日本語は1文字がUTF-8で3バイト、英数字は1バイトになります。
+SNSの文字数制限や、プログラミングの文字列チェックにどうぞ。
+
+改行やスペースもきちんとカウントされます！`;
+
+    const SAMPLE_CODE = `function greet(name) {
+  const message = \`Hello, \${name}!\`;
+  console.log(message);
+  return message.length;
+}
+
+greet("stone block");
+// タブや改行もそのままカウントされます`;
+
+    const ENCODING_META = {
+      "utf-8": { label: "UTF-8", lossy: false },
+      "utf-16le": { label: "UTF-16 LE", lossy: false },
+      "shift_jis": { label: "Shift_JIS", lossy: true },
+      "euc-jp": { label: "EUC-JP", lossy: true },
+    };
+
+    const encEncoder = new TextEncoder();
+    let sampleNoteTimer = 0;
+    let encNoteTimer = 0;
+    let copyResetTimer = 0;
+
+    const nf = new Intl.NumberFormat("ja-JP");
+    function fmt(n) {
+      return nf.format(n);
+    }
+
+    function showNote(el, message, ms) {
+      if (!el) return;
+      el.textContent = message;
+      el.classList.add("is-visible");
+      if (el === sampleNote) {
+        clearTimeout(sampleNoteTimer);
+        sampleNoteTimer = setTimeout(() => el.classList.remove("is-visible"), ms || 2600);
+      } else {
+        clearTimeout(encNoteTimer);
+        encNoteTimer = setTimeout(() => el.classList.remove("is-visible"), ms || 3600);
+      }
+    }
+
+    /* 1文字ごとの文字種判定 */
+    const RE_HAN = /\p{Script=Han}/u;
+    const RE_HIRA = /[\u3040-\u309F]/;
+    const RE_KATA = /[\u30A0-\u30FF\u31F0-\u31FF\uFF65-\uFF9F]/;
+    const RE_ALNUM = /[0-9A-Za-z]/;
+
+    function classify(text) {
+      let hira = 0, kata = 0, kanji = 0, alnum = 0, other = 0;
+      for (const ch of text) {
+        if (RE_HIRA.test(ch)) hira++;
+        else if (RE_KATA.test(ch)) kata++;
+        else if (RE_ALNUM.test(ch)) alnum++;
+        else if (RE_HAN.test(ch)) kanji++;
+        else other++;
+      }
+      return { hira, kata, kanji, alnum, other };
+    }
+
+    function encodeWith(text, encLabel) {
+      if (encLabel === "shift_jis" || encLabel === "euc-jp") {
+        /* 日本語の主要文字は2バイト。ASCII は1バイト。絵文字などは表現不可 */
+        let bytes = 0;
+        let lossy = false;
+        for (const ch of text) {
+          const cp = ch.codePointAt(0);
+          if (cp < 0x80) {
+            bytes += 1;
+          } else if (cp >= 0xff61 && cp <= 0xff9f) {
+            /* 半角カナ: Shift_JIS は1バイト / EUC-JP は2バイト */
+            bytes += encLabel === "shift_jis" ? 1 : 2;
+          } else if (cp <= 0xffff) {
+            bytes += 2;
+          } else {
+            bytes += 2;
+            lossy = true;
+          }
+        }
+        return { bytes, lossy };
+      }
+      if (encLabel === "utf-16le") {
+        return { bytes: text.length * 2, lossy: false };
+      }
+      return { bytes: encEncoder.encode(text).length, lossy: false };
+    }
+
+    function updateAll() {
+      const raw = textInput.value;
+      const isEmpty = raw.length === 0;
+
+      /* ---- 文字数 ---- */
+      let charCount = 0;
+      let noSpaceCount = 0;
+      let spaceCount = 0;
+      let newlineCount = 0;
+      let tabCount = 0;
+
+      for (const ch of raw) {
+        charCount++;
+        if (ch === "\n") newlineCount++;
+        else if (ch === "\t") tabCount++;
+        else if (/\s/.test(ch)) spaceCount++;
+        else noSpaceCount++;
+      }
+      const crCount = (raw.match(/\r/g) || []).length;
+      const lineCount = isEmpty ? 0 : raw.split(/\r\n|\r|\n/).length;
+
+      outChars.textContent = fmt(charCount);
+      outCharsSub.textContent = isEmpty ? "空白込み" : `空白込み / ${fmt(noSpaceCount)} (空白除く)`;
+      outLines.textContent = fmt(lineCount);
+      outLinesSub.textContent = isEmpty ? "改行ベース" : `改行 ${fmt(newlineCount)} 個`;
+
+      /* ---- 文字種 ---- */
+      const kinds = classify(raw);
+      statAlnum.textContent = fmt(kinds.alnum);
+      statHiragana.textContent = fmt(kinds.hira);
+      statKatakana.textContent = fmt(kinds.kata);
+      statKanji.textContent = fmt(kinds.kanji);
+      statOther.textContent = fmt(kinds.other);
+
+      /* ---- 空白類 ---- */
+      statNoSpace.textContent = fmt(noSpaceCount);
+      statSpaces.textContent = fmt(spaceCount);
+      statNewlines.textContent = fmt(newlineCount);
+      statTabs.textContent = fmt(tabCount);
+
+      /* ---- 単語・段落・文 ---- */
+      let words = 0;
+      if (!isEmpty) {
+        const cjkChars = kinds.hira + kinds.kata + kinds.kanji;
+        const latinWords = (raw.match(/[A-Za-z0-9_]+(?:['’-][A-Za-z0-9_]+)*/g) || []).length;
+        words = cjkChars + latinWords;
+      }
+      statWords.textContent = fmt(words);
+      statParagraphs.textContent = isEmpty ? "0" : fmt(raw.split(/(?:\r\n|\r|\n){2,}/).filter((p) => p.trim().length > 0).length);
+      statSentences.textContent = isEmpty ? "0" : fmt((raw.match(/[。．.!?！？]+/g) || []).length || 1);
+
+      /* ---- バイト数 ---- */
+      const encLabel = encodingSelect.value;
+      const meta = ENCODING_META[encLabel] || ENCODING_META["utf-8"];
+      const rawEnc = encodeWith(raw, encLabel);
+      const lfEnc = encodeWith(raw.replace(/\r\n|\r/g, "\n"), encLabel);
+
+      outBytes.textContent = fmt(rawEnc.bytes);
+      outBytesSub.textContent = meta.label;
+      statBytesRaw.innerHTML = `${fmt(rawEnc.bytes)} <span class="stat-u">B</span>`;
+      statBytesLf.innerHTML = `${fmt(lfEnc.bytes)} <span class="stat-u">B</span>`;
+
+      if (meta.lossy && rawEnc.lossy) {
+        showNote(encNote, `${meta.label} では表現できない文字（絵文字など）が含まれているため、バイト数は概算です。`, 5000);
+      } else {
+        encNote.classList.remove("is-visible");
+      }
+
+      if (crCount > 0 && crCount < 3) {
+        /* CR が混在している場合の補足は省略（行数のみ反映） */
+      }
+      return { charCount, lineCount, bytes: rawEnc.bytes, words, encLabel: meta.label };
+    }
+
+    function setText(value, note) {
+      textInput.value = value;
+      updateAll();
+      if (note) showNote(sampleNote, note, 2600);
+      textInput.focus();
+    }
+
+    textInput.addEventListener("input", updateAll);
+    encodingSelect.addEventListener("change", updateAll);
+
+    document.getElementById("sample-ja-btn")?.addEventListener("click", () => {
+      setText(SAMPLE_JA, "日本語サンプルを挿入しました（日本語＝1文字3バイト）");
+    });
+    document.getElementById("sample-code-btn")?.addEventListener("click", () => {
+      setText(SAMPLE_CODE, "コードサンプルを挿入しました");
+    });
+
+    document.getElementById("clear-btn")?.addEventListener("click", () => {
+      textInput.value = "";
+      updateAll();
+      showNote(sampleNote, "テキストをクリアしました", 1600);
+      textInput.focus();
+    });
+
+    document.getElementById("paste-btn")?.addEventListener("click", async () => {
+      try {
+        const clip = await navigator.clipboard.readText();
+        if (clip == null || clip === "") {
+          showNote(sampleNote, "クリップボードにテキストがありません", 2200);
+          return;
+        }
+        setText(clip, "クリップボードから貼り付けました");
+      } catch {
+        showNote(sampleNote, "クリップボードへのアクセスが許可されませんでした", 2600);
+      }
+    });
+
+    copyTextBtn?.addEventListener("click", async () => {
+      if (!textInput.value) {
+        showNote(sampleNote, "コピーするテキストがありません", 1800);
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(textInput.value);
+        copyTextBtn.textContent = "コピーしました";
+        clearTimeout(copyResetTimer);
+        copyResetTimer = setTimeout(() => (copyTextBtn.textContent = "コピー"), 1600);
+      } catch {
+        showNote(sampleNote, "コピーに失敗しました", 2000);
+      }
+    });
+
+    /* ============================================================
+       SHARED QUICK LAUNCHER (Ctrl + K) — このツール用コマンド
+       ============================================================ */
+    const isMac = /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent);
+    const kbdLabel = document.getElementById("kbd-shortcut-label");
+    if (kbdLabel && isMac) kbdLabel.textContent = "⌘ K";
+
+    const COMMANDS = [
+      {
+        group: "ページ・作ったもの",
+        title: "ホーム (stone block)",
+        sub: "/ · トップページへ戻る",
+        icon: "home",
+        keywords: "home top ホーム トップ",
+        run: () => { window.location.href = "/"; },
+      },
+      {
+        group: "ページ・作ったもの",
+        title: "ツール一覧 (/tool/)",
+        sub: "/tool/ · 各種ツールの一覧へ",
+        icon: "build",
+        keywords: "tool ツール 一覧",
+        run: () => { window.location.href = "/tool/"; },
+      },
+      {
+        group: "ページ・作ったもの",
+        title: "About (stone blockについて)",
+        sub: "/about/ · プロフィール・PC/スマホ環境",
+        icon: "person",
+        keywords: "about プロフィール",
+        run: () => { window.location.href = "/about/"; },
+      },
+      {
+        group: "このツールの操作",
+        title: "テキストをクリア",
+        sub: "入力欄を空にする",
+        icon: "delete",
+        keywords: "clear reset クリア 消す",
+        run: () => { document.getElementById("clear-btn")?.click(); },
+      },
+      {
+        group: "このツールの操作",
+        title: "日本語サンプルを挿入",
+        sub: "動作確認用のテキスト",
+        icon: "translate",
+        keywords: "sample サンプル 例",
+        run: () => { document.getElementById("sample-ja-btn")?.click(); },
+      },
+      {
+        group: "このツールの操作",
+        title: "コードサンプルを挿入",
+        sub: "改行・タブを含むサンプル",
+        icon: "code",
+        keywords: "sample code コード サンプル",
+        run: () => { document.getElementById("sample-code-btn")?.click(); },
+      },
+      {
+        group: "このツールの操作",
+        title: "テキストをコピー",
+        sub: "入力欄の内容をクリップボードへ",
+        icon: "content_copy",
+        keywords: "copy コピー",
+        run: () => { document.getElementById("copy-text-btn")?.click(); },
+      },
+      {
+        group: "操作・カスタマイズ",
+        title: "ライト / ダークモード切替",
+        sub: "画面の配色モードを切り替える",
+        icon: "dark_mode",
+        keywords: "dark light ダーク ライト テーマ",
+        run: () => { toggleDarkMode(); },
+      },
+      {
+        group: "操作・カスタマイズ",
+        title: "テーマカラー: Cobalt",
+        sub: "#2563EB（デフォルト）",
+        icon: "palette",
+        keywords: "color theme cobalt blue 青",
+        run: () => { setThemeColor("#2563EB"); },
+      },
+      {
+        group: "操作・カスタマイズ",
+        title: "テーマカラー: Emerald",
+        sub: "#0F9D58",
+        icon: "palette",
+        keywords: "color theme emerald green 緑",
+        run: () => { setThemeColor("#0F9D58"); },
+      },
+      {
+        group: "操作・カスタマイズ",
+        title: "テーマカラー: Amethyst",
+        sub: "#7C3AED",
+        icon: "palette",
+        keywords: "color theme amethyst purple 紫",
+        run: () => { setThemeColor("#7C3AED"); },
+      },
+      {
+        group: "操作・カスタマイズ",
+        title: "テーマカラー: Terracotta",
+        sub: "#D94E2A",
+        icon: "palette",
+        keywords: "color theme terracotta orange オレンジ",
+        run: () => { setThemeColor("#D94E2A"); },
+      },
+    ];
+
+    let filteredCommands = [...COMMANDS];
+    let activeCmdIndex = 0;
+
+    function esc(str) {
+      return String(str ?? "").replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+      }[ch]));
+    }
+
+    function renderLauncher(query = "") {
+      const q = query.trim().toLowerCase();
+      filteredCommands = q
+        ? COMMANDS.filter((c) => `${c.title} ${c.sub} ${c.keywords}`.toLowerCase().includes(q))
+        : [...COMMANDS];
+      activeCmdIndex = 0;
+
+      if (filteredCommands.length === 0) {
+        launcherList.innerHTML = `<div class="launcher-empty">「${esc(query)}」に一致する項目がありません</div>`;
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      let lastGroup = "";
+      filteredCommands.forEach((cmd, idx) => {
+        if (cmd.group !== lastGroup) {
+          lastGroup = cmd.group;
+          const gl = document.createElement("div");
+          gl.className = "launcher-group-label";
+          gl.textContent = lastGroup;
+          frag.appendChild(gl);
+        }
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `launcher-item${idx === activeCmdIndex ? " is-active" : ""}`;
+        btn.setAttribute("role", "option");
+        btn.innerHTML = `
+          <span class="launcher-item-left">
+            <m3e-icon variant="rounded" name="${cmd.icon}"></m3e-icon>
+            <span>
+              <div class="launcher-item-title"></div>
+              <div class="launcher-item-sub"></div>
+            </span>
+          </span>
+          <m3e-icon variant="rounded" name="arrow_forward" style="font-size:16px;opacity:0.65;"></m3e-icon>
+        `;
+        btn.querySelector(".launcher-item-title").textContent = cmd.title;
+        btn.querySelector(".launcher-item-sub").textContent = cmd.sub;
+        btn.addEventListener("mouseenter", () => setActiveCmd(idx));
+        btn.addEventListener("click", () => runCommand(idx));
+        frag.appendChild(btn);
+      });
+
+      launcherList.innerHTML = "";
+      launcherList.appendChild(frag);
+    }
+
+    function setActiveCmd(idx) {
+      const items = launcherList.querySelectorAll(".launcher-item");
+      if (!items.length) return;
+      activeCmdIndex = (idx + items.length) % items.length;
+      items.forEach((el, i) => el.classList.toggle("is-active", i === activeCmdIndex));
+      items[activeCmdIndex]?.scrollIntoView({ block: "nearest" });
+    }
+
+    async function runCommand(idx) {
+      const cmd = filteredCommands[idx];
+      if (!cmd) return;
+      await launcherDialog.hide();
+      cmd.run();
+    }
+
+    async function openLauncher() {
+      launcherInput.value = "";
+      renderLauncher("");
+      await launcherDialog.show();
+      requestAnimationFrame(() => launcherInput.focus());
+    }
+
+    document.getElementById("open-launcher-btn")?.addEventListener("click", openLauncher);
+    document.getElementById("footer-open-launcher-btn")?.addEventListener("click", openLauncher);
+
+    launcherInput.addEventListener("input", () => renderLauncher(launcherInput.value));
+    launcherInput.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        setActiveCmd(activeCmdIndex + 1);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        setActiveCmd(activeCmdIndex - 1);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        runCommand(activeCmdIndex);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (launcherDialog.open) {
+          launcherDialog.hide();
+        } else {
+          openLauncher();
+        }
+      }
+    });
+
+    renderLauncher("");
+    updateAll();
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ab8a880bd2eb9c',t:'MTc5NzQwMTU5Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ab8a880bd2eb9c',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
+

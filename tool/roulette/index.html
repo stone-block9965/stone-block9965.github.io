@@ -1,0 +1,2136 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ルーレット | stone block</title>
+  <meta name="description" content="候補を入力して回すだけのシンプルなルーレット。当たった候補は自動記録・結果の履歴つき。候補の除外モードや効果音、プリセットも - stone block" />
+
+  <!-- OGP / Social -->
+  <meta property="og:title" content="ルーレット | stone block" />
+  <meta property="og:description" content="候補を入力して回すシンプルなルーレット。履歴つきで、順番決めにも使えるブラウザ完結ツール" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://stone-block9965.github.io/tool/roulette/" />
+  <meta property="og:site_name" content="stone block" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Fonts: Expressive Google Sans Flex + Noto Sans JP + Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@6..144,100..1000,0..100&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400..600,0..1,0&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400..600,0..1,0&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Official matraic/m3e (@m3e/web) Material 3 Expressive Web Components -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@m3e/web@2.13.7/dist/all.min.js"></script>
+
+  <style>
+    /* Zero-specificity fallback tokens so <m3e-theme>'s dynamic html{} rules always win */
+    :where(html) {
+      --md-sys-color-primary: #3f5baa;
+      --md-sys-color-on-primary: #ffffff;
+      --md-sys-color-primary-container: #dae2ff;
+      --md-sys-color-on-primary-container: #001849;
+      --md-sys-color-secondary: #535e78;
+      --md-sys-color-on-secondary: #ffffff;
+      --md-sys-color-secondary-container: #d8e2ff;
+      --md-sys-color-on-secondary-container: #101b32;
+      --md-sys-color-tertiary: #006b58;
+      --md-sys-color-on-tertiary: #ffffff;
+      --md-sys-color-tertiary-container: #9ff3dc;
+      --md-sys-color-on-tertiary-container: #002019;
+      --md-sys-color-error: #ba1a1a;
+      --md-sys-color-error-container: #ffdad6;
+      --md-sys-color-on-error-container: #410002;
+      --md-sys-color-surface: #faf8ff;
+      --md-sys-color-surface-container-lowest: #ffffff;
+      --md-sys-color-surface-container-low: #f2f3fc;
+      --md-sys-color-surface-container: #eceef8;
+      --md-sys-color-surface-container-high: #e6e8f2;
+      --md-sys-color-surface-container-highest: #e0e2ec;
+      --md-sys-color-on-surface: #191b23;
+      --md-sys-color-on-surface-variant: #444752;
+      --md-sys-color-outline: #747783;
+      --md-sys-color-outline-variant: #c4c6d3;
+      --md-sys-motion-spring-fast-spatial: cubic-bezier(0.38, 1.21, 0.22, 1);
+      --md-sys-motion-spring-fast-spatial-duration: 350ms;
+      --md-sys-motion-spring-default-spatial: cubic-bezier(0.38, 1.21, 0.22, 1);
+      --md-sys-motion-spring-default-spatial-duration: 500ms;
+      --md-ref-typeface-brand: "Google Sans Flex", "Noto Sans JP", system-ui, sans-serif;
+      --md-ref-typeface-plain: "Google Sans Flex", "Noto Sans JP", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      font-family: "Google Sans Flex", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+      font-variation-settings: "ROND" 50;
+      background-color: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+      transition: background-color 280ms ease, color 280ms ease;
+    }
+
+    m3e-theme {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      width: 100%;
+    }
+
+    body:not(.m3e-ready) main,
+    body:not(.m3e-ready) .topbar-shell,
+    body:not(.m3e-ready) footer {
+      opacity: 0;
+    }
+    body.m3e-ready main,
+    body.m3e-ready .topbar-shell,
+    body.m3e-ready footer {
+      opacity: 1;
+      transition: opacity 220ms ease;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* ============================================================
+       SHARED TOP APP BAR
+       ============================================================ */
+    .topbar-shell {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: color-mix(in srgb, var(--md-sys-color-surface) 88%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 40%, transparent);
+    }
+
+    .topbar-inner {
+      width: 100%;
+      max-width: 1640px;
+      margin: 0 auto;
+    }
+
+    m3e-app-bar {
+      --m3e-app-bar-container-color: transparent;
+      --m3e-app-bar-padding-left: clamp(14px, 2vw, 28px);
+      --m3e-app-bar-padding-right: clamp(14px, 2vw, 28px);
+      --m3e-app-bar-small-container-height: 60px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--md-sys-color-on-surface);
+      padding: 4px 10px 4px 4px;
+      border-radius: 999px;
+      transition: background-color 180ms ease;
+    }
+
+    .brand-link:hover {
+      background-color: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      flex: none;
+    }
+
+    .brand-mark m3e-shape {
+      --m3e-shape-size: 34px;
+      --m3e-shape-container-color: var(--md-sys-color-primary-container);
+      position: absolute;
+      inset: 0;
+      transition: transform var(--md-sys-motion-spring-fast-spatial-duration) var(--md-sys-motion-spring-fast-spatial);
+    }
+
+    .brand-link:hover .brand-mark m3e-shape {
+      transform: rotate(22deg) scale(1.08);
+    }
+
+    .brand-mark m3e-icon {
+      position: relative;
+      z-index: 1;
+      color: var(--md-sys-color-on-primary-container);
+      font-size: 18px;
+    }
+
+    .brand-text {
+      font-size: 1.04rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      font-variation-settings: "opsz" 24, "wght" 800, "ROND" 100;
+      white-space: nowrap;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-desktop {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-divider {
+      width: 1px;
+      height: 20px;
+      background-color: color-mix(in srgb, var(--md-sys-color-outline-variant) 65%, transparent);
+      margin: 0 4px;
+    }
+
+    .launcher-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 10px 0 12px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 75%, transparent);
+      background-color: var(--md-sys-color-surface-container-low);
+      color: var(--md-sys-color-on-surface-variant);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease,
+        transform var(--md-sys-motion-spring-fast-spatial-duration) var(--md-sys-motion-spring-fast-spatial);
+    }
+
+    .launcher-pill:hover {
+      background-color: var(--md-sys-color-surface-container);
+      border-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .launcher-pill:active {
+      transform: scale(0.97);
+    }
+
+    .launcher-pill m3e-icon {
+      font-size: 17px;
+      color: var(--md-sys-color-primary);
+    }
+
+    .launcher-kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background-color: var(--md-sys-color-surface-container-highest);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .nav-mobile-btn {
+      display: none;
+    }
+
+    /* ============================================================
+       ROULETTE — 2-COLUMN BENTO LAYOUT
+       ============================================================ */
+    main {
+      width: 100%;
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: clamp(14px, 1.5vw, 22px) clamp(14px, 2vw, 28px) clamp(14px, 1.6vw, 22px);
+      flex: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .tool-bento {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(288px, 344px);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    /* ── Title Hero ─────────────────────────────────────────── */
+    .tool-hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-primary) 22%, transparent);
+      padding: 18px 22px;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hero-decor {
+      position: absolute;
+      right: -32px;
+      top: -34px;
+      z-index: -1;
+      pointer-events: none;
+      --m3e-shape-size: 138px;
+      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 50%, transparent);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 76%, transparent);
+      color: var(--md-sys-color-on-surface);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-eyebrow m3e-icon {
+      font-size: 14px;
+      color: var(--md-sys-color-primary);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(1.5rem, 2.1vw, 2rem);
+      font-weight: 900;
+      letter-spacing: -0.045em;
+      line-height: 1.08;
+      font-variation-settings: "opsz" 48, "wght" 900, "ROND" 100;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0.86;
+    }
+
+    /* ── Generic Panel Card ─────────────────────────────────── */
+    .panel-card {
+      border-radius: 26px;
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .section-label-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-label m3e-icon {
+      font-size: 16px;
+      color: var(--md-sys-color-primary);
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    .text-link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--md-sys-color-primary);
+      cursor: pointer;
+    }
+
+    .text-link-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* ── Wheel Stage ────────────────────────────────────────── */
+    .wheel-card {
+      align-items: stretch;
+      gap: 14px;
+    }
+
+    .wheel-stage {
+      position: relative;
+      width: 100%;
+      display: grid;
+      place-items: center;
+      padding: 4px 0 0;
+    }
+
+    .wheel-canvas-wrap {
+      position: relative;
+      width: min(100%, 420px);
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+    }
+
+    canvas#wheel {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 50%;
+      filter: drop-shadow(0 10px 24px color-mix(in srgb, var(--md-sys-color-primary) 26%, transparent));
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+
+    canvas#wheel:focus-visible {
+      outline: 3px solid var(--md-sys-color-primary);
+      outline-offset: 6px;
+    }
+
+    .wheel-stage.is-spinning canvas#wheel {
+      cursor: default;
+    }
+
+    /* 結果バナー */
+    .result-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 20px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
+      min-height: 68px;
+      transition: background-color 220ms ease, border-color 220ms ease;
+    }
+
+    .result-banner.is-hit {
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border-color: color-mix(in srgb, var(--md-sys-color-primary) 34%, transparent);
+      animation: result-pop 420ms var(--md-sys-motion-spring-default-spatial, cubic-bezier(0.38, 1.21, 22, 1));
+    }
+
+    @keyframes result-pop {
+      0% { transform: scale(0.94); }
+      60% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    .result-icon {
+      width: 42px;
+      height: 42px;
+      flex: none;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background-color: color-mix(in srgb, var(--md-sys-color-primary) 14%, transparent);
+      color: var(--md-sys-color-primary);
+    }
+
+    .result-banner.is-hit .result-icon {
+      background-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 70%, transparent);
+      color: var(--md-sys-color-primary);
+    }
+
+    .result-icon m3e-icon {
+      font-size: 22px;
+    }
+
+    .result-text-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .result-k {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .result-banner.is-hit .result-k {
+      color: color-mix(in srgb, var(--md-sys-color-on-primary-container) 76%, transparent);
+    }
+
+    .result-v {
+      font-size: clamp(1.15rem, 2vw, 1.55rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+      font-variation-settings: "opsz" 32, "wght" 900, "ROND" 100;
+    }
+
+    .result-v.is-placeholder {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--md-sys-color-on-surface-variant);
+      letter-spacing: 0;
+    }
+
+    .spin-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .spin-row m3e-button:first-child {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    /* ── Item Editor ────────────────────────────────────────── */
+    .items-textarea {
+      width: 100%;
+      min-height: 190px;
+      max-height: 380px;
+      resize: vertical;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1.5px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
+      background-color: var(--md-sys-color-surface-container-lowest);
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.75;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .items-textarea:focus {
+      outline: none;
+      border-color: var(--md-sys-color-primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-sys-color-primary) 18%, transparent);
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .items-count {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .items-count strong {
+      color: var(--md-sys-color-on-surface);
+      font-weight: 800;
+    }
+
+    m3e-switch {
+      --m3e-switch-track-height: 30px;
+      --m3e-switch-track-width: 50px;
+      --m3e-switch-selected-track-color: var(--md-sys-color-primary);
+      --m3e-switch-selected-handle-color: var(--md-sys-color-on-primary);
+      --m3e-switch-selected-icon-color: var(--md-sys-color-primary);
+      --m3e-switch-handle-color: var(--md-sys-color-outline);
+      --m3e-switch-track-outline-color: var(--md-sys-color-outline);
+      --m3e-switch-unselected-icon-color: var(--md-sys-color-surface-container-lowest);
+      flex: none;
+    }
+
+    /* ── Toggle Rows ────────────────────────────────────────── */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 40%, transparent);
+    }
+
+    .toggle-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .toggle-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .toggle-sub {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    /* ── History ────────────────────────────────────────────── */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 44px;
+    }
+
+    .history-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 36%, transparent);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .history-row span:first-child {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .history-time {
+      flex: none;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .history-empty {
+      text-align: center;
+      padding: 14px 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .tips {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.6;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .note {
+      margin: 0;
+      padding: 8px 12px;
+      border-radius: 14px;
+      background-color: color-mix(in srgb, var(--md-sys-color-tertiary-container) 55%, transparent);
+      color: var(--md-sys-color-on-surface);
+      font-size: 0.76rem;
+      font-weight: 600;
+      line-height: 1.55;
+      display: none;
+    }
+
+    .note.is-visible {
+      display: block;
+    }
+
+    /* ── Dark Mode Tuning ───────────────────────────────────── */
+    body.is-dark .tool-hero-card {
+      background-color: color-mix(in srgb, var(--md-sys-color-primary-container) 46%, var(--md-sys-color-surface-container));
+      color: var(--md-sys-color-on-surface);
+    }
+
+    body.is-dark .result-banner.is-hit {
+      background-color: color-mix(in srgb, var(--md-sys-color-primary-container) 46%, var(--md-sys-color-surface-container));
+      color: var(--md-sys-color-on-surface);
+    }
+
+    body.is-dark .result-banner.is-hit .result-k {
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    /* ============================================================
+       SHARED QUICK LAUNCHER DIALOG (Ctrl + K)
+       ============================================================ */
+    #launcher-dialog {
+      --m3e-dialog-min-width: min(560px, calc(100vw - 32px));
+      --m3e-dialog-max-width: min(580px, calc(100vw - 32px));
+      --m3e-dialog-max-height: min(620px, calc(100dvh - 48px));
+      --m3e-dialog-shape: 28px;
+    }
+
+    .launcher-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .launcher-header m3e-icon {
+      color: var(--md-sys-color-primary);
+    }
+
+    .launcher-search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 14px;
+      height: 48px;
+      border-radius: 16px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 2px solid color-mix(in srgb, var(--md-sys-color-primary) 55%, transparent);
+      margin-bottom: 14px;
+    }
+
+    .launcher-search-box m3e-icon {
+      font-size: 20px;
+      color: var(--md-sys-color-primary);
+      flex: none;
+    }
+
+    .launcher-search-box input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 500;
+    }
+
+    .launcher-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .launcher-group-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--md-sys-color-primary);
+      padding: 8px 10px 4px;
+    }
+
+    .launcher-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 14px;
+      background: transparent;
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 140ms ease;
+    }
+
+    .launcher-item:hover,
+    .launcher-item.is-active {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    .launcher-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .launcher-item-left m3e-icon {
+      font-size: 20px;
+      flex: none;
+      color: var(--md-sys-color-primary);
+    }
+
+    .launcher-item-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .launcher-item-sub {
+      font-size: 0.76rem;
+      opacity: 0.76;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .launcher-empty {
+      text-align: center;
+      padding: 28px 12px;
+      font-size: 0.9rem;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    /* ============================================================
+       SHARED FOOTER
+       ============================================================ */
+    footer {
+      width: 100%;
+      border-top: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
+    }
+
+    .footer-inner {
+      width: 100%;
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: 14px clamp(14px, 2vw, 28px) 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--md-sys-color-primary);
+    }
+
+    /* ============================================================
+       RESPONSIVE BREAKPOINTS
+       ============================================================ */
+    @media (max-width: 1100px) {
+      .tool-bento {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .nav-desktop,
+      .nav-divider,
+      .launcher-pill .launcher-label,
+      .launcher-pill .launcher-kbd {
+        display: none;
+      }
+
+      .launcher-pill {
+        padding: 0;
+        width: 36px;
+        justify-content: center;
+      }
+
+      .nav-mobile-btn {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .panel-card {
+        padding: 14px;
+        border-radius: 22px;
+      }
+
+      .spin-row m3e-button:first-child {
+        flex: 1 1 100%;
+      }
+
+      .wheel-canvas-wrap {
+        width: min(100%, 320px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+</style>
+</head>
+<body>
+  <!-- Official <m3e-theme> directly under <body> so tokens inject onto <html> -->
+  <m3e-theme id="app-theme" color="#2563EB" variant="expressive" motion="expressive" scheme="auto" strong-focus>
+
+    <!-- SHARED TOP APP BAR -->
+    <div class="topbar-shell">
+      <div class="topbar-inner">
+        <m3e-app-bar size="small">
+          <a slot="title" class="brand-link" href="/" aria-label="stone block ホーム">
+            <span class="brand-mark" aria-hidden="true">
+              <m3e-shape name="12-sided-cookie"></m3e-shape>
+              <m3e-icon variant="rounded" name="deployed_code" filled></m3e-icon>
+            </span>
+            <span class="brand-text">stone block</span>
+          </a>
+
+          <div slot="trailing-icon" class="topbar-actions">
+            <!-- Quick Launcher Trigger -->
+            <button
+              type="button"
+              class="launcher-pill"
+              id="open-launcher-btn"
+              aria-label="クイックランチャーを開く (Ctrl+K)"
+            >
+              <m3e-icon variant="rounded" name="search"></m3e-icon>
+              <span class="launcher-label">クイック移動</span>
+              <span class="launcher-kbd" id="kbd-shortcut-label">Ctrl K</span>
+            </button>
+
+            <!-- Desktop Navigation -->
+            <nav class="nav-desktop" aria-label="メインナビゲーション">
+              <m3e-button variant="tonal" size="small" href="/#works">作ったもの</m3e-button>
+              <m3e-button variant="text" size="small" href="/#all-links">リンク</m3e-button>
+              <m3e-button variant="text" size="small" href="/stats/">Stats</m3e-button>
+              <m3e-button variant="text" size="small" href="/about/">About</m3e-button>
+            </nav>
+
+            <span class="nav-divider" aria-hidden="true"></span>
+
+            <!-- Theme Color Palette -->
+            <m3e-icon-button id="palette-btn" aria-label="テーマカラーを変更">
+              <m3e-icon variant="rounded" name="palette"></m3e-icon>
+              <m3e-menu-trigger for="palette-menu"></m3e-menu-trigger>
+            </m3e-icon-button>
+            <m3e-tooltip for="palette-btn">テーマカラー</m3e-tooltip>
+
+            <!-- Color Scheme Toggle -->
+            <m3e-icon-button id="scheme-btn" variant="tonal" toggle aria-label="ライト／ダークモード切替">
+              <m3e-icon variant="rounded" name="dark_mode"></m3e-icon>
+              <m3e-icon slot="selected" variant="rounded" name="light_mode" filled></m3e-icon>
+            </m3e-icon-button>
+            <m3e-tooltip for="scheme-btn">外観モード</m3e-tooltip>
+
+            <!-- Mobile Menu -->
+            <m3e-icon-button class="nav-mobile-btn" id="mobile-nav-btn" aria-label="メニューを開く">
+              <m3e-icon variant="rounded" name="menu"></m3e-icon>
+              <m3e-menu-trigger for="mobile-nav-menu"></m3e-menu-trigger>
+            </m3e-icon-button>
+          </div>
+        </m3e-app-bar>
+      </div>
+    </div>
+
+    <!-- Palette Menu -->
+    <m3e-menu id="palette-menu">
+      <m3e-menu-item data-seed="#2563EB">
+        <m3e-theme-icon slot="icon" color="#2563EB"></m3e-theme-icon>
+        Cobalt（デフォルト）
+      </m3e-menu-item>
+      <m3e-menu-item data-seed="#0F9D58">
+        <m3e-theme-icon slot="icon" color="#0F9D58"></m3e-theme-icon>
+        Emerald
+      </m3e-menu-item>
+      <m3e-menu-item data-seed="#7C3AED">
+        <m3e-theme-icon slot="icon" color="#7C3AED"></m3e-theme-icon>
+        Amethyst
+      </m3e-menu-item>
+      <m3e-menu-item data-seed="#D94E2A">
+        <m3e-theme-icon slot="icon" color="#D94E2A"></m3e-theme-icon>
+        Terracotta
+      </m3e-menu-item>
+    </m3e-menu>
+
+    <!-- Mobile Navigation Menu -->
+    <m3e-menu id="mobile-nav-menu">
+      <m3e-menu-item href="/">
+        <m3e-icon slot="icon" variant="rounded" name="home"></m3e-icon>
+        ホーム
+      </m3e-menu-item>
+      <m3e-menu-item href="/#works">
+        <m3e-icon slot="icon" variant="rounded" name="apps"></m3e-icon>
+        作ったもの
+      </m3e-menu-item>
+      <m3e-menu-item href="/stats/">
+        <m3e-icon slot="icon" variant="rounded" name="bar_chart"></m3e-icon>
+        Stats
+      </m3e-menu-item>
+      <m3e-menu-item href="/about/">
+        <m3e-icon slot="icon" variant="rounded" name="person"></m3e-icon>
+        About
+      </m3e-menu-item>
+      <m3e-divider></m3e-divider>
+      <m3e-menu-item href="https://x.com/stone_block9965" target="_blank" rel="noopener noreferrer">
+        <m3e-icon slot="icon" variant="rounded" name="open_in_new"></m3e-icon>
+        X垢 (@stone_block9965)
+      </m3e-menu-item>
+    </m3e-menu>
+
+    <!-- MAIN ROULETTE -->
+    <main>
+      <div class="tool-bento">
+
+        <!-- LEFT COLUMN: Hero + Wheel + Items -->
+        <div class="col-stack">
+          <section class="tool-hero-card" aria-label="ツール紹介">
+            <m3e-shape class="hero-decor" name="12-sided-cookie" aria-hidden="true"></m3e-shape>
+            <span class="hero-eyebrow">
+              <m3e-icon variant="rounded" name="tag" filled></m3e-icon>
+              TOOL · ROULETTE
+            </span>
+            <h1 class="hero-title">ルーレット</h1>
+            <p class="hero-sub">候補を入力して回すだけ。当たった結果は自動で記録され、結果は端末内に保存されます。</p>
+          </section>
+
+          <section class="panel-card wheel-card" aria-label="ルーレット">
+            <div class="section-label">
+              <span class="section-label-left">
+                <m3e-icon variant="rounded" name="casino"></m3e-icon>
+                ルーレット
+              </span>
+              <span class="items-count" id="wheel-count">0 件</span>
+            </div>
+
+            <div class="wheel-stage" id="wheel-stage">
+              <div class="wheel-canvas-wrap">
+                <canvas
+                  id="wheel"
+                  width="760"
+                  height="760"
+                  tabindex="0"
+                  role="button"
+                  aria-label="ルーレットを回す（Enter または Space でも回せます）"
+                ></canvas>
+              </div>
+            </div>
+
+            <div class="result-banner" id="result-banner" aria-live="polite">
+              <span class="result-icon">
+                <m3e-icon variant="rounded" name="casino" id="result-icon"></m3e-icon>
+              </span>
+              <span class="result-text-wrap">
+                <span class="result-k" id="result-k">結果</span>
+                <span class="result-v is-placeholder" id="result-v">「回す」を押すとここに結果が出ます</span>
+              </span>
+            </div>
+
+            <div class="spin-row">
+              <m3e-button variant="filled" id="spin-btn">
+                <m3e-icon slot="icon" variant="rounded" name="play_arrow"></m3e-icon>
+                回す (Space)
+              </m3e-button>
+              <m3e-button variant="tonal" id="shuffle-btn">
+                <m3e-icon slot="icon" variant="rounded" name="shuffle"></m3e-icon>
+                シャッフル
+              </m3e-button>
+            </div>
+
+            <p class="note" id="wheel-note" role="status"></p>
+          </section>
+
+          <section class="panel-card" aria-label="候補の編集">
+            <div class="section-label">
+              <span class="section-label-left">
+                <m3e-icon variant="rounded" name="checklist"></m3e-icon>
+                候補（1行に1つ）
+              </span>
+              <button type="button" class="text-link-btn" id="clear-items-btn">クリア</button>
+            </div>
+
+            <textarea
+              id="items-input"
+              class="items-textarea"
+              placeholder="ラーメン&#10;カレー&#10;寿司&#10;焼肉"
+              spellcheck="false"
+              aria-label="ルーレットの候補（1行に1つ）"
+            ></textarea>
+
+            <div class="quick-chips">
+              <m3e-button variant="tonal" size="small" data-preset="lunch">
+                <m3e-icon slot="icon" variant="rounded" name="restaurant"></m3e-icon>
+                ランチ
+              </m3e-button>
+              <m3e-button variant="tonal" size="small" data-preset="yesno">
+                <m3e-icon slot="icon" variant="rounded" name="help"></m3e-icon>
+                Yes / No
+              </m3e-button>
+              <m3e-button variant="tonal" size="small" data-preset="chore">
+                <m3e-icon slot="icon" variant="rounded" name="cleaning_services"></m3e-icon>
+                家事
+              </m3e-button>
+              <m3e-button variant="tonal" size="small" data-preset="week">
+                <m3e-icon slot="icon" variant="rounded" name="calendar_month"></m3e-icon>
+                曜日
+              </m3e-button>
+            </div>
+
+            <span class="items-count">
+              現在 <strong id="items-count-num">0</strong> 件 ／ 最大 20 件まで（空行は無視されます）
+            </span>
+          </section>
+        </div>
+
+        <!-- RIGHT COLUMN: Options + History -->
+        <aside class="col-stack" aria-label="設定と履歴">
+          <section class="panel-card" aria-label="動作設定">
+            <div class="section-label">
+              <span class="section-label-left">
+                <m3e-icon variant="rounded" name="tune"></m3e-icon>
+                動作設定
+              </span>
+            </div>
+
+            <div class="toggle-row">
+              <span class="toggle-text">
+                <span class="toggle-title">当たった候補を除外</span>
+                <span class="toggle-sub">一度出たものは次の回から外します</span>
+              </span>
+              <m3e-switch id="toggle-exclude" aria-label="当たった候補を除外"></m3e-switch>
+            </div>
+
+            <div class="toggle-row">
+              <span class="toggle-text">
+                <span class="toggle-title">効果音</span>
+                <span class="toggle-sub">回転音と当選音を鳴らします</span>
+              </span>
+              <m3e-switch id="toggle-sound" aria-label="効果音を鳴らす"></m3e-switch>
+            </div>
+
+            <div class="toggle-row">
+              <span class="toggle-text">
+                <span class="toggle-title">長めに回す</span>
+                <span class="toggle-sub">ゆっくり回ってドキドキ感アップ</span>
+              </span>
+              <m3e-switch id="toggle-long" aria-label="長めに回す"></m3e-switch>
+            </div>
+          </section>
+
+          <section class="panel-card" aria-label="履歴">
+            <div class="section-label">
+              <span class="section-label-left">
+                <m3e-icon variant="rounded" name="history"></m3e-icon>
+                結果の履歴
+              </span>
+              <button type="button" class="text-link-btn is-hidden" id="clear-history-btn">クリア</button>
+            </div>
+
+            <div class="history-list" id="history-list">
+              <div class="history-empty">回すとここに記録が残ります</div>
+            </div>
+          </section>
+
+          <section class="panel-card" aria-label="使い方">
+            <div class="section-label">
+              <span class="section-label-left">
+                <m3e-icon variant="rounded" name="lightbulb"></m3e-icon>
+                使い方のヒント
+              </span>
+            </div>
+            <ul class="tips">
+              <li>候補は 2〜20 件。多すぎると文字が小さくなるので 8 件前後が読みやすいです。</li>
+              <li>候補や設定は端末に保存されるので、次に開いたときも同じ内容で使えます。</li>
+              <li>「当たった候補を除外」をオンにすると、順番を決める抽選にも使えます。</li>
+              <li>Space キー／ホイールのクリックでも回せます。</li>
+            </ul>
+          </section>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- SHARED FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <span>&copy; stone block 2026</span>
+        <div class="footer-links">
+          <a href="/">ホーム</a>
+          <a href="/about/">About</a>
+          <a href="/stats/">Stats</a>
+          <a href="/#all-links">リンク一覧</a>
+          <button type="button" id="footer-open-launcher-btn">クイック移動 (Ctrl+K)</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- SHARED QUICK LAUNCHER DIALOG (Ctrl + K) -->
+    <m3e-dialog id="launcher-dialog" aria-label="クイック移動ランチャー">
+      <div slot="header" class="launcher-header">
+        <m3e-icon variant="rounded" name="bolt" filled></m3e-icon>
+        <span>クイック移動</span>
+      </div>
+
+      <div>
+        <div class="launcher-search-box">
+          <m3e-icon variant="rounded" name="search"></m3e-icon>
+          <input
+            id="launcher-input"
+            type="search"
+            placeholder="ページ・作品・SNS・テーマを検索..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+        <div class="launcher-list" id="launcher-list" role="listbox" aria-label="移動先候補"></div>
+      </div>
+
+      <div slot="actions">
+        <m3e-button variant="text" size="small">
+          <m3e-dialog-action>閉じる</m3e-dialog-action>
+        </m3e-button>
+      </div>
+    </m3e-dialog>
+
+  </m3e-theme>
+
+  <script>
+
+    /* ============================================================
+       SHARED THEME & LAUNCHER
+       ============================================================ */
+    const themeEl = document.getElementById("app-theme");
+    const schemeBtn = document.getElementById("scheme-btn");
+    const paletteMenu = document.getElementById("palette-menu");
+    const launcherDialog = document.getElementById("launcher-dialog");
+    const launcherInput = document.getElementById("launcher-input");
+    const launcherList = document.getElementById("launcher-list");
+
+    const THEME_SEED_KEY = "stoneblock-m3e-seed";
+    const THEME_SCHEME_KEY = "stoneblock-m3e-scheme";
+
+    function syncThemeUI() {
+      if (!themeEl) return;
+      const dark = Boolean(themeEl.isDark);
+      document.body.classList.toggle("is-dark", dark);
+      if (schemeBtn) schemeBtn.selected = dark;
+    }
+
+    function setThemeColor(hex) {
+      if (!themeEl) return;
+      themeEl.setAttribute("color", hex);
+      try { localStorage.setItem(THEME_SEED_KEY, hex); } catch {}
+    }
+
+    function toggleDarkMode() {
+      if (!themeEl) return;
+      const next = themeEl.isDark ? "light" : "dark";
+      themeEl.setAttribute("scheme", next);
+      try { localStorage.setItem(THEME_SCHEME_KEY, next); } catch {}
+      requestAnimationFrame(syncThemeUI);
+    }
+
+    try {
+      const savedSeed = localStorage.getItem(THEME_SEED_KEY);
+      if (savedSeed) themeEl.setAttribute("color", savedSeed);
+      const savedScheme = localStorage.getItem(THEME_SCHEME_KEY);
+      if (savedScheme === "light" || savedScheme === "dark") {
+        themeEl.setAttribute("scheme", savedScheme);
+      }
+    } catch {}
+
+    customElements.whenDefined("m3e-theme").then(() => {
+      document.body.classList.add("m3e-ready");
+      syncThemeUI();
+    });
+    setTimeout(() => document.body.classList.add("m3e-ready"), 900);
+
+    themeEl?.addEventListener("change", syncThemeUI);
+    schemeBtn?.addEventListener("click", toggleDarkMode);
+
+    paletteMenu?.addEventListener("click", (e) => {
+      const item = e.target.closest("m3e-menu-item[data-seed]");
+      if (item) setThemeColor(item.getAttribute("data-seed"));
+    });
+
+/* ============================================================
+       ROULETTE ENGINE
+       ============================================================ */
+    const STORAGE_KEY = "stoneblock-roulette-v1";
+    const MAX_ITEMS = 20;
+    const HISTORY_LIMIT = 10;
+    const TAU = Math.PI * 2;
+
+    const wheelCanvas = document.getElementById("wheel");
+    const wheelStage = document.getElementById("wheel-stage");
+    const wheelCount = document.getElementById("wheel-count");
+    const wheelNote = document.getElementById("wheel-note");
+    const spinBtn = document.getElementById("spin-btn");
+    const shuffleBtn = document.getElementById("shuffle-btn");
+    const itemsInput = document.getElementById("items-input");
+    const itemsCountNum = document.getElementById("items-count-num");
+    const clearItemsBtn = document.getElementById("clear-items-btn");
+    const resultBanner = document.getElementById("result-banner");
+    const resultV = document.getElementById("result-v");
+    const resultK = document.getElementById("result-k");
+    const resultIcon = document.getElementById("result-icon");
+    const historyList = document.getElementById("history-list");
+    const clearHistoryBtn = document.getElementById("clear-history-btn");
+    const toggleExclude = document.getElementById("toggle-exclude");
+    const toggleSound = document.getElementById("toggle-sound");
+    const toggleLong = document.getElementById("toggle-long");
+
+    const PRESETS = {
+      lunch: ["ラーメン", "カレー", "寿司", "焼肉", "うどん", "定食", "パスタ", "丼もの"],
+      yesno: ["Yes", "No"],
+      chore: ["掃除", "洗濯", "皿洗い", "風呂掃除", "ゴミ出し", "買い物"],
+      week: ["月曜", "火曜", "水曜", "木曜", "金曜", "土曜", "日曜"],
+    };
+
+    const DEFAULT_ITEMS = ["ラーメン", "カレー", "寿司", "焼肉", "うどん", "定食"];
+
+    const state = {
+      items: [...DEFAULT_ITEMS],
+      excluded: [],
+      history: [],
+      exclude: false,
+      sound: false,
+      longSpin: false,
+      rotation: 0,       /* 現在の角度（ラジアン） */
+      spinning: false,
+      winnerIndex: -1,
+      lastWinner: null,
+      rafId: 0,
+    };
+
+    const ctx = wheelCanvas.getContext("2d");
+
+    /* ------------------------------------------------------------
+       永続化
+       ------------------------------------------------------------ */
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (Array.isArray(data.items) && data.items.length) state.items = data.items.slice(0, MAX_ITEMS);
+        if (Array.isArray(data.excluded)) state.excluded = data.excluded;
+        if (Array.isArray(data.history)) state.history = data.history.slice(0, HISTORY_LIMIT);
+        state.exclude = Boolean(data.exclude);
+        state.sound = Boolean(data.sound);
+        state.longSpin = Boolean(data.longSpin);
+      } catch {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            items: state.items,
+            excluded: state.excluded,
+            history: state.history,
+            exclude: state.exclude,
+            sound: state.sound,
+            longSpin: state.longSpin,
+          })
+        );
+      } catch {}
+    }
+
+    function setNote(message, ms) {
+      if (!message) {
+        wheelNote.classList.remove("is-visible");
+        wheelNote.textContent = "";
+        return;
+      }
+      wheelNote.textContent = message;
+      wheelNote.classList.add("is-visible");
+      if (ms) setTimeout(() => wheelNote.classList.remove("is-visible"), ms);
+    }
+
+    /* ------------------------------------------------------------
+       候補の管理
+       ------------------------------------------------------------ */
+    function parseItems(text) {
+      const lines = text
+        .split(/\r?\n/)
+        .map((s) => s.trim())
+        .filter((s) => s.length > 0);
+      return lines.slice(0, MAX_ITEMS);
+    }
+
+    function activeItems() {
+      if (!state.exclude || state.excluded.length === 0) return state.items;
+      const rest = state.items.filter((it) => !state.excluded.includes(it));
+      /* 全部除外されたら（描画用には）全候補を返す。リセットは spin() 側で行う */
+      if (rest.length === 0) return state.items;
+      return rest;
+    }
+
+    function updateCounts() {
+      if (!wheelCount) return;
+      const active = activeItems().length;
+      const total = state.items.length;
+      wheelCount.textContent = state.exclude && active !== total ? `${active} / ${total} 件` : `${total} 件`;
+    }
+
+    function syncItemsFromTextarea() {
+      const parsed = parseItems(itemsInput.value);
+      state.items = parsed;
+      state.excluded = state.excluded.filter((it) => parsed.includes(it));
+      itemsCountNum.textContent = String(parsed.length);
+      updateCounts();
+      drawWheel();
+      saveState();
+    }
+
+    function setItems(items, note) {
+      state.items = items.slice(0, MAX_ITEMS);
+      state.excluded = [];
+      itemsInput.value = state.items.join("\n");
+      syncItemsFromTextarea();
+      if (note) setNote(note, 2200);
+    }
+
+    /* ------------------------------------------------------------
+       描画
+       ------------------------------------------------------------ */
+    const PALETTE_LIGHT = [
+      ["#3f5baa", "#ffffff"],
+      ["#8fb0ff", "#0a1c46"],
+      ["#006b58", "#ffffff"],
+      ["#9ff3dc", "#00382c"],
+      ["#b4531f", "#ffffff"],
+      ["#ffd9b8", "#4a1d00"],
+      ["#6b3fa0", "#ffffff"],
+      ["#e3d1ff", "#2c0b52"],
+    ];
+
+    const PALETTE_DARK = [
+      ["#a9c1ff", "#0a1c46"],
+      ["#2a4a97", "#eef2ff"],
+      ["#6fdcc0", "#00261d"],
+      ["#0c5f50", "#d6fff4"],
+      ["#ffb98a", "#3d1500"],
+      ["#8a3c0f", "#ffe7d6"],
+      ["#cdb0ff", "#22063f"],
+      ["#4d2c80", "#f1e6ff"],
+    ];
+
+    function palette() {
+      return document.body.classList.contains("is-dark") ? PALETTE_DARK : PALETTE_LIGHT;
+    }
+
+    function truncateLabel(text, maxChars) {
+      const chars = [...String(text)];
+      if (chars.length <= maxChars) return chars.join("");
+      return chars.slice(0, Math.max(1, maxChars - 1)).join("") + "…";
+    }
+
+    function drawWheel() {
+      const items = activeItems();
+      const size = wheelCanvas.width;
+      const cx = size / 2;
+      const cy = size / 2;
+      const radius = size / 2 - size * 0.035;
+
+      ctx.clearRect(0, 0, size, size);
+
+      /* 外側の縁取り */
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius + size * 0.022, 0, TAU);
+      ctx.fillStyle = getComputedStyle(document.body).getPropertyValue("--md-sys-color-surface-container-highest").trim() || "#e0e2ec";
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius + size * 0.012, 0, TAU);
+      ctx.fillStyle = getComputedStyle(document.body).getPropertyValue("--md-sys-color-primary").trim() || "#2563EB";
+      ctx.fill();
+
+      if (items.length === 0) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, TAU);
+        ctx.fillStyle = getComputedStyle(document.body).getPropertyValue("--md-sys-color-surface-container-lowest").trim() || "#fff";
+        ctx.fill();
+        ctx.fillStyle = getComputedStyle(document.body).getPropertyValue("--md-sys-color-on-surface-variant").trim() || "#444";
+        ctx.font = `600 ${Math.round(size * 0.05)}px "Google Sans Flex", "Noto Sans JP", sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("候補を入力してください", cx, cy);
+        drawHub(cx, cy, size);
+        return;
+      }
+
+      const n = items.length;
+      const seg = TAU / n;
+      const pal = palette();
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(state.rotation);
+
+      for (let i = 0; i < n; i++) {
+        const a0 = i * seg;
+        const a1 = a0 + seg;
+        const [fill, text] = pal[i % pal.length];
+
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, radius, a0, a1);
+        ctx.closePath();
+        ctx.fillStyle = fill;
+        ctx.fill();
+
+        /* 区切り線 */
+        ctx.strokeStyle = "rgba(255,255,255,0.55)";
+        ctx.lineWidth = Math.max(2, size * 0.004);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(Math.cos(a0) * radius, Math.sin(a0) * radius);
+        ctx.stroke();
+
+        /* ラベル */
+        const mid = a0 + seg / 2;
+        const maxChars = n <= 4 ? 10 : n <= 8 ? 8 : n <= 14 ? 6 : 4;
+        const label = truncateLabel(items[i], maxChars);
+        const fontSize = Math.round(size * (n <= 4 ? 0.062 : n <= 8 ? 0.055 : n <= 14 ? 0.046 : 0.038));
+        ctx.save();
+        ctx.rotate(mid);
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+        ctx.font = `800 ${fontSize}px "Google Sans Flex", "Noto Sans JP", system-ui, sans-serif`;
+        ctx.fillStyle = text;
+        ctx.fillText(label, radius - size * 0.055, 0);
+        ctx.restore();
+      }
+
+      ctx.restore();
+
+      drawHub(cx, cy, size);
+    }
+
+    function drawHub(cx, cy, size) {
+      const hubR = size * 0.105;
+
+      /* 中央の円 */
+      const surface = getComputedStyle(document.body).getPropertyValue("--md-sys-color-surface-container-lowest").trim() || "#fff";
+      const primary = getComputedStyle(document.body).getPropertyValue("--md-sys-color-primary").trim() || "#2563EB";
+      const onPrimary = getComputedStyle(document.body).getPropertyValue("--md-sys-color-on-primary").trim() || "#fff";
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, hubR, 0, TAU);
+      ctx.fillStyle = surface;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, hubR * 0.72, 0, TAU);
+      ctx.fillStyle = primary;
+      ctx.fill();
+
+      /* 上向きの矢印（固定ポインタ） */
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - hubR * 0.45);
+      ctx.lineTo(cx - hubR * 0.32, cy + hubR * 0.18);
+      ctx.lineTo(cx + hubR * 0.32, cy + hubR * 0.18);
+      ctx.closePath();
+      ctx.fillStyle = onPrimary;
+      ctx.fill();
+    }
+
+    /* ------------------------------------------------------------
+       効果音（WebAudio で生成）
+       ------------------------------------------------------------ */
+    let audioCtx = null;
+    function getAudio() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        audioCtx = new Ctx();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function playTick(strength) {
+      if (!state.sound) return;
+      const ac = getAudio();
+      if (!ac) return;
+      const now = ac.currentTime;
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type = "square";
+      osc.frequency.setValueAtTime(760 + Math.random() * 140, now);
+      osc.frequency.exponentialRampToValueAtTime(220, now + 0.035);
+      const vol = 0.03 + 0.05 * Math.min(1, strength ?? 1);
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+      osc.connect(gain).connect(ac.destination);
+      osc.start(now);
+      osc.stop(now + 0.06);
+    }
+
+    function playFanfare() {
+      if (!state.sound) return;
+      const ac = getAudio();
+      if (!ac) return;
+      const now = ac.currentTime;
+      [0, 0.11, 0.22].forEach((offset, i) => {
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime([523.25, 659.25, 783.99][i], now + offset);
+        gain.gain.setValueAtTime(0.0001, now + offset);
+        gain.gain.exponentialRampToValueAtTime(0.09, now + offset + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.22);
+        osc.connect(gain).connect(ac.destination);
+        osc.start(now + offset);
+        osc.stop(now + offset + 0.26);
+      });
+    }
+
+    /* ------------------------------------------------------------
+       回転
+       ------------------------------------------------------------ */
+    function easeOutQuart(t) {
+      return 1 - Math.pow(1 - t, 4);
+    }
+
+    function easeOutCubic(t) {
+      return 1 - Math.pow(1 - t, 3);
+    }
+
+    function spin() {
+      if (state.spinning) return;
+
+      /* 除外モードで全候補を使い切ったら自動リセット */
+      if (state.exclude && state.items.length > 1 && activeItems().length === 0 && state.excluded.length > 0) {
+        state.excluded = [];
+        updateCounts();
+        drawWheel();
+        setNote("候補をすべて使い切ったのでリセットしました。", 2600);
+      }
+
+      const items = activeItems();
+      if (items.length === 0) {
+        setNote("候補を入力してください（1行に1つ）。", 2600);
+        return;
+      }
+      if (items.length === 1 && !state.exclude) {
+        setNote("候補が1つしかありません。2つ以上入力すると回せます。", 3000);
+        return;
+      }
+
+      state.spinning = true;
+      wheelStage.classList.add("is-spinning");
+      spinBtn.disabled = true;
+      shuffleBtn.disabled = true;
+      resultBanner.classList.remove("is-hit");
+      resultK.textContent = "抽選中…";
+      resultV.textContent = "くるくる…";
+      resultV.classList.add("is-placeholder");
+      resultIcon.setAttribute("name", "autorenew");
+      setNote("");
+
+      const n = items.length;
+      const seg = TAU / n;
+      const winner = Math.floor(Math.random() * n);
+
+      /* ポインタは真上（-90度）。当選セクションの中心を真上に持ってくる角度 */
+      const targetCenter = -Math.PI / 2;
+      const currentMod = state.rotation % TAU;
+      let targetMod = targetCenter - winner * seg - seg / 2;
+      /* 必ず正の方向（時計回り）に回す */
+      let delta = (targetMod - currentMod) % TAU;
+      if (delta < 0) delta += TAU;
+      /* 0 付近のときは次周させる（同じセクターが続くのを避ける） */
+      const turns = state.longSpin ? 7 + Math.floor(Math.random() * 3) : 5 + Math.floor(Math.random() * 2);
+      const total = turns * TAU + delta;
+      const duration = (state.longSpin ? 5200 : 3600) + Math.random() * 500;
+
+      const startRot = state.rotation;
+      const startTime = performance.now();
+      let lastTickSeg = -1;
+
+      function frame(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const eased = easeOutQuart(t);
+        state.rotation = startRot + total * eased;
+        drawWheel();
+
+        /* セクターが変わるたびに効果音 */
+        const passed = Math.floor((state.rotation % TAU) / seg);
+        if (passed !== lastTickSeg) {
+          lastTickSeg = passed;
+          playTick(1 - eased);
+        }
+
+        if (t < 1) {
+          state.rafId = requestAnimationFrame(frame);
+        } else {
+          /* ピッタリ合わせる */
+          state.rotation = startRot + total;
+          drawWheel();
+          finishSpin(items, winner);
+        }
+      }
+
+      state.rafId = requestAnimationFrame(frame);
+    }
+
+    function finishSpin(items, winner) {
+      const name = items[winner];
+      state.spinning = false;
+      state.winnerIndex = winner;
+      state.lastWinner = name;
+      wheelStage.classList.remove("is-spinning");
+      spinBtn.disabled = false;
+      shuffleBtn.disabled = false;
+
+      resultK.textContent = "結果";
+      resultV.textContent = name;
+      resultV.classList.remove("is-placeholder");
+      resultIcon.setAttribute("name", "emoji_events");
+      resultBanner.classList.add("is-hit");
+
+      playFanfare();
+      pushHistory(name);
+
+      if (state.exclude) {
+        if (!state.excluded.includes(name)) state.excluded.push(name);
+        updateCounts();
+        drawWheel();
+      }
+      saveState();
+    }
+
+    /* ------------------------------------------------------------
+       履歴
+       ------------------------------------------------------------ */
+    function pushHistory(name) {
+      state.history.unshift({ name, at: Date.now() });
+      state.history = state.history.slice(0, HISTORY_LIMIT);
+      renderHistory();
+      saveState();
+    }
+
+    function fmtTime(ts) {
+      const d = new Date(ts);
+      return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    }
+
+    function renderHistory() {
+      clearHistoryBtn.classList.toggle("is-hidden", state.history.length === 0);
+      if (state.history.length === 0) {
+        historyList.innerHTML = `<div class="history-empty">回すとここに記録が残ります</div>`;
+        return;
+      }
+      historyList.innerHTML = "";
+      const frag = document.createDocumentFragment();
+      state.history.forEach((h) => {
+        const row = document.createElement("div");
+        row.className = "history-row";
+        const nameEl = document.createElement("span");
+        nameEl.textContent = h.name;
+        const timeEl = document.createElement("span");
+        timeEl.className = "history-time";
+        timeEl.textContent = fmtTime(h.at);
+        row.append(nameEl, timeEl);
+        frag.appendChild(row);
+      });
+      historyList.appendChild(frag);
+    }
+
+    clearHistoryBtn.addEventListener("click", () => {
+      state.history = [];
+      renderHistory();
+      saveState();
+    });
+
+    /* ------------------------------------------------------------
+       イベント
+       ------------------------------------------------------------ */
+    itemsInput.addEventListener("input", () => {
+      if (state.spinning) return;
+      syncItemsFromTextarea();
+    });
+
+    clearItemsBtn.addEventListener("click", () => {
+      if (state.spinning) return;
+      itemsInput.value = "";
+      state.items = [];
+      state.excluded = [];
+      syncItemsFromTextarea();
+      setNote("候補をクリアしました。", 1800);
+      itemsInput.focus();
+    });
+
+    document.querySelectorAll("[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (state.spinning) return;
+        const preset = PRESETS[btn.dataset.preset];
+        if (!preset) return;
+        setItems(preset);
+      });
+    });
+
+    shuffleBtn.addEventListener("click", () => {
+      if (state.spinning) return;
+      const items = [...state.items];
+      for (let i = items.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [items[i], items[j]] = [items[j], items[i]];
+      }
+      setItems(items, "候補をシャッフルしました。");
+    });
+
+    spinBtn.addEventListener("click", spin);
+    wheelCanvas.addEventListener("click", spin);
+    wheelCanvas.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        spin();
+      }
+    });
+
+    /* トグル */
+    function initSwitch(el, key) {
+      el.checked = state[key];
+      el.addEventListener("change", () => {
+        state[key] = Boolean(el.checked);
+        if (key === "exclude") {
+          if (!state.exclude) state.excluded = [];
+          updateCounts();
+          drawWheel();
+        }
+        saveState();
+      });
+    }
+    initSwitch(toggleExclude, "exclude");
+    initSwitch(toggleSound, "sound");
+    initSwitch(toggleLong, "longSpin");
+
+    /* テーマ変更で描き直す */
+    themeEl?.addEventListener("change", () => setTimeout(drawWheel, 60));
+    new MutationObserver(() => drawWheel()).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+
+    /* ------------------------------------------------------------
+       初期化
+       ------------------------------------------------------------ */
+    loadState();
+    itemsInput.value = state.items.join("\n");
+    itemsCountNum.textContent = String(state.items.length);
+    if (state.exclude) state.excluded = state.excluded.filter((it) => state.items.includes(it));
+    updateCounts();
+    toggleExclude.checked = state.exclude;
+    toggleSound.checked = state.sound;
+    toggleLong.checked = state.longSpin;
+    renderHistory();
+    drawWheel();
+
+    /* ============================================================
+       SHARED QUICK LAUNCHER (Ctrl + K) — このツール用コマンド
+       ============================================================ */
+    const isMac = /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent);
+    const kbdLabel = document.getElementById("kbd-shortcut-label");
+    if (kbdLabel && isMac) kbdLabel.textContent = "⌘ K";
+
+    const COMMANDS = [
+      {
+        group: "ページ・作ったもの",
+        title: "ホーム (stone block)",
+        sub: "/ · トップページへ戻る",
+        icon: "home",
+        keywords: "home top ホーム トップ",
+        run: () => { window.location.href = "/"; },
+      },
+      {
+        group: "ページ・作ったもの",
+        title: "ツール一覧 (/tool/)",
+        sub: "/tool/ · 各種ツールの一覧へ",
+        icon: "build",
+        keywords: "tool ツール 一覧",
+        run: () => { window.location.href = "/tool/"; },
+      },
+      {
+        group: "ページ・作ったもの",
+        title: "文字数カウンター",
+        sub: "/tool/count/ · 文字数・行数・バイト数",
+        icon: "tag",
+        keywords: "count 文字数 バイト",
+        run: () => { window.location.href = "/tool/count/"; },
+      },
+      {
+        group: "ページ・作ったもの",
+        title: "動画 → GIF 変換",
+        sub: "/tool/gif/ · 動画を GIF に変換",
+        icon: "gif_box",
+        keywords: "gif 動画 変換",
+        run: () => { window.location.href = "/tool/gif/"; },
+      },
+      {
+        group: "このツールの操作",
+        title: "ルーレットを回す",
+        sub: "抽選をスタート (Space)",
+        icon: "play_arrow",
+        keywords: "spin start 回す 抽選 スタート",
+        run: () => { spin(); },
+      },
+      {
+        group: "このツールの操作",
+        title: "候補をシャッフル",
+        sub: "候補の並び順をランダムに",
+        icon: "shuffle",
+        keywords: "shuffle シャッフル 並び替え",
+        run: () => { shuffleBtn.click(); },
+      },
+      {
+        group: "このツールの操作",
+        title: "候補をクリア",
+        sub: "候補をすべて消す",
+        icon: "delete",
+        keywords: "clear クリア 消す",
+        run: () => { clearItemsBtn.click(); },
+      },
+      {
+        group: "このツールの操作",
+        title: "プリセット：ランチ",
+        sub: "ラーメン・カレー・寿司 など",
+        icon: "restaurant",
+        keywords: "preset lunch ランチ ごはん",
+        run: () => { setItems(PRESETS.lunch); },
+      },
+      {
+        group: "このツールの操作",
+        title: "プリセット：Yes / No",
+        sub: "2択のくじ",
+        icon: "help",
+        keywords: "preset yes no 2択",
+        run: () => { setItems(PRESETS.yesno); },
+      },
+      {
+        group: "操作・カスタマイズ",
+        title: "ライト / ダークモード切替",
+        sub: "画面の配色モードを切り替える",
+        icon: "dark_mode",
+        keywords: "dark light ダーク ライト テーマ",
+        run: () => { toggleDarkMode(); },
+      },
+      {
+        group: "操作・カスタマイズ",
+        title: "テーマカラー: Cobalt",
+        sub: "#2563EB（デフォルト）",
+        icon: "palette",
+        keywords: "color theme cobalt blue 青",
+        run: () => { setThemeColor("#2563EB"); },
+      },
+      {
+        group: "操作・カスタマイズ",
+        title: "テーマカラー: Emerald",
+        sub: "#0F9D58",
+        icon: "palette",
+        keywords: "color theme emerald green 緑",
+        run: () => { setThemeColor("#0F9D58"); },
+      },
+      {
+        group: "操作・カスタマイズ",
+        title: "テーマカラー: Amethyst",
+        sub: "#7C3AED",
+        icon: "palette",
+        keywords: "color theme amethyst purple 紫",
+        run: () => { setThemeColor("#7C3AED"); },
+      },
+      {
+        group: "操作・カスタマイズ",
+        title: "テーマカラー: Terracotta",
+        sub: "#D94E2A",
+        icon: "palette",
+        keywords: "color theme terracotta orange オレンジ",
+        run: () => { setThemeColor("#D94E2A"); },
+      },
+    ];
+
+    let filteredCommands = [...COMMANDS];
+    let activeCmdIndex = 0;
+
+    function esc(str) {
+      return String(str ?? "").replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+      }[ch]));
+    }
+
+    function renderLauncher(query = "") {
+      const q = query.trim().toLowerCase();
+      filteredCommands = q
+        ? COMMANDS.filter((c) => `${c.title} ${c.sub} ${c.keywords}`.toLowerCase().includes(q))
+        : [...COMMANDS];
+      activeCmdIndex = 0;
+
+      if (filteredCommands.length === 0) {
+        launcherList.innerHTML = `<div class="launcher-empty">「${esc(query)}」に一致する項目がありません</div>`;
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      let lastGroup = "";
+      filteredCommands.forEach((cmd, idx) => {
+        if (cmd.group !== lastGroup) {
+          lastGroup = cmd.group;
+          const gl = document.createElement("div");
+          gl.className = "launcher-group-label";
+          gl.textContent = lastGroup;
+          frag.appendChild(gl);
+        }
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `launcher-item${idx === activeCmdIndex ? " is-active" : ""}`;
+        btn.setAttribute("role", "option");
+        btn.innerHTML = `
+          <span class="launcher-item-left">
+            <m3e-icon variant="rounded" name="${cmd.icon}"></m3e-icon>
+            <span>
+              <div class="launcher-item-title"></div>
+              <div class="launcher-item-sub"></div>
+            </span>
+          </span>
+          <m3e-icon variant="rounded" name="arrow_forward" style="font-size:16px;opacity:0.65;"></m3e-icon>
+        `;
+        btn.querySelector(".launcher-item-title").textContent = cmd.title;
+        btn.querySelector(".launcher-item-sub").textContent = cmd.sub;
+        btn.addEventListener("mouseenter", () => setActiveCmd(idx));
+        btn.addEventListener("click", () => runCommand(idx));
+        frag.appendChild(btn);
+      });
+
+      launcherList.innerHTML = "";
+      launcherList.appendChild(frag);
+    }
+
+    function setActiveCmd(idx) {
+      const items = launcherList.querySelectorAll(".launcher-item");
+      if (!items.length) return;
+      activeCmdIndex = (idx + items.length) % items.length;
+      items.forEach((el, i) => el.classList.toggle("is-active", i === activeCmdIndex));
+      items[activeCmdIndex]?.scrollIntoView({ block: "nearest" });
+    }
+
+    async function runCommand(idx) {
+      const cmd = filteredCommands[idx];
+      if (!cmd) return;
+      await launcherDialog.hide();
+      cmd.run();
+    }
+
+    async function openLauncher() {
+      launcherInput.value = "";
+      renderLauncher("");
+      await launcherDialog.show();
+      requestAnimationFrame(() => launcherInput.focus());
+    }
+
+    document.getElementById("open-launcher-btn")?.addEventListener("click", openLauncher);
+    document.getElementById("footer-open-launcher-btn")?.addEventListener("click", openLauncher);
+
+    launcherInput.addEventListener("input", () => renderLauncher(launcherInput.value));
+    launcherInput.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        setActiveCmd(activeCmdIndex + 1);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        setActiveCmd(activeCmdIndex - 1);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        runCommand(activeCmdIndex);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (launcherDialog.open) {
+          launcherDialog.hide();
+        } else {
+          openLauncher();
+        }
+        return;
+      }
+      if (launcherDialog.open) return;
+      const tag = e.target && e.target.tagName;
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag || "")) return;
+      if (e.code === "Space") {
+        e.preventDefault();
+        if (!e.repeat) spin();
+      }
+    });
+
+    renderLauncher("");
+  </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6aba7ffb9d95317',t:'MTc5NzQwMjgwMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6aba7ffb9d95317',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+
