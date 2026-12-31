@@ -775,6 +775,192 @@
     }
 
     /* ============================================================
+       共有パーツ（type-btn / field / action-row など）
+        ※ year.css は _base_bento.css を読み込まないビルドなので、
+          ここで同じスタイルを持ってくる
+       ============================================================ */
+    .action-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .action-row m3e-button:first-child {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .type-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .type-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 9px 3px;
+      border-radius: 14px;
+      border: 1.5px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 45%, transparent);
+      background-color: var(--md-sys-color-surface-container-lowest);
+      color: var(--md-sys-color-on-surface-variant);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 800;
+      line-height: 1.3;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease,
+        box-shadow 150ms ease, transform 150ms ease;
+    }
+
+    .type-btn m3e-icon {
+      font-size: 18px;
+    }
+
+    .type-btn:hover {
+      border-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .type-btn:active {
+      transform: scale(0.97);
+    }
+
+    .type-btn:focus-visible {
+      outline: 2px solid var(--md-sys-color-primary);
+      outline-offset: 2px;
+    }
+
+    .type-btn[aria-pressed="true"] {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      border-color: var(--md-sys-color-primary);
+      box-shadow: 0 1px 3px color-mix(in srgb, var(--md-sys-color-primary) 26%, transparent);
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .field-input,
+    .field-textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 14px;
+      border: 1.5px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
+      background-color: var(--md-sys-color-surface-container-lowest);
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.6;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    select.field-input {
+      -webkit-appearance: none;
+      appearance: none;
+      padding-right: 36px;
+      cursor: pointer;
+      /* シェブロンは currentColor のマスクで描く（ダークテーマでも色が追従） */
+      background-image: none;
+    }
+
+    .select-wrap {
+      position: relative;
+      display: block;
+      min-width: 0;
+    }
+
+    .select-wrap::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: 12px;
+      width: 18px;
+      height: 18px;
+      margin-top: -9px;
+      pointer-events: none;
+      background-color: var(--md-sys-color-on-surface-variant);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 15.4 6.6 10h10.8z'/%3E%3C/svg%3E") no-repeat center / contain;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 15.4 6.6 10h10.8z'/%3E%3C/svg%3E") no-repeat center / contain;
+    }
+
+    .field-input:focus,
+    .field-textarea:focus {
+      outline: none;
+      border-color: var(--md-sys-color-primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-sys-color-primary) 18%, transparent);
+    }
+
+    /* ── 画像書き出し ───────────────────────────────────────── */
+    .img-grid {
+      gap: 10px 12px;
+    }
+
+    .img-ratio-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .img-format-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .img-ratio-grid .type-btn,
+    .img-format-grid .type-btn {
+      flex-direction: row;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .img-preview {
+      display: grid;
+      place-items: center;
+      padding: 10px;
+      border-radius: 16px;
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 46%, transparent);
+      background-color: var(--md-sys-color-surface-container-lowest);
+    }
+
+    .img-preview img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      background-color: #050716;
+    }
+
+    .img-meta {
+      margin: 0;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    /* ============================================================
        カウントダウン全画面表示（F / ボタンで切替、Esc で終了）
        ============================================================ */
     .countfs {
@@ -1622,6 +1808,20 @@
       .count-board-top {
         gap: 8px;
       }
+
+      /* 画像書き出し：狭い画面では 1 列に積む（解像度のラベルも切れない） */
+      .img-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .img-grid .type-btn {
+        padding: 11px 8px;
+        font-size: 0.82rem;
+      }
+
+      .img-grid .type-btn m3e-icon {
+        font-size: 20px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1859,6 +2059,74 @@
             </div>
             <p class="note is-visible" id="progress-note" role="status"></p>
           </section>
+
+          <section class="panel-card" aria-label="画像で保存">
+            <div class="section-label">
+              <span class="section-label-left">
+                <m3e-icon variant="rounded" name="image"></m3e-icon>
+                残り時間を画像で保存
+              </span>
+            </div>
+
+            <div class="field-grid img-grid">
+              <div class="field">
+                <span class="field-label">縦横比</span>
+                <div class="type-grid img-ratio-grid" role="group" aria-label="縦横比" id="img-ratio-grid">
+                  <button type="button" class="type-btn" data-ratio="16:9" aria-pressed="true">
+                    <m3e-icon variant="rounded" name="crop_landscape"></m3e-icon>
+                    16:9（横）
+                  </button>
+                  <button type="button" class="type-btn" data-ratio="9:16" aria-pressed="false">
+                    <m3e-icon variant="rounded" name="crop_portrait"></m3e-icon>
+                    9:16（縦）
+                  </button>
+                </div>
+              </div>
+
+              <label class="field">
+                <span class="field-label">解像度</span>
+                <span class="select-wrap">
+                <select class="field-input" id="img-size">
+                  <option value="hd">HD（1280×720）</option>
+                  <option value="fwxga">FWXGA（1366×768）</option>
+                  <option value="fhd" selected>フル HD（1920×1080）</option>
+                  <option value="wqhd">WQHD（2560×1440）</option>
+                  <option value="4k">4K（3840×2160）</option>
+                </select>
+                </span>
+              </label>
+
+              <div class="field">
+                <span class="field-label">形式</span>
+                <div class="type-grid img-format-grid" role="group" aria-label="画像形式" id="img-format-grid">
+                  <button type="button" class="type-btn" data-format="webp" aria-pressed="true">WebP</button>
+                  <button type="button" class="type-btn" data-format="png" aria-pressed="false">PNG</button>
+                  <button type="button" class="type-btn" data-format="jpeg" aria-pressed="false">JPEG</button>
+                </div>
+              </div>
+
+              <div class="field full">
+                <div class="img-preview" id="img-preview">
+                  <img id="img-preview-el" alt="書き出す画像のプレビュー" />
+                </div>
+              </div>
+            </div>
+
+            <p class="img-meta" id="img-meta">1920 × 1080 ・ WebP</p>
+
+            <div class="action-row">
+              <m3e-button variant="filled" id="img-download-btn">
+                <m3e-icon slot="icon" variant="rounded" name="download"></m3e-icon>
+                画像をダウンロード
+              </m3e-button>
+              <m3e-button variant="tonal" id="img-copy-btn">
+                <m3e-icon slot="icon" variant="rounded" name="content_copy"></m3e-icon>
+                コピー
+              </m3e-button>
+            </div>
+
+            <p class="note" id="img-note" role="status"></p>
+          </section>
         </div>
 
         <!-- RIGHT COLUMN: Target picker + Details + Tips -->
@@ -1958,6 +2226,7 @@
               <li>「目標の年」から先の年を選ぶと、いつまでのカウントダウンか変えられます。</li>
               <li>年越しの瞬間（23:59:57〜0:00 台）は、カウントダウン → 花火・紙吹雪 →「あけましておめでとう」の演出が出ます。カウントダウン下の「年越しの演出をプレビュー」でいつでも確認できます。</li>
               <li>「カウントを全画面で見る」で、残り時間を画面いっぱいに表示できます（F キーでも切替、Esc で終了）。</li>
+              <li>「残り時間を画像で保存」から 16:9 / 9:16 の画像（WebP・PNG・JPEG）を書き出せます。既定は 16:9・1920×1080・WebP です。</li>
             </ul>
           </section>
         </aside>
@@ -2213,6 +2482,19 @@
     const countFsHours = document.getElementById("countfs-hours");
     const countFsMinutes = document.getElementById("countfs-minutes");
     const countFsSeconds = document.getElementById("countfs-seconds");
+    /* 画像書き出し */
+    const imgRatioGrid = document.getElementById("img-ratio-grid");
+    const imgSizeSel = document.getElementById("img-size");
+    const imgFormatGrid = document.getElementById("img-format-grid");
+    const imgPreviewEl = document.getElementById("img-preview-el");
+    const imgMeta = document.getElementById("img-meta");
+    const imgDownloadBtn = document.getElementById("img-download-btn");
+    const imgCopyBtn = document.getElementById("img-copy-btn");
+    const imgNote = document.getElementById("img-note");
+
+    let imgData = null;
+    let imgPreviewTimer = 0;
+
     const countFsPrev = {
       days: null, hours: null, minutes: null, seconds: null,
       dDays: "", dHours: "", dMinutes: "", dSeconds: "", sub: "", target: "", eyebrow: "",
@@ -2227,6 +2509,9 @@
       target: "auto",   /* "auto" | 西暦年（数字の文字列） */
       year: null,       /* 現在カウントダウン中の目標年 */
       lastRenderedYear: null,
+      imgRatio: "16:9",
+      imgSize: "fhd",
+      imgFormat: "webp",
     };
 
     /* ------------------------------------------------------------
@@ -2396,6 +2681,11 @@
         targetYear,
         subText: countSub.textContent,
       });
+
+      /* ── 画像書き出しのプレビューも更新 ─────────────────── */
+      scheduleImgPreview({
+        b, showDays, showHours, showMinutes, isFinal, autoMode, targetYear,
+      });
     }
 
     /* ------------------------------------------------------------
@@ -2528,7 +2818,12 @@
        ------------------------------------------------------------ */
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ target: state.target }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          target: state.target,
+          imgRatio: state.imgRatio,
+          imgSize: state.imgSize,
+          imgFormat: state.imgFormat,
+        }));
       } catch {}
     }
 
@@ -2539,6 +2834,11 @@
         const data = JSON.parse(raw);
         if (data && (data.target === "auto" || /^\d{4}$/.test(String(data.target)))) {
           state.target = String(data.target);
+        }
+        if (data) {
+          if (data.imgRatio === "16:9" || data.imgRatio === "9:16") state.imgRatio = data.imgRatio;
+          if (["hd", "fwxga", "fhd", "wqhd", "4k"].includes(data.imgSize)) state.imgSize = data.imgSize;
+          if (["webp", "png", "jpeg"].includes(data.imgFormat)) state.imgFormat = data.imgFormat;
         }
       } catch {}
     }
@@ -3063,6 +3363,436 @@
     });
 
     /* ============================================================
+       残り時間の画像書き出し（16:9 / 9:16、WebP / PNG / JPEG）
+       ============================================================ */
+    const IMG_SIZES = {
+      hd:    { w: 1280, h: 720,  label: "HD" },
+      fwxga: { w: 1366, h: 768,  label: "FWXGA" },
+      fhd:   { w: 1920, h: 1080, label: "フル HD" },
+      wqhd:  { w: 2560, h: 1440, label: "WQHD" },
+      "4k":  { w: 3840, h: 2160, label: "4K" },
+    };
+    const IMG_FORMATS = {
+      webp: { ext: "webp", label: "WebP" },
+      png:  { ext: "png",  label: "PNG" },
+      jpeg: { ext: "jpg",  label: "JPEG" },
+    };
+
+
+    function imgDims() {
+      const base = IMG_SIZES[state.imgSize] || IMG_SIZES.fhd;
+      return state.imgRatio === "9:16"
+        ? { w: base.h, h: base.w }
+        : { w: base.w, h: base.h };
+    }
+
+    function imgRoundRect(ctx, x, y, w, h, r) {
+      const rr = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rr, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rr);
+      ctx.arcTo(x + w, y + h, x, y + h, rr);
+      ctx.arcTo(x, y + h, x, y, rr);
+      ctx.arcTo(x, y, x + w, y, rr);
+      ctx.closePath();
+    }
+
+    /* M3E の SVG パスを Path2D にしてキャッシュ */
+    const _yearPathCache = {};
+    function cachedPath2D(name) {
+      if (!_yearPathCache[name]) _yearPathCache[name] = new Path2D(M3E_SHAPES[name]);
+      return _yearPathCache[name];
+    }
+
+    function imgDrawShape(ctx, name, cx, cy, size, color, alpha = 0.5, rot = 0) {
+      if (!M3E_SHAPES[name] || !window.Path2D) return;
+      try {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(rot);
+        const k = size / 400;
+        ctx.scale(k, k);
+        ctx.translate(-200, -200);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.fill(cachedPath2D(name));
+        ctx.restore();
+      } catch {}
+    }
+
+    function imgPaintBackground(ctx, W, H, isFinal) {
+      ctx.fillStyle = "#050716";
+      ctx.fillRect(0, 0, W, H);
+
+      const glow = (cx, cy, rx, ry, color) => {
+        ctx.save();
+        ctx.translate(cx * W, cy * H);
+        ctx.scale(rx * W, ry * H);
+        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+        g.addColorStop(0, color);
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(0, 0, 1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      };
+
+      if (isFinal) {
+        glow(0.5, 0.58, 0.62, 0.58, "rgba(255,170,90,0.40)");
+        glow(0.16, 0.14, 0.46, 0.46, "rgba(255,92,168,0.26)");
+        glow(0.84, 0.22, 0.44, 0.44, "rgba(125,242,201,0.22)");
+      } else {
+        glow(0.5, 0.58, 0.60, 0.56, "rgba(96,120,255,0.40)");
+        glow(0.16, 0.14, 0.44, 0.44, "rgba(255,92,168,0.24)");
+        glow(0.84, 0.22, 0.44, 0.44, "rgba(64,220,200,0.24)");
+      }
+
+      /* うっすらグリッド */
+      ctx.save();
+      ctx.globalAlpha = 0.045;
+      ctx.strokeStyle = "#9fb4ff";
+      ctx.lineWidth = Math.max(1, W * 0.0006);
+      const step = W / 16;
+      for (let x = step; x < W; x += step) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+      }
+      for (let y = step; y < H; y += step) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    /* 残り時間を W×H のキャンバスに描く（プレビュー・本番で共用） */
+    function drawCountImage(canvas, data, W, H) {
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d", { alpha: false });
+      const { b, showDays, showHours, showMinutes, isFinal, autoMode, targetYear } = data;
+      const portrait = H > W;
+      const MIN = Math.min(W, H);
+
+      imgPaintBackground(ctx, W, H, isFinal);
+
+      /* 装飾シェイプ（四隅） */
+      const shapes = [
+        { n: "4-sided-cookie",  x: 0.11, y: 0.16, s: 0.26, c: "#8ea6ff", a: 0.40, r: -0.25 },
+        { n: "soft-burst",      x: 0.88, y: 0.14, s: 0.21, c: "#9fb4ff", a: 0.32, r: 0.30 },
+        { n: "12-sided-cookie", x: 0.10, y: 0.84, s: 0.28, c: "#7f93e8", a: 0.32, r: 0.18 },
+        { n: "8-leaf-clover",   x: 0.90, y: 0.80, s: 0.20, c: "#8ea6ff", a: 0.30, r: -0.20 },
+      ];
+      shapes.forEach((sh) => {
+        imgDrawShape(ctx, sh.n, W * sh.x, H * sh.y, MIN * sh.s, sh.c, sh.a, sh.r);
+      });
+
+      const FONT = `"Roboto", "Noto Sans JP", system-ui, -apple-system, sans-serif`;
+
+      /* ── 「次の元日まで」ピル ───────────────────────────── */
+      const pillText = autoMode ? "次の元日まで" : `${targetYear} 年の元日まで`;
+      const pillFS = Math.round(MIN * (portrait ? 0.036 : 0.024));
+      const pillH = pillFS * 2.2;
+      const pillPad = pillFS * 0.95;
+      ctx.font = `800 ${pillFS}px ${FONT}`;
+      const pillTW = ctx.measureText(pillText).width;
+      const pillInnerPad = pillPad * 0.55;
+      const sparkSize = pillFS * 1.0;
+      const pillW = pillInnerPad + sparkSize + pillPad * 0.55 + pillTW + pillPad;
+      const pillX = (W - pillW) / 2;
+      const pillY = H * (portrait ? 0.20 : 0.155);
+
+      imgRoundRect(ctx, pillX, pillY, pillW, pillH, pillH / 2);
+      ctx.fillStyle = "rgba(255,255,255,0.10)";
+      ctx.fill();
+      ctx.lineWidth = Math.max(1, W * 0.0012);
+      ctx.strokeStyle = "rgba(255,255,255,0.20)";
+      ctx.stroke();
+
+      imgDrawShape(ctx, "soft-burst", pillX + pillInnerPad + sparkSize / 2, pillY + pillH / 2, sparkSize, isFinal ? "#ffd76a" : "#b4c5ff", 0.92, 0.2);
+      ctx.fillStyle = isFinal ? "#ffe3b0" : "#dce1ff";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.font = `800 ${pillFS}px ${FONT}`;
+      ctx.fillText(pillText, pillX + pillInnerPad + sparkSize + pillPad * 0.55, pillY + pillH / 2 + pillFS * 0.06);
+
+      /* ── 数字（全画面表示と同じ規則で単位を省く） ────────── */
+      const units = [];
+      if (showDays) units.push({ num: String(b.days), label: "日" });
+      if (showHours) units.push({ num: String(b.hours), label: "時間" });
+      if (showMinutes) units.push({ num: String(b.minutes), label: "分" });
+      units.push({ num: String(b.seconds), label: "秒" });
+
+      const numFont = (px) => `900 ${Math.round(px)}px ${FONT}`;
+      const labelFont = (px) => `800 ${Math.round(px)}px ${FONT}`;
+
+      const baseNum = portrait ? W * 0.26 : H * 0.36;
+      const baseLabel = baseNum * 0.20;
+
+      const measureRow = (list, fs) => {
+        let total = 0;
+        list.forEach((u, i) => {
+          ctx.font = numFont(fs);
+          const nw = ctx.measureText(u.num).width;
+          ctx.font = labelFont(fs * 0.2);
+          const lw = ctx.measureText(u.label).width;
+          total += nw + lw * 0.45 + lw;
+          if (i < list.length - 1) total += fs * (portrait ? 0.15 : 0.22);
+        });
+        return total;
+      };
+
+      const maxRowW = W * (portrait ? 0.88 : 0.84);
+      let rows = [units];
+      let fs = baseNum;
+
+      let single = measureRow(units, fs);
+      if (single > maxRowW) {
+        if (portrait && units.length > 2) {
+          const half = Math.ceil(units.length / 2);
+          rows = [units.slice(0, half), units.slice(half)];
+          const widest = Math.max(measureRow(rows[0], fs), measureRow(rows[1], fs));
+          if (widest > maxRowW) fs = fs * (maxRowW / widest);
+        } else {
+          fs = fs * (maxRowW / single);
+        }
+      }
+
+      const drawRow = (list, centerY, fontSize) => {
+        ctx.font = numFont(fontSize);
+        const parts = list.map((u) => {
+          ctx.font = numFont(fontSize);
+          const nw = ctx.measureText(u.num).width;
+          ctx.font = labelFont(fontSize * 0.2);
+          const lw = ctx.measureText(u.label).width;
+          return { ...u, nw, lw };
+        });
+        const g = fontSize * (portrait ? 0.15 : 0.22);
+        const total = parts.reduce((sum, p) => sum + p.nw + p.lw * 0.45 + p.lw, 0) + g * (parts.length - 1);
+        let x = (W - total) / 2;
+        const baseline = centerY + fontSize * 0.36;
+
+        parts.forEach((p) => {
+          /* 数字（縦グラデーション＋グロー） */
+          ctx.save();
+          ctx.font = numFont(fontSize);
+          ctx.textAlign = "left";
+          ctx.textBaseline = "alphabetic";
+          const grad = ctx.createLinearGradient(0, baseline - fontSize * 0.82, 0, baseline + fontSize * 0.05);
+          if (isFinal) {
+            grad.addColorStop(0, "#fffdf4");
+            grad.addColorStop(1, "#ffcd77");
+          } else {
+            grad.addColorStop(0, "#ffffff");
+            grad.addColorStop(1, "#c4d4ff");
+          }
+          ctx.shadowColor = isFinal ? "rgba(255,180,90,0.55)" : "rgba(140,170,255,0.55)";
+          ctx.shadowBlur = fontSize * 0.20;
+          ctx.fillStyle = grad;
+          ctx.fillText(p.num, x, baseline);
+          ctx.restore();
+
+          x += p.nw + p.lw * 0.45;
+
+          /* 単位 */
+          ctx.save();
+          ctx.font = labelFont(fontSize * 0.2);
+          ctx.textAlign = "left";
+          ctx.textBaseline = "alphabetic";
+          ctx.fillStyle = isFinal ? "#ffd76a" : "#b4c5ff";
+          ctx.fillText(p.label, x, baseline);
+          ctx.restore();
+
+          x += p.lw + g;
+        });
+      };
+
+      const numCenterY = H * (portrait ? 0.42 : 0.5);
+      if (rows.length === 1) {
+        drawRow(rows[0], numCenterY, fs);
+      } else {
+        /* 縦長で 2 段になるときは少し小さくして、説明文と重ならないようにする */
+        const fs2 = fs * 0.86;
+        drawRow(rows[0], H * 0.335, fs2);
+        drawRow(rows[1], H * 0.465, fs2);
+      }
+
+      /* ── 説明文 ─────────────────────────────────────────── */
+      const subText = (() => {
+        if (showDays) return `残り ${b.days} 日 ${b.hours} 時間 ${b.minutes} 分 ${b.seconds} 秒`;
+        if (showHours) return `残り ${b.hours} 時間 ${b.minutes} 分 ${b.seconds} 秒（1 日を切りました）`;
+        if (showMinutes) return `残り ${b.minutes} 分 ${b.seconds} 秒（1 時間を切りました）`;
+        return `残り ${b.seconds} 秒（1 分を切りました）`;
+      })();
+      const subFS = Math.round(portrait ? W * 0.042 : H * 0.042);
+      ctx.font = `700 ${subFS}px ${FONT}`;
+      ctx.fillStyle = "rgba(226,232,255,0.86)";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(subText, W / 2, H * (portrait ? 0.605 : 0.665));
+
+      const targetText = `${targetYear} 年 1 月 1 日 0:00 まで${autoMode ? "" : "（指定）"}`;
+      ctx.font = `800 ${Math.round(subFS * 0.8)}px ${FONT}`;
+      ctx.fillStyle = "rgba(180,197,255,0.78)";
+      ctx.fillText(targetText, W / 2, H * (portrait ? 0.645 : 0.725));
+
+      /* ── 書き出し時刻とロゴシェイプ ─────────────────────── */
+      const stampFS = Math.round(MIN * 0.022);
+      ctx.font = `700 ${stampFS}px ${FONT}`;
+      ctx.fillStyle = "rgba(200,214,255,0.52)";
+      ctx.textAlign = "right";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillText(`stone block ・ ${fmtDateTime(new Date())}`, W * 0.945, H * 0.955);
+
+      imgDrawShape(ctx, "soft-burst", W * 0.055, H * 0.945, MIN * 0.072, isFinal ? "#ffd76a" : "#8ea6ff", 0.85, 0.2);
+    }
+
+    /* ── プレビュー更新（1 秒ごとに呼ばれるので間引く） ─────── */
+    function scheduleImgPreview(data) {
+      imgData = data;
+      if (!imgPreviewEl || imgPreviewTimer) return;
+      imgPreviewTimer = window.setTimeout(() => {
+        imgPreviewTimer = 0;
+        renderImgPreview();
+      }, 180);
+    }
+
+    function renderImgPreview() {
+      if (!imgPreviewEl || !imgData) return;
+      try {
+        const { w, h } = imgDims();
+        const k = Math.min(1, 520 / w);
+        const canvas = document.createElement("canvas");
+        drawCountImage(canvas, imgData, Math.max(1, Math.round(w * k)), Math.max(1, Math.round(h * k)));
+        imgPreviewEl.src = canvas.toDataURL("image/jpeg", 0.84);
+        imgPreviewEl.width = canvas.width;
+        imgPreviewEl.height = canvas.height;
+      } catch (err) {
+        console.warn("[year] img preview failed", err);
+      }
+      updateImgUI();
+    }
+
+    function updateImgUI() {
+      const { w, h } = imgDims();
+      if (imgMeta) imgMeta.textContent = `${w} × ${h} ・ ${IMG_FORMATS[state.imgFormat].label}`;
+      imgRatioGrid?.querySelectorAll(".type-btn").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.getAttribute("data-ratio") === state.imgRatio));
+      });
+      imgFormatGrid?.querySelectorAll(".type-btn").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.getAttribute("data-format") === state.imgFormat));
+      });
+      if (imgSizeSel && imgSizeSel.value !== state.imgSize) imgSizeSel.value = state.imgSize;
+    }
+
+    /* ── 実際に書き出す ─────────────────────────────────── */
+    function buildCountImageBlob() {
+      return new Promise((resolve, reject) => {
+        try {
+          const { w, h } = imgDims();
+          const fmt = IMG_FORMATS[state.imgFormat];
+          const canvas = document.createElement("canvas");
+          const data = imgData || {
+            b: breakdown(newYearDate(state.year || new Date().getFullYear() + 1).getTime() - Date.now()),
+            showDays: true, showHours: true, showMinutes: true,
+            isFinal: false,
+            autoMode: state.target === "auto",
+            targetYear: state.year || new Date().getFullYear() + 1,
+          };
+          drawCountImage(canvas, data, w, h);
+
+          const toBlob = (mime, q) => canvas.toBlob((blob) => blob ? resolve({ blob, w, h, fmt }) : reject(new Error("toBlob failed")), mime, q);
+          if (state.imgFormat === "png") toBlob("image/png");
+          else if (state.imgFormat === "jpeg") toBlob("image/jpeg", 0.94);
+          else {
+            /* WebP 非対応ブラウザは PNG にフォールバック */
+            canvas.toBlob((blob) => {
+              if (blob && blob.type === "image/webp") resolve({ blob, w, h, fmt });
+              else canvas.toBlob((b2) => b2 ? resolve({ blob: b2, w, h, fmt: IMG_FORMATS.png }) : reject(new Error("toBlob failed")), "image/png");
+            }, "image/webp", 0.92);
+          }
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    function imgFileName(fmt, w, h) {
+      const d = new Date();
+      const p = (n) => String(n).padStart(2, "0");
+      const stamp = `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`;
+      const year = state.year || d.getFullYear() + 1;
+      return `countdown-${year}-${w}x${h}-${stamp}.${fmt.ext}`;
+    }
+
+    imgDownloadBtn?.addEventListener("click", async () => {
+      imgDownloadBtn.disabled = true;
+      setNote(imgNote, "画像を生成しています…");
+      try {
+        const { blob, w, h, fmt } = await buildCountImageBlob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = imgFileName(fmt, w, h);
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        const kb = Math.round(blob.size / 1024);
+        setNote(imgNote, `${w} × ${h} の ${fmt.label}（${kb} KB）を書き出しました。`);
+      } catch (err) {
+        console.warn("[year] download failed", err);
+        setNote(imgNote, "画像を書き出せませんでした。別の形式で試してください。", true);
+      } finally {
+        imgDownloadBtn.disabled = false;
+      }
+    });
+
+    imgCopyBtn?.addEventListener("click", async () => {
+      setNote(imgNote, "画像を生成しています…");
+      try {
+        const { blob, w, h, fmt } = await buildCountImageBlob();
+        if (!navigator.clipboard || !window.ClipboardItem) throw new Error("clipboard unsupported");
+        const item = new ClipboardItem({ [blob.type]: blob });
+        await navigator.clipboard.write([item]);
+        setNote(imgNote, `${w} × ${h} の ${fmt.label} をクリップボードにコピーしました。`);
+      } catch (err) {
+        console.warn("[year] copy failed", err);
+        setNote(imgNote, "この環境ではクリップボードにコピーできませんでした。「画像をダウンロード」を使ってください。", true);
+      }
+    });
+
+    imgRatioGrid?.querySelectorAll(".type-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.imgRatio = btn.getAttribute("data-ratio") === "9:16" ? "9:16" : "16:9";
+        saveState();
+        updateImgUI();
+        setNote(imgNote, "");
+        renderImgPreview();
+      });
+    });
+
+    imgFormatGrid?.querySelectorAll(".type-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const f = btn.getAttribute("data-format");
+        if (IMG_FORMATS[f]) state.imgFormat = f;
+        saveState();
+        updateImgUI();
+        setNote(imgNote, "");
+      });
+    });
+
+    imgSizeSel?.addEventListener("change", () => {
+      if (IMG_SIZES[imgSizeSel.value]) state.imgSize = imgSizeSel.value;
+      saveState();
+      updateImgUI();
+      setNote(imgNote, "");
+      renderImgPreview();
+    });
+
+    /* 初期化：保存された設定を UI に反映してプレビューを描く */
+    updateImgUI();
+    setTimeout(() => renderImgPreview(), 60);
+
+    /* ============================================================
        SHARED QUICK LAUNCHER (Ctrl + K) — このツール用コマンド
        ============================================================ */
     const isMac = /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent);
@@ -3133,6 +3863,14 @@
         icon: "autorenew",
         keywords: "auto 自動 次の元日 リセット",
         run: () => { setTarget("auto"); },
+      },
+      {
+        group: "このツールの操作",
+        title: "残り時間を画像で保存",
+        sub: "16:9 / 9:16 の WebP・PNG・JPEG を書き出し",
+        icon: "image",
+        keywords: "image png jpeg webp 画像 保存 書き出し スクショ シェア",
+        run: () => { document.querySelector(".img-preview")?.scrollIntoView({ behavior: "smooth", block: "center" }); imgDownloadBtn?.click(); },
       },
       {
         group: "このツールの操作",
@@ -3311,7 +4049,7 @@
 
     renderLauncher("");
   </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a7283941fae874e7',t:'MTc5ODcwODk4Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a7283941fae874e7',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a7286852bfdd9683',t:'MTc5ODcxMDkxNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a7286852bfdd9683',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
 
