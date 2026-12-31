@@ -931,7 +931,7 @@
           <button type="button" class="filter-chip" data-cat="random" aria-pressed="false">ランダム</button>
           <button type="button" class="filter-chip" data-cat="calc" aria-pressed="false">計算</button>
         </div>
-        <span class="filter-count" id="filter-count">9 件</span>
+        <span class="filter-count" id="filter-count">14 件</span>
       </div>
 
       <div class="works-grid" id="tools-grid">
@@ -1131,6 +1131,116 @@
             <div>
               <h3 class="work-title">画像変換</h3>
               <p class="work-desc">複数の画像拡張子に対応</p>
+            </div>
+          </div>
+        </m3e-card>
+
+        <!-- 年越しカウントダウン -->
+        <m3e-card class="work-card" data-cat="calc" variant="filled" actionable href="/tool/new-year's/">
+          <div class="work-inner">
+            <div class="work-top">
+              <span class="work-badge-icon" aria-hidden="true">
+                <m3e-shape name="soft-burst"></m3e-shape>
+                <m3e-icon variant="rounded" name="celebration"></m3e-icon>
+              </span>
+              <div class="work-meta-right">
+                <span class="work-tag">計算</span>
+                <span class="work-arrow" aria-hidden="true">
+                  <m3e-icon variant="rounded" name="arrow_forward"></m3e-icon>
+                </span>
+              </div>
+            </div>
+            <div>
+              <h3 class="work-title">年越しカウントダウン</h3>
+              <p class="work-desc">元日まであと何日何時間何分何秒</p>
+            </div>
+          </div>
+        </m3e-card>
+
+        <!-- ストップウォッチ -->
+        <m3e-card class="work-card" data-cat="calc" variant="filled" actionable href="/tool/stopwatch/">
+          <div class="work-inner">
+            <div class="work-top">
+              <span class="work-badge-icon" aria-hidden="true">
+                <m3e-shape name="puffy-diamond"></m3e-shape>
+                <m3e-icon variant="rounded" name="timer"></m3e-icon>
+              </span>
+              <div class="work-meta-right">
+                <span class="work-tag">計算</span>
+                <span class="work-arrow" aria-hidden="true">
+                  <m3e-icon variant="rounded" name="arrow_forward"></m3e-icon>
+                </span>
+              </div>
+            </div>
+            <div>
+              <h3 class="work-title">ストップウォッチ</h3>
+              <p class="work-desc">ミリ秒で計測してラップも記録</p>
+            </div>
+          </div>
+        </m3e-card>
+
+        <!-- タイマー -->
+        <m3e-card class="work-card" data-cat="calc" variant="filled" actionable href="/tool/timer/">
+          <div class="work-inner">
+            <div class="work-top">
+              <span class="work-badge-icon" aria-hidden="true">
+                <m3e-shape name="12-sided-cookie"></m3e-shape>
+                <m3e-icon variant="rounded" name="hourglass_top"></m3e-icon>
+              </span>
+              <div class="work-meta-right">
+                <span class="work-tag">計算</span>
+                <span class="work-arrow" aria-hidden="true">
+                  <m3e-icon variant="rounded" name="arrow_forward"></m3e-icon>
+                </span>
+              </div>
+            </div>
+            <div>
+              <h3 class="work-title">タイマー</h3>
+              <p class="work-desc">ポモドーロとカスタム時間に対応</p>
+            </div>
+          </div>
+        </m3e-card>
+
+        <!-- テキスト差分 -->
+        <m3e-card class="work-card" data-cat="text" variant="filled" actionable href="/tool/diff/">
+          <div class="work-inner">
+            <div class="work-top">
+              <span class="work-badge-icon" aria-hidden="true">
+                <m3e-shape name="soft-boom"></m3e-shape>
+                <m3e-icon variant="rounded" name="difference"></m3e-icon>
+              </span>
+              <div class="work-meta-right">
+                <span class="work-tag">テキスト</span>
+                <span class="work-arrow" aria-hidden="true">
+                  <m3e-icon variant="rounded" name="arrow_forward"></m3e-icon>
+                </span>
+              </div>
+            </div>
+            <div>
+              <h3 class="work-title">テキスト差分</h3>
+              <p class="work-desc">2 つのテキストの違いをハイライト</p>
+            </div>
+          </div>
+        </m3e-card>
+
+        <!-- 単位変換 -->
+        <m3e-card class="work-card" data-cat="convert" variant="filled" actionable href="/tool/unit/">
+          <div class="work-inner">
+            <div class="work-top">
+              <span class="work-badge-icon" aria-hidden="true">
+                <m3e-shape name="4-sided-cookie"></m3e-shape>
+                <m3e-icon variant="rounded" name="straighten"></m3e-icon>
+              </span>
+              <div class="work-meta-right">
+                <span class="work-tag">変換</span>
+                <span class="work-arrow" aria-hidden="true">
+                  <m3e-icon variant="rounded" name="arrow_forward"></m3e-icon>
+                </span>
+              </div>
+            </div>
+            <div>
+              <h3 class="work-title">単位変換</h3>
+              <p class="work-desc">長さ・重さ・容量・温度などを変換</p>
             </div>
           </div>
         </m3e-card>
@@ -1370,11 +1480,51 @@
       },
       {
         group: "ツール",
+        title: "年越しカウントダウン",
+        sub: "/tool/new-year's/ · 元日までの残り時間",
+        icon: "celebration",
+        keywords: "new year countdown 年越し カウントダウン 元日 正月",
+        run: () => { window.location.href = "/tool/new-year's/"; },
+      },
+      {
+        group: "ツール",
         title: "画像変換",
         sub: "/tool/image-convert/ · 複数の画像拡張子に対応",
         icon: "swap_horiz",
         keywords: "image convert 画像 変換 png jpeg webp avif svg heif heic",
         run: () => { window.location.href = "/tool/image-convert/"; },
+      },
+      {
+        group: "ツール",
+        title: "ストップウォッチ",
+        sub: "/tool/stopwatch/ · ミリ秒で計測してラップも記録",
+        icon: "timer",
+        keywords: "stopwatch ストップウォッチ タイマー ラップ 計測",
+        run: () => { window.location.href = "/tool/stopwatch/"; },
+      },
+      {
+        group: "ツール",
+        title: "タイマー",
+        sub: "/tool/timer/ · ポモドーロとカスタム時間",
+        icon: "hourglass_top",
+        keywords: "timer タイマー ポモドーロ pomodoro 休憩",
+        run: () => { window.location.href = "/tool/timer/"; },
+      },
+      {
+        group: "ツール",
+        title: "テキスト差分",
+        sub: "/tool/diff/ · 2 つのテキストの違いをハイライト",
+        icon: "difference",
+        keywords: "diff 差分 比較 テキスト",
+        run: () => { window.location.href = "/tool/diff/"; },
+      },
+      {
+        group: "ツール",
+        title: "単位変換",
+        sub: "/tool/unit/ · 長さ・重さ・容量・温度などを変換",
+        icon: "straighten",
+        keywords: "unit 単位 変換 長さ 重さ 容量 温度 速度",
+        run: () => { window.location.href = "/tool/unit/"; },
       },
       {
         group: "一覧の絞り込み",
@@ -1411,7 +1561,7 @@
       {
         group: "一覧の絞り込み",
         title: "計算系だけ表示",
-        sub: "年齢チェッカー",
+        sub: "年齢チェッカー・年越しカウントダウン",
         icon: "calculate",
         keywords: "calc 計算 年齢",
         run: () => { applyFilter("calc"); },
@@ -1566,7 +1716,7 @@
 
     renderLauncher("");
   </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ac11fdfba1481b',t:'MTc5NzQwNzE0NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ac11fdfba1481b',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a727fb063b2919d1',t:'MTc5ODcwNjQzOA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a727fb063b2919d1',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
 
