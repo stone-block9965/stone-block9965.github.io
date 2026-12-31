@@ -3265,11 +3265,19 @@
     /* 毎秒の tick から呼ばれる判定 */
     function maybeCelebrate() {
       if (fx.showing || fx.countdownActive) return;
-      if (state.target !== "auto") return;
 
       const now = new Date();
       const targetYear = state.year;
       const pending = newYearDate(targetYear).getTime() - now.getTime();
+
+      /* 年を明示指定していても、その元日が直前に迫っていれば演出する
+         （2027 を選んだ人が 3・2・1 を見逃さないように）。
+         遠い年を指定している場合は従来どおり演出しない。 */
+      const explicitImminent =
+        state.target !== "auto" &&
+        parseInt(state.target, 10) === targetYear &&
+        pending > 0 && pending <= 3100;
+      if (state.target !== "auto" && !explicitImminent) return;
 
       /* 1) 年越し 3 秒前：3・2・1 のカウントダウンを挟んで本編へ */
       if (pending > 0 && pending <= 3100) {
