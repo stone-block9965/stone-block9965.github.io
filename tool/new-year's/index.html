@@ -760,6 +760,8 @@
     .board-actions {
       display: flex;
       justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 6px 16px;
     }
 
     .board-actions .text-link-btn {
@@ -770,6 +772,234 @@
 
     .board-actions .text-link-btn m3e-icon {
       font-size: 15px;
+    }
+
+    /* ============================================================
+       カウントダウン全画面表示（F / ボタンで切替、Esc で終了）
+       ============================================================ */
+    .countfs {
+      --md-sys-color-primary: #b4c5ff;
+      --md-sys-color-primary-container: #2748a8;
+      --md-sys-color-on-primary-container: #dce1ff;
+      --md-sys-color-tertiary-container: #0d6b63;
+      --md-sys-color-tertiary: #7df2c9;
+      --md-sys-motion-spring-fast-spatial: cubic-bezier(0.38, 1.21, 0.22, 1);
+      --md-sys-motion-spring-default-spatial: cubic-bezier(0.3, 1.2, 0.3, 1);
+      position: fixed;
+      inset: 0;
+      z-index: 990;
+      display: grid;
+      place-items: center;
+      padding: clamp(16px, 4vw, 48px);
+      background-color: #050716;
+      color: #f4f6ff;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      isolation: isolate;
+      overflow: hidden;
+      transition: opacity 380ms ease, visibility 0s linear 380ms;
+    }
+
+    .countfs.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 280ms ease, visibility 0s linear 0s;
+    }
+
+    .countfs::before {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      z-index: -3;
+      background:
+        radial-gradient(58% 54% at 50% 58%, rgba(96, 120, 255, .34), transparent 70%),
+        radial-gradient(44% 44% at 14% 16%, rgba(255, 92, 168, .22), transparent 70%),
+        radial-gradient(44% 44% at 86% 22%, rgba(64, 220, 200, .22), transparent 70%),
+        #050716;
+      opacity: .94;
+    }
+
+    /* 残り 1 分を切ったら温かい配色に */
+    .countfs.is-final::before {
+      background:
+        radial-gradient(58% 54% at 50% 58%, rgba(255, 170, 90, .34), transparent 70%),
+        radial-gradient(44% 44% at 14% 16%, rgba(255, 92, 168, .24), transparent 70%),
+        radial-gradient(44% 44% at 86% 22%, rgba(125, 242, 201, .2), transparent 70%),
+        #0a0712;
+    }
+
+    .countfs-decor {
+      position: absolute;
+      z-index: -2;
+      pointer-events: none;
+      --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-primary) 26%, transparent);
+      filter: drop-shadow(0 0 40px rgba(120, 150, 255, .35));
+      animation: countfsFloat 14s ease-in-out infinite alternate;
+    }
+
+    .cfd1 { left: 4%;  top: 8%;  --m3e-shape-size: clamp(120px, 15vw, 220px); animation-duration: 13s; }
+    .cfd2 { right: 5%; top: 12%; --m3e-shape-size: clamp(110px, 13vw, 190px); animation-duration: 16s; animation-direction: alternate-reverse; }
+    .cfd3 { left: 8%;  bottom: 8%; --m3e-shape-size: clamp(130px, 16vw, 240px); animation-duration: 18s; }
+    .cfd4 { right: 7%; bottom: 10%; --m3e-shape-size: clamp(120px, 14vw, 210px); animation-duration: 15s; animation-direction: alternate-reverse; }
+
+    @keyframes countfsFloat {
+      from { transform: translate3d(0, -12px, 0) rotate(-8deg) scale(.94); }
+      to   { transform: translate3d(10px, 14px, 0) rotate(14deg) scale(1.08); }
+    }
+
+    .countfs-inner {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(10px, 2vh, 22px);
+      width: 100%;
+      max-width: 1440px;
+      text-align: center;
+    }
+
+    .countfs-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, .1);
+      border: 1px solid rgba(255, 255, 255, .18);
+      font-size: clamp(0.78rem, 1.3vw, 1.05rem);
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: #dce1ff;
+    }
+
+    .countfs-eyebrow m3e-icon {
+      font-size: clamp(16px, 1.6vw, 20px);
+    }
+
+    .countfs-units {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: clamp(6px, 1.4vw, 26px);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .countfs-unit {
+      display: inline-flex;
+      align-items: baseline;
+      gap: clamp(2px, .5vw, 8px);
+    }
+
+    .countfs-unit.is-hidden {
+      display: none;
+    }
+
+    .countfs-num {
+      font-size: clamp(3rem, 15vw, 13rem);
+      font-weight: 900;
+      line-height: .92;
+      letter-spacing: -0.055em;
+      color: #ffffff;
+      font-variation-settings: "opsz" 96, "wght" 900, "ROND" 100;
+      text-shadow: 0 0 60px rgba(140, 170, 255, .55), 0 4px 0 rgba(10, 17, 64, .45);
+      animation: countfsNumPop 520ms var(--md-sys-motion-spring-fast-spatial) both;
+    }
+
+    .countfs-label {
+      font-size: clamp(1rem, 2.4vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: 0;
+      color: #b4c5ff;
+    }
+
+    .countfs.is-final .countfs-label {
+      color: #ffd76a;
+    }
+
+    .countfs.is-final .countfs-num {
+      color: #fff3d0;
+      text-shadow: 0 0 70px rgba(255, 180, 90, .6), 0 4px 0 rgba(60, 30, 0, .45);
+    }
+
+    @keyframes countfsNumPop {
+      0% { transform: translateY(6px) scale(.94); opacity: .55; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .countfs-sub {
+      font-size: clamp(0.86rem, 1.6vw, 1.3rem);
+      font-weight: 700;
+      color: rgba(226, 232, 255, .82);
+    }
+
+    .countfs-target {
+      font-size: clamp(0.76rem, 1.2vw, 1rem);
+      font-weight: 800;
+      letter-spacing: .08em;
+      color: rgba(180, 197, 255, .78);
+    }
+
+    .countfs-close {
+      position: absolute;
+      right: clamp(12px, 2vw, 26px);
+      bottom: clamp(12px, 2vw, 26px);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .22);
+      background-color: rgba(255, 255, 255, .1);
+      color: #f4f6ff;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 200ms ease, transform 200ms var(--md-sys-motion-spring-fast-spatial);
+    }
+
+    .countfs-close:hover {
+      background-color: rgba(255, 255, 255, .2);
+      transform: translateY(-2px);
+    }
+
+    .countfs-close m3e-icon {
+      font-size: 17px;
+    }
+
+    body.countfs-open {
+      overflow: hidden;
+    }
+
+    @media (max-width: 620px) {
+      .countfs {
+        padding: 16px 12px;
+      }
+
+      .countfs-units {
+        gap: 2px 12px;
+      }
+
+      .countfs-num {
+        font-size: clamp(2.6rem, 21vw, 6rem);
+        letter-spacing: -0.04em;
+      }
+
+      .countfs-label {
+        font-size: clamp(0.86rem, 3.6vw, 1.5rem);
+      }
+
+      .countfs-decor {
+        opacity: .7;
+      }
+    }
+
+    /* 本物のフルスクリーン API を使っているときは少し余裕を持たせる */
+    .countfs:fullscreen {
+      padding: clamp(16px, 3vw, 40px);
     }
 
     /* ============================================================
@@ -1601,6 +1831,10 @@
             <p class="note is-visible" id="count-note" role="status"></p>
 
             <div class="board-actions">
+              <button type="button" class="text-link-btn" id="count-fs-btn">
+                <m3e-icon variant="rounded" name="fullscreen"></m3e-icon>
+                カウントを全画面で見る
+              </button>
               <button type="button" class="text-link-btn" id="celebration-preview-btn">
                 <m3e-icon variant="rounded" name="auto_awesome"></m3e-icon>
                 年越しの演出をプレビュー
@@ -1723,12 +1957,63 @@
               <li>残りが 1 日を切ると「日」、1 時間を切ると「時間」、1 分を切ると「分」の表示が省かれます。</li>
               <li>「目標の年」から先の年を選ぶと、いつまでのカウントダウンか変えられます。</li>
               <li>年越しの瞬間（23:59:57〜0:00 台）は、カウントダウン → 花火・紙吹雪 →「あけましておめでとう」の演出が出ます。カウントダウン下の「年越しの演出をプレビュー」でいつでも確認できます。</li>
+              <li>「カウントを全画面で見る」で、残り時間を画面いっぱいに表示できます（F キーでも切替、Esc で終了）。</li>
             </ul>
           </section>
         </aside>
 
       </div>
     </main>
+
+    <!-- カウントダウン全画面表示 -->
+    <div
+      class="countfs"
+      id="countfs"
+      role="dialog"
+      aria-modal="true"
+      aria-label="カウントダウンを全画面表示"
+      aria-hidden="true"
+    >
+      <m3e-shape class="countfs-decor cfd1" name="4-sided-cookie" aria-hidden="true"></m3e-shape>
+      <m3e-shape class="countfs-decor cfd2" name="soft-burst" aria-hidden="true"></m3e-shape>
+      <m3e-shape class="countfs-decor cfd3" name="12-sided-cookie" aria-hidden="true"></m3e-shape>
+      <m3e-shape class="countfs-decor cfd4" name="8-leaf-clover" aria-hidden="true"></m3e-shape>
+
+      <div class="countfs-inner">
+        <span class="countfs-eyebrow" id="countfs-eyebrow">
+          <m3e-icon variant="rounded" name="celebration" filled></m3e-icon>
+          次の元日まで
+        </span>
+
+        <div class="countfs-units" id="countfs-units" aria-live="off">
+          <span class="countfs-unit" id="countfs-unit-days">
+            <span class="countfs-num" id="countfs-days">-</span>
+            <span class="countfs-label">日</span>
+          </span>
+          <span class="countfs-unit" id="countfs-unit-hours">
+            <span class="countfs-num" id="countfs-hours">-</span>
+            <span class="countfs-label">時間</span>
+          </span>
+          <span class="countfs-unit" id="countfs-unit-minutes">
+            <span class="countfs-num" id="countfs-minutes">-</span>
+            <span class="countfs-label">分</span>
+          </span>
+          <span class="countfs-unit is-seconds" id="countfs-unit-seconds">
+            <span class="countfs-num" id="countfs-seconds">-</span>
+            <span class="countfs-label">秒</span>
+          </span>
+        </div>
+
+        <span class="countfs-sub" id="countfs-sub"></span>
+
+        <span class="countfs-target" id="countfs-target">—</span>
+      </div>
+
+      <button type="button" class="countfs-close" id="countfs-close">
+        <m3e-icon variant="rounded" name="fullscreen_exit"></m3e-icon>
+        閉じる
+      </button>
+    </div>
 
     <!-- 年越し演出オーバーレイ -->
     <div
@@ -1912,6 +2197,28 @@
     const totalWeeksEl = document.getElementById("total-weeks");
     const totalMonthsEl = document.getElementById("total-months");
 
+    /* カウントダウン全画面表示 */
+    const countFs = document.getElementById("countfs");
+    const countFsBtn = document.getElementById("count-fs-btn");
+    const countFsClose = document.getElementById("countfs-close");
+    const countFsEyebrow = document.getElementById("countfs-eyebrow");
+    const countFsUnits = document.getElementById("countfs-units");
+    const countFsSub = document.getElementById("countfs-sub");
+    const countFsTarget = document.getElementById("countfs-target");
+    const countFsUnitDays = document.getElementById("countfs-unit-days");
+    const countFsUnitHours = document.getElementById("countfs-unit-hours");
+    const countFsUnitMinutes = document.getElementById("countfs-unit-minutes");
+    const countFsUnitSeconds = document.getElementById("countfs-unit-seconds");
+    const countFsDays = document.getElementById("countfs-days");
+    const countFsHours = document.getElementById("countfs-hours");
+    const countFsMinutes = document.getElementById("countfs-minutes");
+    const countFsSeconds = document.getElementById("countfs-seconds");
+    const countFsPrev = {
+      days: null, hours: null, minutes: null, seconds: null,
+      dDays: "", dHours: "", dMinutes: "", dSeconds: "", sub: "", target: "", eyebrow: "",
+    };
+    let countFsOpen = false;
+
     const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
     const nf = new Intl.NumberFormat("ja-JP");
     const fmt = (n) => nf.format(n);
@@ -2077,7 +2384,130 @@
         setNote(yearNote, `自動モード：いまは ${targetYear} 年の元日を目標にしています。`);
       }
       targetResetBtn.classList.toggle("is-hidden", state.target === "auto");
+
+      /* ── 全画面表示のカウントダウンも同じ値で更新 ───────── */
+      renderCountFs({
+        b,
+        showDays,
+        showHours,
+        showMinutes,
+        isFinal,
+        autoMode,
+        targetYear,
+        subText: countSub.textContent,
+      });
     }
+
+    /* ------------------------------------------------------------
+       カウントダウン全画面表示
+       ------------------------------------------------------------ */
+    function renderCountFs(data) {
+      if (!countFs) return;
+      const {
+        b, showDays, showHours, showMinutes, isFinal, autoMode, targetYear, subText,
+      } = data;
+
+      countFs.classList.toggle("is-final", isFinal);
+      countFsUnitDays.classList.toggle("is-hidden", !showDays);
+      countFsUnitHours.classList.toggle("is-hidden", !showHours);
+      countFsUnitMinutes.classList.toggle("is-hidden", !showMinutes);
+
+      const setNum = (el, key, value, prevKey) => {
+        if (!el) return;
+        if (countFsPrev[prevKey] !== value) {
+          countFsPrev[prevKey] = value;
+          el.textContent = value;
+          /* 数字が変わったときだけ、ふわっと跳ねる */
+          if (countFsOpen && !reduceMotion) {
+            el.style.animation = "none";
+            void el.offsetWidth;
+            el.style.animation = "";
+          }
+        }
+      };
+
+      setNum(countFsDays, "days", String(b.days), "dDays");
+      setNum(countFsHours, "hours", String(b.hours), "dHours");
+      setNum(countFsMinutes, "minutes", String(b.minutes), "dMinutes");
+      setNum(countFsSeconds, "seconds", String(b.seconds), "dSeconds");
+
+      if (countFsPrev.sub !== subText) {
+        countFsPrev.sub = subText;
+        countFsSub.textContent = subText;
+      }
+
+      const targetText = autoMode
+        ? `${targetYear} 年 1 月 1 日 0:00 まで`
+        : `${targetYear} 年 1 月 1 日 0:00 まで（指定）`;
+      if (countFsPrev.target !== targetText) {
+        countFsPrev.target = targetText;
+        countFsTarget.textContent = targetText;
+      }
+
+      const eyebrowText = autoMode ? "次の元日まで" : `${targetYear} 年の元日まで`;
+      if (countFsPrev.eyebrow !== eyebrowText) {
+        countFsPrev.eyebrow = eyebrowText;
+        const label = countFsEyebrow.lastChild;
+        if (label && label.nodeType === Node.TEXT_NODE) label.textContent = ` ${eyebrowText}`;
+      }
+    }
+
+    function requestedFs() {
+      return document.fullscreenElement || document.webkitFullscreenElement || null;
+    }
+
+    function enterNativeFullscreen() {
+      try {
+        const el = document.documentElement;
+        if (el && el.requestFullscreen && !requestedFs()) {
+          el.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
+        }
+      } catch {}
+    }
+
+    function exitNativeFullscreen() {
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+        else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+      } catch {}
+    }
+
+    function openCountFs() {
+      if (!countFs) return;
+      countFsOpen = true;
+      countFs.classList.add("is-open");
+      countFs.setAttribute("aria-hidden", "false");
+      document.body.classList.add("countfs-open");
+      render();
+      enterNativeFullscreen();
+    }
+
+    function closeCountFs(keepFullscreen = false) {
+      if (!countFs) return;
+      countFsOpen = false;
+      countFs.classList.remove("is-open");
+      countFs.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("countfs-open");
+      if (!keepFullscreen) exitNativeFullscreen();
+    }
+
+    countFsBtn?.addEventListener("click", openCountFs);
+    /* 引数にイベントが渡ると「フルスクリーンを残す」扱いになるのでラップする */
+    countFsClose?.addEventListener("click", () => closeCountFs());
+
+    /* 本物のフルスクリーンを抜けたら画面内表示も閉じる */
+    document.addEventListener("fullscreenchange", () => {
+      if (!document.fullscreenElement && countFsOpen && countFs) {
+        countFsOpen = false;
+        countFs.classList.remove("is-open");
+        countFs.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("countfs-open");
+      }
+    });
+
+    countFs?.addEventListener("click", (e) => {
+      if (e.target === countFs) closeCountFs();
+    });
 
     /* ------------------------------------------------------------
        目標年の切り替え
@@ -2183,6 +2613,7 @@
       lastFrame: 0,
       countdownActive: false,
       showing: false,
+      fromCountFs: false,
     };
 
     function rand(min, max) {
@@ -2420,11 +2851,19 @@
         fx.particles = [];
         fx.flashes = [];
         cctx?.clearRect(0, 0, fx.width || 0, fx.height || 0);
+        /* 全画面カウントダウンから演出に入った場合は、ここでフルスクリーンを抜ける */
+        if (fx.fromCountFs) {
+          fx.fromCountFs = false;
+          exitNativeFullscreen();
+        }
       }, 700));
     }
 
     function openCelebrationOverlay() {
       if (!celebrationOverlay) return;
+      /* 全画面表示のまま年越し演出へ切り替える（フルスクリーンは解除しない） */
+      fx.fromCountFs = countFsOpen;
+      if (countFsOpen) closeCountFs(true);
       celebrationOverlay.classList.add("is-open");
       celebrationOverlay.setAttribute("aria-hidden", "false");
       celebrationCard?.classList.remove("is-visible");
@@ -2598,10 +3037,24 @@
 
     celebrationPreviewBtn?.addEventListener("click", startPreview);
 
-    /* 演出中は Esc で閉じる */
+    /* 演出中は Esc で閉じる／全画面カウントダウンは F で切替・Esc で閉じる */
     window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && celebrationOverlay?.classList.contains("is-open")) {
-        endCelebration();
+      const tag = (e.target && e.target.tagName) || "";
+      const typing = /INPUT|TEXTAREA|SELECT/.test(tag) || (e.target && e.target.isContentEditable);
+      if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
+
+      if (e.key === "Escape") {
+        if (celebrationOverlay?.classList.contains("is-open")) {
+          endCelebration();
+        } else if (countFsOpen) {
+          closeCountFs();
+        }
+        return;
+      }
+      if (e.key.toLowerCase() === "f" && !launcherDialog?.open) {
+        if (celebrationOverlay?.classList.contains("is-open")) return;
+        e.preventDefault();
+        countFsOpen ? closeCountFs() : openCountFs();
       }
     });
 
@@ -2680,6 +3133,14 @@
         icon: "autorenew",
         keywords: "auto 自動 次の元日 リセット",
         run: () => { setTarget("auto"); },
+      },
+      {
+        group: "このツールの操作",
+        title: "カウントを全画面で見る",
+        sub: "残り時間を画面いっぱいに表示（F / Esc）",
+        icon: "fullscreen",
+        keywords: "fullscreen 全画面 フルスクリーン 大きく 拡大",
+        run: () => { openCountFs(); },
       },
       {
         group: "このツールの操作",
@@ -2850,7 +3311,7 @@
 
     renderLauncher("");
   </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a727d0381be5d004',t:'MTc5ODcwNDY4NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a727d0381be5d004',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a7283941fae874e7',t:'MTc5ODcwODk4Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a7283941fae874e7',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
 
